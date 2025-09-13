@@ -1,22 +1,21 @@
-package subsystems.gamepads;
+package org.firstinspires.ftc.teamcode.subsystems.gamepads;
 
 import java.util.Map;
+import org.firstinspires.ftc.teamcode.subsystems.gamepads.Button;
 import com.qualcomm.robotcore.hardware.Gamepad;
-import teleop.ParentTeleOp;
+import org.firstinspires.ftc.teamcode.teleop.ParentTeleOp;
 
 
 public class GP1Controls {
     static Gamepad gamepad1 = ParentTeleOp.globalGamepad1;
     static Map<binds, Button> controls = Map.of(
 
-            binds.INTAKE_EXTEND_MACRO, new Button(() -> gamepad1.right_bumper),
-
-            binds.INTAKE_RETRACT_MACRO, new Button(() -> gamepad1.left_bumper)
+            binds.EXAMPLE, new Button(() -> gamepad1.right_bumper)
 
     );
 
     enum binds {
-        INTAKE_EXTEND_MACRO, INTAKE_RETRACT_MACRO
+        EXAMPLE
     }
 }
 

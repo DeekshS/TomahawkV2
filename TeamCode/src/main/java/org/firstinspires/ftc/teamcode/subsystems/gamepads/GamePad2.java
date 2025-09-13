@@ -1,12 +1,9 @@
-package subsystems.gamepads;
-import static subsystems.gamepads.GP2Controls.controls;
+package org.firstinspires.ftc.teamcode.subsystems.gamepads;
+import static org.firstinspires.ftc.teamcode.subsystems.gamepads.GP2Controls.controls;
 
-import subsystems.gamepads.GP2Controls.binds;
-import subsystems.Claw;
-import subsystems.Extendo;
-import subsystems.Intake;
-import subsystems.Robot;
-import teleop.ParentTeleOp;
+import org.firstinspires.ftc.teamcode.subsystems.gamepads.GP2Controls.binds;
+import org.firstinspires.ftc.teamcode.subsystems.Intake;
+import org.firstinspires.ftc.teamcode.teleop.ParentTeleOp;
 
 import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.HardwareMap;
@@ -37,29 +34,8 @@ public class GamePad2 {
         }
 
         // Outtake Control
-        if (controls.get(binds.OUTTAKE_EXTEND_MACRO).isPressed()) {
-            robot.claw.setState(Claw.State.CLOSED);
-            robot.outtakeExtendo.setState(Extendo.State.EXTENDING);
+        if (controls.get(binds.EXAMPLE).isPressed()) {
 
-        } else if (controls.get(binds.OUTTAKE_RETRACT_MACRO).isPressed()) {
-            robot.claw.setState(Claw.State.OPEN);
-            robot.intakeExtendo.setState(Extendo.State.RETRACTING);
-
-        } else if (controls.get(binds.CLAW_TOGGLE).isPressed()) {
-            if (clawOpen) robot.claw.setState(Claw.State.CLOSED);
-            else robot.claw.setState(Claw.State.OPEN);
-            clawOpen = !clawOpen;
-
-        // Intake Control
-        } else if (controls.get(binds.INTAKE_TOGGLE).isPressed()) {
-            if (intaking) robot.intake.setState(Intake.State.MOTOROFF);
-            else robot.intake.setState(Intake.State.MOTORINTAKING);
-            intaking = !intaking;
-
-        } else if (controls.get(binds.OUTTAKE_TOGGLE).isPressed()) {
-            if (outtaking) robot.intake.setState(Intake.State.MOTOROFF);
-            else robot.intake.setState(Intake.State.MOTOROUTTAKING);
-            outtaking = !outtaking;
         }
     }
 }

@@ -1,6 +1,5 @@
-package teleop;
-import subsystems.DriveTrain;
-import subsystems.Robot;
+package org.firstinspires.ftc.teamcode.teleop;
+import org.firstinspires.ftc.teamcode.subsystems.DriveTrain;
 import subsystems.gamepads.GamePad1;
 import subsystems.gamepads.GamePad2;
 
@@ -19,7 +18,6 @@ public class ParentTeleOp extends LinearOpMode {
     public static Gamepad globalGamepad2;
     private GamePad1 gp1;
     private GamePad2 gp2;
-    Robot robot;
     DriveTrain.State centric;
     public ParentTeleOp(DriveTrain.State state) {
         centric = state;
@@ -31,8 +29,6 @@ public class ParentTeleOp extends LinearOpMode {
         globalTelemetry = telemetry;
         globalGamepad1 = gamepad1;
         globalGamepad2 = gamepad2;
-        robot = new Robot();
-        robot.setDriveTrainState(centric);
         gp1 = new GamePad1();
         gp2 = new GamePad2();
 
@@ -43,7 +39,6 @@ public class ParentTeleOp extends LinearOpMode {
         while (opModeIsActive()) {
             gp1.update();
             gp2.update();
-            robot.update();
         }
     }
 }

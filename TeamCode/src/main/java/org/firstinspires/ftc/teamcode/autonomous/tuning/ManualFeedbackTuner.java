@@ -1,13 +1,13 @@
-package org.firstinspires.ftc.teamcode.auto.tuning;
+package org.firstinspires.ftc.teamcode.autonomous.tuning;
 
 import com.acmerobotics.roadrunner.Pose2d;
 import com.acmerobotics.roadrunner.ftc.Actions;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
-import org.firstinspires.ftc.teamcode.auto.MecanumDrive;
-import org.firstinspires.ftc.teamcode.auto.TankDrive;
-import org.firstinspires.ftc.teamcode.auto.ThreeDeadWheelLocalizer;
-import org.firstinspires.ftc.teamcode.auto.TwoDeadWheelLocalizer;
+import org.firstinspires.ftc.teamcode.autonomous.MecanumDrive;
+import org.firstinspires.ftc.teamcode.autonomous.TankDrive;
+import org.firstinspires.ftc.teamcode.autonomous.ThreeDeadWheelLocalizer;
+import org.firstinspires.ftc.teamcode.autonomous.TwoDeadWheelLocalizer;
 
 public final class ManualFeedbackTuner extends LinearOpMode {
     public static double DISTANCE = 64;

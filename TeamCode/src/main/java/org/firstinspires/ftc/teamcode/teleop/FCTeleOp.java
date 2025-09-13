@@ -1,8 +1,7 @@
 package teleop;
-import subsystems.DriveTrain;
-import subsystems.Robot;
-import subsystems.gamepads.GamePad1;
 
+import org.firstinspires.ftc.teamcode.subsystems.DriveTrain;
+import org.firstinspires.ftc.teamcode.teleop.ParentTeleOp;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 @TeleOp
