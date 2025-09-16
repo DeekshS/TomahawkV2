@@ -1,7 +1,7 @@
 package org.firstinspires.ftc.teamcode.teleop;
 import org.firstinspires.ftc.teamcode.subsystems.DriveTrain;
-import subsystems.gamepads.GamePad1;
-import subsystems.gamepads.GamePad2;
+import org.firstinspires.ftc.teamcode.gamepads.GamePad2;
+import org.firstinspires.ftc.teamcode.gamepads.GamePad1;
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
@@ -19,11 +19,12 @@ public class ParentTeleOp extends LinearOpMode {
     private GamePad1 gp1;
     private GamePad2 gp2;
     DriveTrain.State centric;
+
     public ParentTeleOp(DriveTrain.State state) {
         centric = state;
     }
-    @Override
 
+    @Override
     public void runOpMode() throws InterruptedException {
         globalHardwareMap = hardwareMap;
         globalTelemetry = telemetry;

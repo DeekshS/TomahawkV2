@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.subsystems.gamepads;
+package org.firstinspires.ftc.teamcode.gamepads;
 
 import java.util.function.Supplier;
 

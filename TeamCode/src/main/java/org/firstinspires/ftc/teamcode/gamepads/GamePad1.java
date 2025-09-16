@@ -1,8 +1,7 @@
-package org.firstinspires.ftc.teamcode.subsystems.gamepads;
+package org.firstinspires.ftc.teamcode.gamepads;
 
-import static org.firstinspires.ftc.teamcode.subsystems.gamepads.GP1Controls.controls;
-import org.firstinspires.ftc.teamcode.subsystems.gamepads.GP1Controls.binds;
-import org.firstinspires.ftc.teamcode.subsystems.Intake;
+import static org.firstinspires.ftc.teamcode.gamepads.GP1Controls.controls;
+import org.firstinspires.ftc.teamcode.gamepads.GP1Controls.binds;
 import org.firstinspires.ftc.teamcode.teleop.ParentTeleOp;
 
 import com.qualcomm.robotcore.hardware.Gamepad;

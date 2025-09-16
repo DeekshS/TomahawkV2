@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.subsystems;
 
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
+import com.qualcomm.robotcore.hardware.configuration.WebcamConfiguration;
 
 import org.firstinspires.ftc.teamcode.teleop.ParentTeleOp;
 
@@ -14,4 +15,6 @@ public class Parts {
     public static final DcMotorEx BR = hardwareMap.get(DcMotorEx.class, "br");
     public static final DcMotorEx Outtake1 = hardwareMap.get(DcMotorEx.class, "outtake1");
     public static final DcMotorEx Outtake2 = hardwareMap.get(DcMotorEx.class, "outtake2");
+
+//    public static final WebcamConfiguration webcam = ;
 }

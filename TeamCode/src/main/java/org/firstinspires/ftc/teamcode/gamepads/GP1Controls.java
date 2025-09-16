@@ -1,7 +1,7 @@
-package org.firstinspires.ftc.teamcode.subsystems.gamepads;
+package org.firstinspires.ftc.teamcode.gamepads;
 
 import java.util.Map;
-import org.firstinspires.ftc.teamcode.subsystems.gamepads.Button;
+
 import com.qualcomm.robotcore.hardware.Gamepad;
 import org.firstinspires.ftc.teamcode.teleop.ParentTeleOp;
 
