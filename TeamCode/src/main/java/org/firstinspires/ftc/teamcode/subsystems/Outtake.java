@@ -5,6 +5,7 @@ import androidx.annotation.NonNull;
 import com.acmerobotics.dashboard.telemetry.TelemetryPacket;
 import com.acmerobotics.roadrunner.Action;
 import com.acmerobotics.roadrunner.Pose2d;
+import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 
 import org.firstinspires.ftc.teamcode.autonomous.MecanumDrive;
@@ -12,23 +13,35 @@ import org.firstinspires.ftc.teamcode.teleop.ParentTeleOp;
 
 public class Outtake implements Subsystem<Outtake.State> {
 
+    DcMotorEx motor1;
+
     private static final double CONSTANT = 2;
     private static final double ANGLE = 45;
 
-    private static final MecanumDrive drive = new MecanumDrive(ParentTeleOp.globalHardwareMap, new Pose2d(0, 0, 0));
-
     private State currentState = Outtake.State.NONE;
 
-    private static Pose2d pose;
+    public Outtake(LinearOpMode mode) {
 
-    public Outtake() {
-        // init hw
+        motor1 = mode.hardwareMap.get(DcMotorEx.class, "motor1");
 
         setState(currentState);
     }
 
-    public void setState(State s) {
-        this.currentState = s;
+    public void setState(State state) {
+
+        switch (state) {
+
+            case NONE:
+                motor1.setVelocity(0);
+                break;
+
+            case MOVING:
+                motor1.setVelocity(2100);
+                break;
+
+        }
+
+        this.currentState = state;
     }
 
     public State getState() {
@@ -36,17 +49,10 @@ public class Outtake implements Subsystem<Outtake.State> {
     }
 
     public void update() {
-        drive.updatePoseEstimate();
-        pose = drive.localizer.getPose();
-        if (currentState == State.MOVING) {
-
-        }
-    }
-
-    public void test() {
 
     }
 
+    public void test() { setState(State.MOVING); }
 
 
     public class Auto {

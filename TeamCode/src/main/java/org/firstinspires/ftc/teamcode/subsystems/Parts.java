@@ -16,5 +16,4 @@ public class Parts {
     public static final DcMotorEx Outtake1 = hardwareMap.get(DcMotorEx.class, "outtake1");
     public static final DcMotorEx Outtake2 = hardwareMap.get(DcMotorEx.class, "outtake2");
 
-//    public static final WebcamConfiguration webcam = ;
 }

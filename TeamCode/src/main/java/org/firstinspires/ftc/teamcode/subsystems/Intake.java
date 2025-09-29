@@ -7,6 +7,8 @@ import com.acmerobotics.roadrunner.Action;
 
 public class Intake implements Subsystem<Intake.State> {
 
+
+
     private State currentState = Intake.State.REST;
 
     public Intake() {
@@ -18,6 +20,10 @@ public class Intake implements Subsystem<Intake.State> {
     public void setState(State state) {
 
     }
+
+//    public Intake getInstance() {
+//        return new Intake.class;
+//    }
 
     public State getState() {
         return currentState;

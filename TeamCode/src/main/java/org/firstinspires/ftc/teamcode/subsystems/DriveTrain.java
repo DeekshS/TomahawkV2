@@ -1,5 +1,8 @@
 package org.firstinspires.ftc.teamcode.subsystems;
 
+import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
+import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
+import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.HardwareMap;
@@ -9,11 +12,6 @@ import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 
 public class DriveTrain {
-    // motor name definitions
-    private final String FL = "fl";
-    private final String FR = "fr";
-    private final String BL = "bl";
-    private final String BR = "br";
 
     private final IMU imu;
     private final DcMotorEx fl;
@@ -25,31 +23,39 @@ public class DriveTrain {
     private final DcMotorEx[] reversedMotors;
     private double[] powers;
 
-    private final HardwareMap hardwareMap;
-    private final Gamepad gamepad1;
-    private final Telemetry telemetry;
-    State s = State.ROBOTCENTRIC;
-    public DriveTrain(HardwareMap hardwareMap, Telemetry telemetry, Gamepad gamepad1) {
-        this.hardwareMap = hardwareMap;
-        fl = hardwareMap.get(DcMotorEx.class, FL);
-        fr = hardwareMap.get(DcMotorEx.class, FR);
-        bl = hardwareMap.get(DcMotorEx.class, BL);
-        br = hardwareMap.get(DcMotorEx.class, BR);
-        imu = hardwareMap.get(IMU.class, "imu");
+
+    private final LinearOpMode mode;
+
+    State s = State.FIELDCENTRIC;
+
+    public DriveTrain(LinearOpMode mode) {
+        this.mode = mode;
+
+        fl = mode.hardwareMap.get(DcMotorEx.class, "fl");
+        fr = mode.hardwareMap.get(DcMotorEx.class, "fr");
+        bl = mode.hardwareMap.get(DcMotorEx.class, "bl");
+        br = mode.hardwareMap.get(DcMotorEx.class, "br");
+        imu = mode.hardwareMap.get(IMU.class, "imu");
+
+        IMU.Parameters parameters = new IMU.Parameters(new RevHubOrientationOnRobot(
+                RevHubOrientationOnRobot.LogoFacingDirection.LEFT,
+                RevHubOrientationOnRobot.UsbFacingDirection.UP
+        ));
+
+
+        imu.initialize(parameters);
 
         motors = new DcMotorEx[]{fl, fr, bl, br};
-        reversedMotors = new DcMotorEx[]{fl, fr};
+        reversedMotors = new DcMotorEx[]{bl, fl};
 
-        for (DcMotorEx i : motors) {
-            i.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
+        for (DcMotorEx motor : motors) {
+            motor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         }
 
-        for (DcMotorEx i : reversedMotors) {
-            i.setDirection(DcMotorEx.Direction.REVERSE);
+        for (DcMotorEx motor : reversedMotors) {
+            motor.setDirection(DcMotorEx.Direction.REVERSE);
         }
 
-        this.gamepad1 = gamepad1;
-        this.telemetry = telemetry;
     }
 
     public void setState(State st) {
@@ -61,9 +67,12 @@ public class DriveTrain {
     }
 
     public void update() {
-        double y = -gamepad1.left_stick_y;
-        double x = gamepad1.left_stick_x * 1.1;
-        double rx = gamepad1.right_stick_x;
+
+//        fl.setPower(1);
+
+        double y = -mode.gamepad1.left_stick_y;
+        double x = mode.gamepad1.left_stick_x * 1.1;
+        double rx = mode.gamepad1.right_stick_x;
         double denominator;
         double flPower = 0.0;
         double frPower = 0.0;
@@ -88,7 +97,8 @@ public class DriveTrain {
                 brPower = (rotY + rotX - rx) / denominator;
                 break;
         }
-        powers = new double[]{flPower, frPower, blPower, brPower};
+
+
         fl.setPower(flPower);
         fr.setPower(frPower);
         bl.setPower(blPower);
@@ -96,10 +106,11 @@ public class DriveTrain {
     }
 
     public void updateTelemetry() {
-        telemetry.addData("Drivetrain State", s);
-        for (int i = 0; i < motors.length; i++) {
-            telemetry.addData(hardwareMap.getNamesOf(motors[i]) + "Power", powers[i]);
-        }
+        mode.telemetry.addData("Drivetrain State", s);
+    }
+
+    public void resetIMU() {
+        imu.resetYaw();
     }
 
     public enum State {
