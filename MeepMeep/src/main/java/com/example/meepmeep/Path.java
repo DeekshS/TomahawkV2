@@ -23,24 +23,24 @@ public class Path implements FieldConstants{
 
         myBot.runAction(myBot.getDrive().actionBuilder(new Pose2d(-24, -72, Math.toRadians(78.75)))
                 //preload
-                .strafeToLinearHeading(new Vector2d(red_far_pos.position.x, red_far_pos.position.y), red_far_pos.heading)
-                .waitSeconds(FieldConstants.shoot)
+                .strafeToLinearHeading(red_far_pos, red_far_angle)
+                .waitSeconds(shoot)
                 //get pgp
-                .strafeToLinearHeading(new Vector2d(pgp_red.position.x, pgp_red.position.y), pgp_red.heading)
-                .waitSeconds(FieldConstants.intake_drop)
+                .strafeToLinearHeading(pgp_red, red_artifact_angle)
+                .waitSeconds(intake_drop)
                 .lineToX(-55)
-                .waitSeconds(FieldConstants.intake_drop)
+                .waitSeconds(intake_drop)
                 //score pgp
-                .strafeToLinearHeading(new Vector2d(red_goal_pos.position.x, red_goal_pos.position.y), red_goal_pos.heading)
-                .waitSeconds(FieldConstants.shoot)
+                .strafeToLinearHeading(red_goal_pos, red_goal_angle)
+                .waitSeconds(shoot)
                 //get ppg
-                .strafeToLinearHeading(new Vector2d(ppg_red.position.x, ppg_red.position.y), ppg_red.heading)
-                .waitSeconds(FieldConstants.intake_drop)
+                .strafeToLinearHeading(ppg_red, red_artifact_angle)
+                .waitSeconds(intake_drop)
                 .lineToX(-55)
-                .waitSeconds(FieldConstants.intake_drop)
+                .waitSeconds(intake_drop)
                 //score ppg
-                .strafeToLinearHeading(new Vector2d(red_goal_pos.position.x, red_goal_pos.position.y), red_goal_pos.heading)
-                .waitSeconds(FieldConstants.shoot)
+                .strafeToLinearHeading(red_goal_pos, red_goal_angle)
+                .waitSeconds(shoot)
                 .build());
 
 
