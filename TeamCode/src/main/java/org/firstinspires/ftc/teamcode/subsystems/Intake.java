@@ -4,15 +4,19 @@ import androidx.annotation.NonNull;
 
 import com.acmerobotics.dashboard.telemetry.TelemetryPacket;
 import com.acmerobotics.roadrunner.Action;
+import com.qualcomm.robotcore.eventloop.opmode.OpMode;
+import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorEx;
 
 public class Intake implements Subsystem<Intake.State> {
 
-
+    DcMotorEx intakeMotor;
 
     private State currentState = Intake.State.REST;
 
-    public Intake() {
-        // init hw
+    public Intake(OpMode mode) {
+
+        intakeMotor = mode.hardwareMap.get(DcMotorEx.class, "motor1");
 
         setState(currentState);
     }
@@ -21,16 +25,11 @@ public class Intake implements Subsystem<Intake.State> {
 
     }
 
-//    public Intake getInstance() {
-//        return new Intake.class;
-//    }
-
     public State getState() {
         return currentState;
     }
 
     public void test() {}
-
 
 
     public class Auto {

@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.subsystems;
 
 import androidx.annotation.NonNull;
 
+import com.acmerobotics.dashboard.config.Config;
 import com.acmerobotics.dashboard.telemetry.TelemetryPacket;
 import com.acmerobotics.roadrunner.Action;
 import com.acmerobotics.roadrunner.Pose2d;
@@ -9,12 +10,17 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 
+@Config
 public class Outtake implements Subsystem<Outtake.State> {
 
     public DcMotorEx motor1;
     public DcMotorEx motor2;
 
     private State currentState = Outtake.State.NONE;
+
+    public static int vel1 = 2000;
+    public static int vel2 = 2000;
+
 
     public Outtake(LinearOpMode mode) {
 
@@ -30,15 +36,13 @@ public class Outtake implements Subsystem<Outtake.State> {
     public void setState(State state) {
 
         switch (state) {
-
             case NONE:
-                motor1.setVelocity(0);
+                setVelocity(0);
                 break;
 
             case MOVING:
-                motor1.setVelocity(2100);
+                setVelocity(vel1);
                 break;
-
         }
 
         this.currentState = state;
@@ -80,7 +84,7 @@ public class Outtake implements Subsystem<Outtake.State> {
                         init = true;
                     }
 
-                    return Parts.Outtake1.getVelocity() <= 2000;
+                    return motor1.getVelocity() <= 2000;
                 }
 
             };

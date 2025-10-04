@@ -21,8 +21,6 @@ public class DriveTrain {
 
     private final DcMotorEx[] motors;
     private final DcMotorEx[] reversedMotors;
-    private double[] powers;
-
 
     private final LinearOpMode mode;
 
@@ -56,14 +54,6 @@ public class DriveTrain {
             motor.setDirection(DcMotorEx.Direction.REVERSE);
         }
 
-    }
-
-    public void setState(State st) {
-        s = st;
-    }
-
-    public State getState() {
-        return s;
     }
 
     public void update() {
@@ -103,7 +93,7 @@ public class DriveTrain {
         br.setPower(brPower);
     }
 
-    public void updateTelemetry() {
+    public void addTelemetry() {
         mode.telemetry.addData("Drivetrain State", s);
     }
 
