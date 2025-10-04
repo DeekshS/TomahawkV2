@@ -6,23 +6,23 @@ import com.acmerobotics.dashboard.telemetry.TelemetryPacket;
 import com.acmerobotics.roadrunner.Action;
 import com.acmerobotics.roadrunner.Pose2d;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
+import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
-
-import org.firstinspires.ftc.teamcode.autonomous.MecanumDrive;
-import org.firstinspires.ftc.teamcode.teleop.ParentTeleOp;
 
 public class Outtake implements Subsystem<Outtake.State> {
 
-    DcMotorEx motor1;
-
-    private static final double CONSTANT = 2;
-    private static final double ANGLE = 45;
+    public DcMotorEx motor1;
+    public DcMotorEx motor2;
 
     private State currentState = Outtake.State.NONE;
 
     public Outtake(LinearOpMode mode) {
 
         motor1 = mode.hardwareMap.get(DcMotorEx.class, "motor1");
+        motor2 = mode.hardwareMap.get(DcMotorEx.class, "motor2");
+
+        motor1.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        motor2.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
 
         setState(currentState);
     }
@@ -53,6 +53,16 @@ public class Outtake implements Subsystem<Outtake.State> {
     }
 
     public void test() { setState(State.MOVING); }
+
+    public double getVelocity() {
+        return motor1.getVelocity();
+    }
+
+    public void setVelocity(double velocity) {
+        motor1.setVelocity(velocity);
+        motor2.setVelocity(-velocity);
+    }
+
 
 
     public class Auto {
