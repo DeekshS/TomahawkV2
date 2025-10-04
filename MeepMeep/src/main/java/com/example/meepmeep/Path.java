@@ -13,44 +13,48 @@ import java.io.IOException;
 
 import javax.imageio.ImageIO;
 
-public class Path {
+public class Path implements FieldConstants{
     public static void main(String[] args) {
-        MeepMeep meepMeep = new MeepMeep(500);
+        MeepMeep meepMeep = new MeepMeep(800);
 
         RoadRunnerBotEntity myBot = new DefaultBotBuilder(meepMeep)
-                // Set bot constraints: maxVel, maxAccel, maxAngVel, maxAngAccel, track width
                 .setConstraints(60, 60, Math.toRadians(180), Math.toRadians(180), 15)
                 .build();
 
-        myBot.runAction(myBot.getDrive().actionBuilder(new Pose2d(0, 65, Math.toRadians(180)))
-
-                .strafeToLinearHeading(new Vector2d(-24,12), Rotation2d.fromDouble(Math.toRadians(180)))
-                .waitSeconds(2)
-                .strafeToLinearHeading(new Vector2d(-17,20), Rotation2d.fromDouble(Math.toRadians(135)))
-
-                .waitSeconds(2)
-
-                .strafeToLinearHeading(new Vector2d(-24,-12), Rotation2d.fromDouble(Math.toRadians(180)))
-                .waitSeconds(2)
-                .strafeToLinearHeading(new Vector2d(-17,20), Rotation2d.fromDouble(Math.toRadians(135)))
-
-
-
+        myBot.runAction(myBot.getDrive().actionBuilder(new Pose2d(-24, -72, Math.toRadians(78.75)))
+                //preload
+                .strafeToLinearHeading(red_far_pos, red_far_angle)
+                .waitSeconds(shoot)
+                //get pgp
+                .strafeToLinearHeading(pgp_red, red_artifact_angle)
+                .waitSeconds(intake_drop)
+                .lineToX(-55)
+                .waitSeconds(intake_drop)
+                //score pgp
+                .strafeToLinearHeading(red_goal_pos, red_goal_angle)
+                .waitSeconds(shoot)
+                //get ppg
+                .strafeToLinearHeading(ppg_red, red_artifact_angle)
+                .waitSeconds(intake_drop)
+                .lineToX(-55)
+                .waitSeconds(intake_drop)
+                //score ppg
+                .strafeToLinearHeading(red_goal_pos, red_goal_angle)
+                .waitSeconds(shoot)
                 .build());
 
 
+        BufferedImage bg = null;
         try {
-            BufferedImage customField = ImageIO.read(new File("MeepMeep/field.jpgx`"));
-            meepMeep.setBackground(customField)
-                    .setDarkMode(true)
-                    .setBackgroundAlpha(0.95f)
-                    .addEntity(myBot)
-                    .start();
+            bg = ImageIO.read(new File("MeepMeep/src/main/java/com/example/meepmeep/DECODE.png"));
+        } catch (IOException e) {
+            e.printStackTrace();
         }
-
-        catch (IOException e) {
-            System.err.println("Could not load custom background: " + e.getMessage());
-        }
+        meepMeep.setBackground(bg)
+                .setDarkMode(true)
+                .setBackgroundAlpha(0.95f)
+                .addEntity(myBot)
+                .start();
 
 
     }
