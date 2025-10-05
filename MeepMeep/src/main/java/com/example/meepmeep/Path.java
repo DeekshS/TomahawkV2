@@ -18,10 +18,11 @@ public class Path implements FieldConstants{
         MeepMeep meepMeep = new MeepMeep(800);
 
         RoadRunnerBotEntity myBot = new DefaultBotBuilder(meepMeep)
-                .setConstraints(60, 60, 2.5, 3, 15)
+                .setConstraints(60, 60, 2.5, 3, 18)
+                .setDimensions(16.53, 18)
                 .build();
 
-        myBot.runAction(myBot.getDrive().actionBuilder(new Pose2d(24, -72, Math.toRadians(78.75)))
+        myBot.runAction(myBot.getDrive().actionBuilder(new Pose2d(15.735, -63, Math.toRadians(90)))
                 //preload
                 .strafeTo(red_far_pos)
                 .waitSeconds(shoot)
