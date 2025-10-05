@@ -27,8 +27,8 @@ public interface FieldConstants {
     Vector2d ppg_blue = new Vector2d(-30.5, 12);
 
     //Shooting Locations (Red)
-    Vector2d red_goal_pos = new Vector2d(0,0);
-    Vector2d red_far_pos = new Vector2d(0, -48);
+    Vector2d red_goal_pos = new Vector2d(12,12);
+    Vector2d red_far_pos = new Vector2d(12, -60);
 
 
 }
