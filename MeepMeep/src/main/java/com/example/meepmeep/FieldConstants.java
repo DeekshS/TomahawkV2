@@ -11,20 +11,20 @@ public interface FieldConstants {
     //Angles
     double red_goal_angle = Math.toRadians(45);
     double red_far_angle = Math.toRadians(63);
-    double red_artifact_angle = Math.toRadians(180);
-    double blue_artifact_angle = Math.toRadians(0);
+    double red_artifact_angle = Math.toRadians(0);
+    double blue_artifact_angle = Math.toRadians(180);
 
     //Coordinates
 
     //Blue Side
-    Vector2d gpp_blue = new Vector2d(30.5, -36);
-    Vector2d pgp_blue = new Vector2d(30.5, -12);
-    Vector2d ppg_blue = new Vector2d(30.5, 12);
+    Vector2d gpp_red = new Vector2d(30.5, -36);
+    Vector2d pgp_red = new Vector2d(30.5, -12);
+    Vector2d ppg_red = new Vector2d(30.5, 12);
 
     //Red Side
-    Vector2d gpp_red = new Vector2d(-30.5, -36);
-    Vector2d pgp_red = new Vector2d(-30.5, -12);
-    Vector2d ppg_red = new Vector2d(-30.5, 12);
+    Vector2d gpp_blue = new Vector2d(-30.5, -36);
+    Vector2d pgp_blue = new Vector2d(-30.5, -12);
+    Vector2d ppg_blue = new Vector2d(-30.5, 12);
 
     //Shooting Locations (Red)
     Vector2d red_goal_pos = new Vector2d(0,0);

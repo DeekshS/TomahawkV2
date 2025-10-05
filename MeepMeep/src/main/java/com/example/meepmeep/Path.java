@@ -18,28 +18,28 @@ public class Path implements FieldConstants{
         MeepMeep meepMeep = new MeepMeep(800);
 
         RoadRunnerBotEntity myBot = new DefaultBotBuilder(meepMeep)
-                .setConstraints(60, 60, Math.toRadians(180), Math.toRadians(180), 15)
+                .setConstraints(60, 60, 2.5, 3, 15)
                 .build();
 
-        myBot.runAction(myBot.getDrive().actionBuilder(new Pose2d(-24, -72, Math.toRadians(78.75)))
+        myBot.runAction(myBot.getDrive().actionBuilder(new Pose2d(24, -72, Math.toRadians(78.75)))
                 //preload
-                .strafeToLinearHeading(red_far_pos, red_far_angle)
+                .strafeTo(red_far_pos)
                 .waitSeconds(shoot)
                 //get pgp
                 .strafeToLinearHeading(pgp_red, red_artifact_angle)
                 .waitSeconds(intake_drop)
-                .lineToX(-55)
+                .lineToX(55)
                 .waitSeconds(intake_drop)
                 //score pgp
-                .strafeToLinearHeading(red_goal_pos, red_goal_angle)
+                .strafeTo(red_far_pos)
                 .waitSeconds(shoot)
-                //get ppg
-                .strafeToLinearHeading(ppg_red, red_artifact_angle)
+                //get gpp
+                .strafeToLinearHeading(gpp_red, red_artifact_angle)
                 .waitSeconds(intake_drop)
-                .lineToX(-55)
+                .lineToX(55)
                 .waitSeconds(intake_drop)
-                //score ppg
-                .strafeToLinearHeading(red_goal_pos, red_goal_angle)
+                //score gpp
+                .strafeTo(red_far_pos)
                 .waitSeconds(shoot)
                 .build());
 
