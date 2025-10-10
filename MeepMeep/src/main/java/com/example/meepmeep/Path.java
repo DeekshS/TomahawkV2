@@ -25,7 +25,7 @@ public class Path implements FieldConstants{
 
         myBot.runAction(myBot.getDrive().actionBuilder(new Pose2d(-24, -72, Math.toRadians(78.75)))
                 //preload
-                .strafeToLinearHeading(red_far_pos, red_far_angle)
+                .strafeToLinearHeading(new Vector2d(point.x, point.y), red_far_angle)
                 .waitSeconds(shoot)
                 //get pgp
                 .strafeToLinearHeading(pgp_red, red_artifact_angle)

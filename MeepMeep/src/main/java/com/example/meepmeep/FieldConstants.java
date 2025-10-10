@@ -14,23 +14,16 @@ public interface FieldConstants {
     double red_artifact_angle = Math.toRadians(0);
     double blue_artifact_angle = Math.toRadians(180);
 
-    //Coordinates
+    //-------------------------------Coordinates------------------------------------------
 
-    //Blue Side
-    Vector2d gpp_red = new Vector2d(30.5, -36);
-    Vector2d pgp_red = new Vector2d(30.5, -12);
-    Vector2d ppg_red = new Vector2d(30.5, 12);
-
-    //Red Side
-    Vector2d gpp_blue = new Vector2d(-30.5, -36);
-    Vector2d pgp_blue = new Vector2d(-30.5, -12);
-    Vector2d ppg_blue = new Vector2d(-30.5, 12);
-
-    //Shooting Locations (Red)
-    Vector2d red_close = new Vector2d(12,12);
-    Vector2d red_far = new Vector2d(16, -54);
+    //RED SIDE
+    Vector2d GPP_RED_ARTIFACT = new Vector2d(30.5, -36);
+    Vector2d PGP_RED_ARTIFACT = new Vector2d(30.5, -12);
+    Vector2d PPG_RED_ARTIFACT = new Vector2d(30.5, 12);
 
 
-
+    // RED Shooting Locations
+    Vector2d RED_CLOSE_SHOOT = new Vector2d(12,12);
+    Vector2d RED_FAR_SHOOT = new Vector2d(16, -54);
 
 }
