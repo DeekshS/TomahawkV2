@@ -1,8 +1,6 @@
 package com.example.meepmeep;
 import com.acmerobotics.roadrunner.Vector2d;
 
-import java.util.Map;
-
 public interface FieldConstants {
 
     //Timings
@@ -29,20 +27,10 @@ public interface FieldConstants {
     Vector2d ppg_blue = new Vector2d(-30.5, 12);
 
     //Shooting Locations (Red)
-    Vector2d red_goal_pos = new Vector2d(12,12);
-    Vector2d red_far_pos = new Vector2d(12, -60);
-
-    Point other = new Point(10, 10, Math.PI);
+    Vector2d red_close = new Vector2d(12,12);
+    Vector2d red_far = new Vector2d(16, -54);
 
 
-    class Point {
 
-        public double x, y, theta;
 
-        public Point(double x, double y, double theta) {
-            this.x = x; this.y = y; this.theta = theta;
-        }
-    }
 }
-
-

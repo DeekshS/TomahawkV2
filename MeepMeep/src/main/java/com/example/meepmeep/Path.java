@@ -14,33 +14,37 @@ import java.io.IOException;
 import javax.imageio.ImageIO;
 
 public class Path implements FieldConstants{
+
+
     public static void main(String[] args) {
         MeepMeep meepMeep = new MeepMeep(800);
 
         RoadRunnerBotEntity myBot = new DefaultBotBuilder(meepMeep)
-                .setConstraints(60, 60, 2.5, 3, 18)
-                .setDimensions(16.53, 18)
+                .setConstraints(60, 60, Math.toRadians(180), Math.toRadians(180), 15)
                 .build();
 
-        myBot.runAction(myBot.getDrive().actionBuilder(new Pose2d(15.735, -63, Math.toRadians(90)))
+        myBot.runAction(myBot.getDrive().actionBuilder(new Pose2d(-24, -72, Math.toRadians(78.75)))
                 //preload
-                .strafeTo(red_far_pos)
+                .strafeToLinearHeading(red_far_pos, red_far_angle)
                 .waitSeconds(shoot)
                 //get pgp
                 .strafeToLinearHeading(pgp_red, red_artifact_angle)
                 .waitSeconds(intake_drop)
-                .lineToX(55)
+                .lineToX(-55)
                 .waitSeconds(intake_drop)
                 //score pgp
-                .strafeTo(red_far_pos)
+                .strafeToLinearHeading(red_goal_pos, red_goal_angle)
                 .waitSeconds(shoot)
-                //get gpp
-                .strafeToLinearHeading(gpp_red, red_artifact_angle)
+                //get ppg
+                .strafeToLinearHeading(ppg_red, red_artifact_angle)
                 .waitSeconds(intake_drop)
-                .lineToX(55)
+                .lineToX(-55)
                 .waitSeconds(intake_drop)
-                //score gpp
-                .strafeTo(red_far_pos)
+                //score ppg
+                .strafeToLinearHeading(red_goal_pos, red_goal_angle)
+
+//                .strafeToLinearHeading(new Vector2d(other.x, other.y), other.theta)
+
                 .waitSeconds(shoot)
                 .build());
 
@@ -59,4 +63,5 @@ public class Path implements FieldConstants{
 
 
     }
+
 }

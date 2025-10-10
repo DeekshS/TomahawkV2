@@ -3,6 +3,8 @@ package org.firstinspires.ftc.teamcode;
 import static org.firstinspires.ftc.teamcode.Bot.State.INTAKE;
 import static org.firstinspires.ftc.teamcode.Bot.State.TRANSFER;
 
+import com.acmerobotics.dashboard.FtcDashboard;
+import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
@@ -22,12 +24,22 @@ public class Bot {
 
     public Bot(LinearOpMode mode) {
         this.mode = mode;
+        this.mode.telemetry = new MultipleTelemetry(this.mode.telemetry, FtcDashboard.getInstance().getTelemetry());
         this.subsystems = new Subsystems(mode);
     }
 
     public void update() {
 
 //        subsystems.outtake.setState(Outtake.State.MOVING);
+
+        if (mode.gamepad1.left_stick_button) {
+            subsystems.outtake.setState(Outtake.State.MOVING);
+        }
+
+//        if (mode.gamepad1.left_trigger > 0) {
+//            subsystems.intake.setState(Intake.State.INTAKE);
+//        }
+
         subsystems.outtake.addTelemetry();
         mode.telemetry.update();
 

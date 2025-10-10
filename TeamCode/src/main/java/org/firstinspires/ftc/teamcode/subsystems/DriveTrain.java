@@ -13,7 +13,8 @@ import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 
 public class DriveTrain {
 
-    private final IMU imu;
+    private final IMUGyro imu;
+
     private final DcMotorEx fl;
     private final DcMotorEx fr;
     private final DcMotorEx bl;
@@ -33,15 +34,9 @@ public class DriveTrain {
         fr = mode.hardwareMap.get(DcMotorEx.class, "fr");
         bl = mode.hardwareMap.get(DcMotorEx.class, "bl");
         br = mode.hardwareMap.get(DcMotorEx.class, "br");
-        imu = mode.hardwareMap.get(IMU.class, "imu");
 
-        IMU.Parameters parameters = new IMU.Parameters(new RevHubOrientationOnRobot(
-                RevHubOrientationOnRobot.LogoFacingDirection.LEFT,
-                RevHubOrientationOnRobot.UsbFacingDirection.UP
-        ));
+        imu = new IMUGyro(mode);
 
-
-        imu.initialize(parameters);
 
         motors = new DcMotorEx[]{fl, fr, bl, br};
         reversedMotors = new DcMotorEx[]{bl, fl};
@@ -74,8 +69,9 @@ public class DriveTrain {
                 blPower = (y - x + rx) / denominator;
                 brPower = (y + x - rx) / denominator;
                 break;
+
             case FIELDCENTRIC:
-                double botHeading = imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.RADIANS);
+                double botHeading = imu.getYaw(AngleUnit.RADIANS);
                 double rotX = (x * Math.cos(-botHeading) - y * Math.sin(-botHeading)) * 1.1;
                 double rotY = x * Math.sin(-botHeading) + y * Math.cos(-botHeading);
                 denominator = Math.max(Math.abs(rotY) + Math.abs(rotX) + Math.abs(rx), 1);
@@ -98,7 +94,7 @@ public class DriveTrain {
     }
 
     public void resetIMU() {
-        imu.resetYaw();
+        imu.resetIMU();
     }
 
     public enum State {

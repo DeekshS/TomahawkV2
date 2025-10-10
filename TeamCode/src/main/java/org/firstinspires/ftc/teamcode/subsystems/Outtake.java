@@ -18,14 +18,18 @@ public class Outtake implements Subsystem<Outtake.State> {
 
     private State currentState = Outtake.State.NONE;
 
-    public static int vel1 = 2000;
+    public static int vel1 = 2150;
     public static int vel2 = 2000;
+
+    LinearOpMode mode;
 
 
     public Outtake(LinearOpMode mode) {
 
-        motor1 = mode.hardwareMap.get(DcMotorEx.class, "motor1");
-        motor2 = mode.hardwareMap.get(DcMotorEx.class, "motor2");
+        this.mode = mode;
+
+        motor1 = mode.hardwareMap.get(DcMotorEx.class, "outtake1");
+        motor2 = mode.hardwareMap.get(DcMotorEx.class, "outtake2");
 
         motor1.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         motor2.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
@@ -52,19 +56,23 @@ public class Outtake implements Subsystem<Outtake.State> {
         return currentState;
     }
 
-    public void update() {
+    public void addTelemetry() {
+
+        mode.telemetry.addData("Outtake State", currentState);
+        mode.telemetry.addData("Outtake Velocity 1", vel1);
+        mode.telemetry.addData("Current Outtake Velocity", getVelocity());
 
     }
 
     public void test() { setState(State.MOVING); }
 
     public double getVelocity() {
-        return motor1.getVelocity();
+        return motor1.getCurrentPosition();
     }
 
     public void setVelocity(double velocity) {
-        motor1.setVelocity(velocity);
-        motor2.setVelocity(-velocity);
+        motor1.setVelocity(-velocity);
+        motor2.setVelocity(velocity);
     }
 
 
@@ -111,3 +119,8 @@ public class Outtake implements Subsystem<Outtake.State> {
         MOVING, NONE
     }
 }
+
+
+
+
+
