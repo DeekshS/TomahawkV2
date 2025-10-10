@@ -1,18 +1,18 @@
 package org.firstinspires.ftc.teamcode.subsystems;
 
-import com.qualcomm.robotcore.eventloop.opmode.OpMode;
+import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 public class Subsystems {
 
-    DriveTrain driveTrain;
-    Intake intake;
-    Outtake outtake;
+    public DriveTrain driveTrain;
+    public Intake intake;
+    public Outtake outtake;
 
-    public Subsystems(OpMode mode) {
+    public Subsystems(LinearOpMode mode) {
 
-//        driveTrain = new DriveTrain(mode);
-//        intake = new Intake(mode);
-//        outtake = new Outtake(mode);
+        driveTrain = new DriveTrain(mode);
+        intake = new Intake(mode);
+        outtake = new Outtake(mode);
 
     }
 
