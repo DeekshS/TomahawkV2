@@ -31,7 +31,7 @@ public class BLUE_AUTO implements FieldConstants{
 
         double SHOOTER_ANGLE = is_close ? BLUE_CLOSE_ANGLE : BLUE_FAR_ANGLE;
 
-        Vector2d ARTIFACT_1 = is_close ? MOTIF == pattern.PGP ? PPG_BLUE_ARTIFACT : MOTIF == pattern.PPG ? PGP_BLUE_ARTIFACT : PGP_BLUE_ARTIFACT : MOTIF == pattern.PGP ? GPP_BLUE_ARTIFACT : MOTIF == pattern.PPG ? PGP_BLUE_ARTIFACT : PGP_BLUE_ARTIFACT;
+        Vector2d ARTIFACT_1 = is_close ? MOTIF == pattern.PGP ? PPG_BLUE_ARTIFACT : MOTIF == pattern.PPG ? PGP_BLUE_ARTIFACT : PGP_BLUE_ARTIFACT : MOTIF == pattern.PGP ? GPP_BLUE_ARTIFACT : MOTIF == pattern.PPG ? GPP_BLUE_ARTIFACT : PGP_BLUE_ARTIFACT;
 
         Vector2d ARTIFACT_2 = is_close ? MOTIF == pattern.PGP ? PGP_BLUE_ARTIFACT : MOTIF == pattern.PPG ? PPG_BLUE_ARTIFACT : GPP_BLUE_ARTIFACT : MOTIF == pattern.PGP ? PGP_BLUE_ARTIFACT : MOTIF == pattern.GPP ? GPP_BLUE_ARTIFACT : PPG_BLUE_ARTIFACT;
 

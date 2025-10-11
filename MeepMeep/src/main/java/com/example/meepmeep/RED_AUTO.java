@@ -31,7 +31,7 @@ public class RED_AUTO implements FieldConstants{
 
         double SHOOTER_ANGLE = is_close ? RED_CLOSE_ANGLE : RED_FAR_ANGLE;
 
-        Vector2d ARTIFACT_1 = is_close ? MOTIF == pattern.PGP ? PPG_RED_ARTIFACT : MOTIF == pattern.PPG ? PGP_RED_ARTIFACT : PGP_RED_ARTIFACT : MOTIF == pattern.PGP ? GPP_RED_ARTIFACT : MOTIF == pattern.PPG ? PGP_RED_ARTIFACT : PGP_RED_ARTIFACT;
+        Vector2d ARTIFACT_1 = is_close ? MOTIF == pattern.PGP ? PPG_RED_ARTIFACT : MOTIF == pattern.PPG ? PGP_RED_ARTIFACT : PGP_RED_ARTIFACT : MOTIF == pattern.PGP ? GPP_RED_ARTIFACT : MOTIF == pattern.PPG ? GPP_RED_ARTIFACT : PGP_RED_ARTIFACT;
 
         Vector2d ARTIFACT_2 = is_close ? MOTIF == pattern.PGP ? PGP_RED_ARTIFACT : MOTIF == pattern.PPG ? PPG_RED_ARTIFACT : GPP_RED_ARTIFACT : MOTIF == pattern.PGP ? PGP_RED_ARTIFACT : MOTIF == pattern.GPP ? GPP_RED_ARTIFACT : PPG_RED_ARTIFACT;
 
