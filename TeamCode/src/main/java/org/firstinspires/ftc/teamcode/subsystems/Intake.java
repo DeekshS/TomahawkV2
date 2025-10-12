@@ -11,13 +11,13 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 
 public class Intake implements Subsystem<Intake.State> {
 
-    DcMotorEx intakeMotor;
+    public DcMotorEx intakeMotor;
 
     private State currentState = Intake.State.REST;
 
     public Intake(LinearOpMode mode) {
 
-//        intakeMotor = mode.hardwareMap.get(DcMotorEx.class, "intake");
+        intakeMotor = mode.hardwareMap.get(DcMotorEx.class, "intake");
 
         setState(currentState);
     }
@@ -26,10 +26,13 @@ public class Intake implements Subsystem<Intake.State> {
 
         switch (state) {
             case INTAKE:
-//                intakeMotor.setPower(1);
+                intakeMotor.setPower(1);
+                break;
+            case REVERSE:
+                intakeMotor.setPower(-1);
                 break;
             case REST:
-//                intakeMotor.setPower(0);
+                intakeMotor.setPower(0);
                 break;
         }
 
@@ -79,6 +82,7 @@ public class Intake implements Subsystem<Intake.State> {
 
     public enum State {
         INTAKE,
+        REVERSE,
         REST
     }
 

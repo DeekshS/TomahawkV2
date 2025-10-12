@@ -16,7 +16,7 @@ public class Outtake implements Subsystem<Outtake.State> {
     public DcMotorEx motor1;
     public DcMotorEx motor2;
 
-    private State currentState = Outtake.State.NONE;
+    public State currentState = Outtake.State.NONE;
 
     public static int vel1 = 2150;
     public static int vel2 = 2000;

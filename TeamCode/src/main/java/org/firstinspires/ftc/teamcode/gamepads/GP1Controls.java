@@ -10,7 +10,7 @@ public class GP1Controls {
     static Gamepad gamepad1 = ParentTeleOp.globalGamepad1;
     static Map<binds, Button> controls = Map.of(
 
-            binds.EXAMPLE, new Button(() -> gamepad1.right_bumper)
+//            binds.EXAMPLE, new Button(gamepad1.right_bumper)
 
     );
 

@@ -18,7 +18,6 @@ public class GamePad1 {
         this.imu = hardwareMap.get(IMU.class, "imu");
     }
 
-    @SuppressWarnings("ConstantConditions")
     public void update() {
         // IMU Reset
         if (gamepad1.options) {
