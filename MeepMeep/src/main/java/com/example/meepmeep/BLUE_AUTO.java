@@ -52,7 +52,7 @@ public class BLUE_AUTO implements FieldConstants{
                 //ARTIFACT_1
                 .strafeToLinearHeading(ARTIFACT_1, BLUE_ARTIFACT_ANGLE)
                 .waitSeconds(intake_drop)
-                .lineToX(-ARTIFACT_LENGTH)
+                .lineToX(-ARTIFACT_DIST)
                 .waitSeconds(intake_drop)
                 //Score ARTIFACT_1
                 .strafeToLinearHeading(SHOOTER_POS, SHOOTER_ANGLE)
@@ -60,7 +60,7 @@ public class BLUE_AUTO implements FieldConstants{
                 //ARTIFACT_2
                 .strafeToLinearHeading(ARTIFACT_2, BLUE_ARTIFACT_ANGLE)
                 .waitSeconds(intake_drop)
-                .lineToX(-ARTIFACT_LENGTH)
+                .lineToX(ARTIFACT_DIST)
                 .waitSeconds(intake_drop)
                 //Score ARTIFACT_2
                 .strafeToLinearHeading(SHOOTER_POS, SHOOTER_ANGLE)
