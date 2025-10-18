@@ -25,7 +25,7 @@ public class DriveTrain {
 
     private final LinearOpMode mode;
 
-    State s = State.FIELDCENTRIC;
+    public State s = State.FIELDCENTRIC;
 
 
     public DriveTrain(LinearOpMode mode) {

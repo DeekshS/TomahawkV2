@@ -21,8 +21,7 @@ public class RED_AUTO implements FieldConstants{
     }
 
     public static void main(String[] args) {
-
-        pattern MOTIF = pattern.PPG;
+        pattern MOTIF = pattern.PGP;
 
         boolean is_close = false;
 
@@ -30,13 +29,19 @@ public class RED_AUTO implements FieldConstants{
 
         Vector2d SHOOTER_POS = is_close ? RED_CLOSE_SHOOT : RED_FAR_SHOOT;
 
+
+
         double SHOOTER_ANGLE = is_close ? RED_CLOSE_ANGLE : RED_FAR_ANGLE;
+
+        double ARTIFACT_2_ANGLE = is_close ? RED_ARTIFACT_ANGLE : RED_HP_ANGLE;
 
         Vector2d ARTIFACT_1 = is_close ? MOTIF == pattern.PGP ? PPG_RED_ARTIFACT : MOTIF == pattern.PPG ? PGP_RED_ARTIFACT : PGP_RED_ARTIFACT : MOTIF == pattern.PGP ? GPP_RED_ARTIFACT : MOTIF == pattern.PPG ? GPP_RED_ARTIFACT : PGP_RED_ARTIFACT;
 
-        Vector2d ARTIFACT_2 = is_close ? MOTIF == pattern.PGP ? PGP_RED_ARTIFACT : MOTIF == pattern.PPG ? PPG_RED_ARTIFACT : GPP_RED_ARTIFACT : MOTIF == pattern.PGP ? PGP_RED_ARTIFACT : MOTIF == pattern.GPP ? GPP_RED_ARTIFACT : PPG_RED_ARTIFACT;
+        Vector2d ARTIFACT_2 = is_close ? MOTIF == pattern.PGP ? PGP_RED_ARTIFACT : MOTIF == pattern.PPG ? PPG_RED_ARTIFACT : GPP_RED_ARTIFACT : MOTIF == pattern.PGP ? HP_RED_ARTIFACT : MOTIF == pattern.GPP ? GPP_RED_ARTIFACT : PPG_RED_ARTIFACT;
 
         Pose2d START_POS = is_close == true ? RED_CLOSE_START: RED_FAR_START;
+
+        Vector2d ARTIFACT_LENGTH = is_close ? new Vector2d(ARTIFACT_DIST, ARTIFACT_2.y) : MOTIF == pattern.PGP ? new Vector2d(ARTIFACT_2.x, HP_ARTIFACT_DIST) : new Vector2d(ARTIFACT_DIST, ARTIFACT_2.y);
 
 
         MeepMeep meepMeep = new MeepMeep(800);
@@ -53,15 +58,15 @@ public class RED_AUTO implements FieldConstants{
                 //ARTIFACT_1
                 .strafeToLinearHeading(ARTIFACT_1, RED_ARTIFACT_ANGLE)
                 .waitSeconds(intake_drop)
-                .lineToX(ARTIFACT_LENGTH)
+                .lineToX(ARTIFACT_DIST)
                 .waitSeconds(intake_drop)
                 //Score ARTIFACT_1
                 .strafeToLinearHeading(SHOOTER_POS, SHOOTER_ANGLE)
                 .waitSeconds(shoot)
                 //ARTIFACT_2
-                .strafeToLinearHeading(ARTIFACT_2, RED_ARTIFACT_ANGLE)
+                .strafeToLinearHeading(ARTIFACT_2, ARTIFACT_2_ANGLE)
                 .waitSeconds(intake_drop)
-                .lineToX(ARTIFACT_LENGTH)
+                .strafeTo(ARTIFACT_LENGTH)
                 .waitSeconds(intake_drop)
                 //Score ARTIFACT_2
                 .strafeToLinearHeading(SHOOTER_POS, SHOOTER_ANGLE)

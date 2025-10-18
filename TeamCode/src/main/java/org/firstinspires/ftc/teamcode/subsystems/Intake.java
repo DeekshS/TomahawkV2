@@ -11,7 +11,7 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 
 public class Intake implements Subsystem<Intake.State> {
 
-    public DcMotorEx intakeMotor;
+    private DcMotorEx intakeMotor;
 
     private State currentState = Intake.State.REST;
 
@@ -45,39 +45,6 @@ public class Intake implements Subsystem<Intake.State> {
     }
 
     public void test() {}
-
-
-//    public class Auto {
-//
-//        public Action intake() {
-//            return new Action() {
-//
-//                @Override
-//                public boolean run(@NonNull TelemetryPacket telemetryPacket) {
-//
-//                   setState(State.INTAKE);
-//                   return false;
-//                }
-//
-//            };
-//        }
-//
-//        public Action stopIntake()  {
-//            return new Action() {
-//
-//                private boolean init = false;
-//
-//                @Override
-//                public boolean run(@NonNull TelemetryPacket telemetryPacket) {
-//
-//                    setState(State.REST);
-//                    return false;
-//                }
-//
-//            };
-//        }
-//
-//    }
 
 
     public enum State {

@@ -8,6 +8,7 @@ import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
+import org.firstinspires.ftc.teamcode.subsystems.DriveTrain;
 import org.firstinspires.ftc.teamcode.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.subsystems.Outtake;
 import org.firstinspires.ftc.teamcode.subsystems.Subsystems;
@@ -24,6 +25,7 @@ public class Bot {
 
     Toggle outtakeToggle = new Toggle();
     Toggle resetIMUToggle = new Toggle();
+    Toggle velocityToggle = new Toggle();
 
 
     public Bot(LinearOpMode mode) {
@@ -45,16 +47,16 @@ public class Bot {
             }
         }
 
-        if (mode.gamepad2.left_trigger > 0) {
-            subsystems.intake.intakeMotor.setPower(-mode.gamepad2.left_trigger);
+        if (mode.gamepad1.left_trigger > 0) {
+            subsystems.intake.setState(Intake.State.REVERSE);
         }
 
-        if (mode.gamepad2.right_trigger > 0) {
-            subsystems.intake.intakeMotor.setPower(mode.gamepad2.right_trigger);
+        if (mode.gamepad1.right_trigger > 0) {
+            subsystems.intake.setState(Intake.State.INTAKE);
         }
 
         else {
-            subsystems.intake.intakeMotor.setPower(0);
+            subsystems.intake.setState(Intake.State.REST);
         }
 
 
@@ -64,12 +66,22 @@ public class Bot {
         }
 
 
+        if (mode.gamepad1.right_stick_button) {
+            subsystems.driveTrain.s = DriveTrain.State.ROBOTCENTRIC;
+        }
+
+        if (velocityToggle.get(mode.gamepad2.a)) {
+            subsystems.outtake.isFar = !subsystems.outtake.isFar;
+        }
+
+
+
 
         subsystems.outtake.addTelemetry();
         mode.telemetry.update();
 
-    }
 
+    }
 
 
     public enum State {
