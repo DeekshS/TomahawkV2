@@ -21,7 +21,7 @@ public class BLUE_AUTO implements FieldConstants{
     }
 
     public static void main(String[] args) {
-        pattern MOTIF = pattern.PPG;
+        pattern MOTIF = pattern.PGP;
 
         boolean is_close = false;
 
@@ -29,13 +29,17 @@ public class BLUE_AUTO implements FieldConstants{
 
         Vector2d SHOOTER_POS = is_close ? BLUE_CLOSE_SHOOT : BLUE_FAR_SHOOT;
 
+
+
         double SHOOTER_ANGLE = is_close ? BLUE_CLOSE_ANGLE : BLUE_FAR_ANGLE;
 
-        Vector2d ARTIFACT_1 = is_close ? MOTIF == pattern.PGP ? PPG_BLUE_ARTIFACT : MOTIF == pattern.PPG ? PGP_BLUE_ARTIFACT : PGP_BLUE_ARTIFACT : MOTIF == pattern.PGP ? GPP_BLUE_ARTIFACT : MOTIF == pattern.PPG ? GPP_BLUE_ARTIFACT : PGP_BLUE_ARTIFACT;
+        Vector2d ARTIFACT_1 = is_close ? MOTIF == BLUE_AUTO.pattern.PGP ? PPG_BLUE_ARTIFACT : MOTIF == BLUE_AUTO.pattern.PPG ? PGP_BLUE_ARTIFACT : PGP_BLUE_ARTIFACT : MOTIF == BLUE_AUTO.pattern.PGP ? GPP_BLUE_ARTIFACT : MOTIF == BLUE_AUTO.pattern.PPG ? GPP_BLUE_ARTIFACT : PGP_BLUE_ARTIFACT;
 
-        Vector2d ARTIFACT_2 = is_close ? MOTIF == pattern.PGP ? PGP_BLUE_ARTIFACT : MOTIF == pattern.PPG ? PPG_BLUE_ARTIFACT : GPP_BLUE_ARTIFACT : MOTIF == pattern.PGP ? PGP_BLUE_ARTIFACT : MOTIF == pattern.GPP ? GPP_BLUE_ARTIFACT : PPG_BLUE_ARTIFACT;
+        Vector2d ARTIFACT_2 = is_close ? MOTIF == BLUE_AUTO.pattern.PGP ? PGP_BLUE_ARTIFACT : MOTIF == BLUE_AUTO.pattern.PPG ? PPG_BLUE_ARTIFACT : GPP_BLUE_ARTIFACT : MOTIF == BLUE_AUTO.pattern.PGP ? HP_BLUE_ARTIFACT : MOTIF == BLUE_AUTO.pattern.GPP ? GPP_BLUE_ARTIFACT : PPG_BLUE_ARTIFACT;
 
         Pose2d START_POS = is_close == true ? BLUE_CLOSE_START: BLUE_FAR_START;
+
+        Vector2d ARTIFACT_LENGTH = is_close ? new Vector2d(-ARTIFACT_DIST, ARTIFACT_2.y) : MOTIF == BLUE_AUTO.pattern.PGP ? new Vector2d(-HP_ARTIFACT_DIST, ARTIFACT_2.y) : new Vector2d(-ARTIFACT_DIST, ARTIFACT_2.y);
 
 
         MeepMeep meepMeep = new MeepMeep(800);
@@ -60,7 +64,7 @@ public class BLUE_AUTO implements FieldConstants{
                 //ARTIFACT_2
                 .strafeToLinearHeading(ARTIFACT_2, BLUE_ARTIFACT_ANGLE)
                 .waitSeconds(intake_drop)
-                .lineToX(ARTIFACT_DIST)
+                .strafeTo(ARTIFACT_LENGTH)
                 .waitSeconds(intake_drop)
                 //Score ARTIFACT_2
                 .strafeToLinearHeading(SHOOTER_POS, SHOOTER_ANGLE)
