@@ -14,14 +14,13 @@ public class Turret implements Subsystem<Turret.State> {
     public DcMotorEx turretMotor;
 
     private State currentState = State.STOP;
-
+    private int pos;
     public Turret(LinearOpMode mode) {
-
         turretMotor = mode.hardwareMap.get(DcMotorEx.class, "turret");
 
         turretMotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         turretMotor.setPower(0);
-        turretMotor.setTargetPosition(0);
+        turretMotor.setTargetPosition(pos);
         turretMotor.setMode(DcMotor.RunMode.RUN_TO_POSITION);
 
 
@@ -32,9 +31,33 @@ public class Turret implements Subsystem<Turret.State> {
 
         switch (state) {
             case STOP:
-                turretMotor.setPower(1);
+                turretMotor.setPower(0);
                 break;
-
+            case LEFT:
+                pos += 10;
+                turretMotor.setTargetPosition(pos);
+                turretMotor.setPower(1);
+                turretMotor.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+            case RIGHT:
+                pos -= 10;
+                turretMotor.setTargetPosition(pos);
+                turretMotor.setPower(1);
+                turretMotor.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+            case SMALL:
+                pos = 94;
+                turretMotor.setTargetPosition(pos);
+                turretMotor.setPower(1);
+                turretMotor.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+            case LARGE1:
+                pos = 0;
+                turretMotor.setTargetPosition(pos);
+                turretMotor.setPower(1);
+                turretMotor.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+            case LARGE2:
+                pos = 0;
+                turretMotor.setTargetPosition(pos);
+                turretMotor.setPower(1);
+                turretMotor.setMode(DcMotor.RunMode.RUN_TO_POSITION);
         }
 
         currentState = state;
@@ -49,7 +72,7 @@ public class Turret implements Subsystem<Turret.State> {
 
 
     public enum State {
-       STOP
+       STOP, LEFT, RIGHT, LARGE1, LARGE2, SMALL
     }
 
 }

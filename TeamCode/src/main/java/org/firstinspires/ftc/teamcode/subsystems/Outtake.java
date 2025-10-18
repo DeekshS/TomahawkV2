@@ -21,7 +21,8 @@ public class Outtake implements Subsystem<Outtake.State> {
 
     public State currentState = Outtake.State.NONE;
 
-    public static int FAR_VELOCITY = 2380;
+    //public static int FAR_VELOCITY = 2380;
+    public static int FAR_VELOCITY = 2180;
     public static int CLOSE_VELOCITY = 2000;
 
     public boolean isFar = true;

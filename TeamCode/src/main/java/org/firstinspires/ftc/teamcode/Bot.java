@@ -12,6 +12,7 @@ import org.firstinspires.ftc.teamcode.subsystems.DriveTrain;
 import org.firstinspires.ftc.teamcode.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.subsystems.Outtake;
 import org.firstinspires.ftc.teamcode.subsystems.Subsystems;
+import org.firstinspires.ftc.teamcode.subsystems.Turret;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -22,6 +23,8 @@ public class Bot {
     LinearOpMode mode;
 
     private List<State> states = List.of(State.INTAKE, State.TRANSFER, State.SHOOT);
+
+    Turret turret = new Turret(mode);
 
     Toggle outtakeToggle = new Toggle();
     Toggle resetIMUToggle = new Toggle();
@@ -39,6 +42,18 @@ public class Bot {
 
         subsystems.driveTrain.update();
 
+        if (mode.gamepad2.triangle) {
+            turret.setState(Turret.State.SMALL);
+            subsystems.outtake.setVelocity(subsystems.outtake.CLOSE_VELOCITY);
+        }
+        if (mode.gamepad2.square) {
+            turret.setState(Turret.State.LARGE1);
+            subsystems.outtake.setVelocity(subsystems.outtake.FAR_VELOCITY);
+        }
+        if (mode.gamepad2.circle) {
+            turret.setState(Turret.State.LARGE2);
+            subsystems.outtake.setVelocity(subsystems.outtake.FAR_VELOCITY);
+        }
         if (outtakeToggle.get(mode.gamepad2.left_stick_button)) {
             if (subsystems.outtake.getState() == Outtake.State.MOVING) {
                 subsystems.outtake.setState(Outtake.State.NONE);
@@ -73,6 +88,8 @@ public class Bot {
         if (velocityToggle.get(mode.gamepad2.a)) {
             subsystems.outtake.isFar = !subsystems.outtake.isFar;
         }
+
+
 
 
 
