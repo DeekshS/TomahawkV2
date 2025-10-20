@@ -39,7 +39,7 @@ public class BLUE_AUTO implements FieldConstants{
 
         Pose2d START_POS = is_close == true ? BLUE_CLOSE_START: BLUE_FAR_START;
 
-        Vector2d ARTIFACT_LENGTH = is_close ? new Vector2d(-ARTIFACT_DIST, ARTIFACT_2.y) : MOTIF == BLUE_AUTO.pattern.PGP ? new Vector2d(-HP_ARTIFACT_DIST, ARTIFACT_2.y) : new Vector2d(-ARTIFACT_DIST, ARTIFACT_2.y);
+        Vector2d ARTIFACT_LENGTH = is_close ? new Vector2d(-ARTIFACT_DIST-8.7, ARTIFACT_2.y) : MOTIF == BLUE_AUTO.pattern.PGP ? new Vector2d(-HP_ARTIFACT_DIST, ARTIFACT_2.y) : new Vector2d(-ARTIFACT_DIST, ARTIFACT_2.y);
 
 
         MeepMeep meepMeep = new MeepMeep(800);
@@ -51,27 +51,28 @@ public class BLUE_AUTO implements FieldConstants{
 
         myBot.runAction(myBot.getDrive().actionBuilder(START_POS)
                 //preload
-                .strafeToLinearHeading(SHOOTER_POS, SHOOTER_ANGLE)
+                .strafeToLinearHeading(SHOOTER_POS, BLUE_ARTIFACT_ANGLE)
                 .waitSeconds(shoot)
                 //ARTIFACT_1
                 .strafeToLinearHeading(ARTIFACT_1, BLUE_ARTIFACT_ANGLE)
-                .waitSeconds(intake_drop)
                 .lineToX(-ARTIFACT_DIST)
-                .waitSeconds(intake_drop)
+                .waitSeconds(intake)
                 //Score ARTIFACT_1
-                .strafeToLinearHeading(SHOOTER_POS, SHOOTER_ANGLE)
+                .strafeTo(SHOOTER_POS)
                 .waitSeconds(shoot)
                 //ARTIFACT_2
-//                .strafeToLinearHeading(ARTIFACT_2, BLUE_ARTIFACT_ANGLE)
-                        .setTangent(Math.toRadians(-90))
-                .splineToSplineHeading(new Pose2d(PGP_BLUE_ARTIFACT.x-25, PGP_BLUE_ARTIFACT.y, Math.toRadians(-180)), Math.toRadians(-180))
-
-                .waitSeconds(intake_drop)
+                .strafeToLinearHeading(ARTIFACT_2, BLUE_ARTIFACT_ANGLE)
                 .strafeTo(ARTIFACT_LENGTH)
-                .waitSeconds(intake_drop)
+                .waitSeconds(intake)
                 //Score ARTIFACT_2
-                .strafeToLinearHeading(SHOOTER_POS, SHOOTER_ANGLE)
+                .strafeTo(SHOOTER_POS)
                 .waitSeconds(shoot)
+//                //chopped artifact 3
+//                .strafeToLinearHeading(GPP_BLUE_ARTIFACT, BLUE_ARTIFACT_ANGLE)
+//                .strafeTo(new Vector2d(-ARTIFACT_DIST - 8.7, GPP_BLUE_ARTIFACT.y))
+//                .waitSeconds(intake)
+//                .strafeTo(SHOOTER_POS)
+//                .waitSeconds(shoot)
                 .build());
 
 
