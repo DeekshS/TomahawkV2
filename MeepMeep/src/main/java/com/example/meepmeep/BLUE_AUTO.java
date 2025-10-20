@@ -23,7 +23,7 @@ public class BLUE_AUTO implements FieldConstants{
     public static void main(String[] args) {
         pattern MOTIF = pattern.PGP;
 
-        boolean is_close = false;
+        boolean is_close = true;
 
 
 
@@ -62,7 +62,10 @@ public class BLUE_AUTO implements FieldConstants{
                 .strafeToLinearHeading(SHOOTER_POS, SHOOTER_ANGLE)
                 .waitSeconds(shoot)
                 //ARTIFACT_2
-                .strafeToLinearHeading(ARTIFACT_2, BLUE_ARTIFACT_ANGLE)
+//                .strafeToLinearHeading(ARTIFACT_2, BLUE_ARTIFACT_ANGLE)
+                        .setTangent(Math.toRadians(-90))
+                .splineToSplineHeading(new Pose2d(PGP_BLUE_ARTIFACT.x-25, PGP_BLUE_ARTIFACT.y, Math.toRadians(-180)), Math.toRadians(-180))
+
                 .waitSeconds(intake_drop)
                 .strafeTo(ARTIFACT_LENGTH)
                 .waitSeconds(intake_drop)
