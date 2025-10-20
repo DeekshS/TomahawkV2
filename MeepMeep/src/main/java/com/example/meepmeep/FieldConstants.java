@@ -62,4 +62,6 @@ public interface FieldConstants {
 
     Pose2d BLUE_CLOSE_START = new Pose2d(-32, 63, Math.toRadians(-90));
 
+    Pose2d BLUE_GOAL_START = new Pose2d(-47.5, 51.5,  Math.toRadians(323));
+
 }

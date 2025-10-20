@@ -28,7 +28,7 @@ public class THESEUS_RED implements FieldConstants{
                 .setDimensions(16.53, 18)
                 .build();
 
-        myBot.runAction(myBot.getDrive().actionBuilder(new Pose2d(-47.5, 51.5,  Math.toRadians(323)))
+        myBot.runAction(myBot.getDrive().actionBuilder(BLUE_CLOSE_START)
                 //preload
                 .strafeToLinearHeading(RED_CLOSE_SHOOT, RED_ARTIFACT_ANGLE)
                 .waitSeconds(shoot)

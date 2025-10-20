@@ -35,29 +35,38 @@ public class Turret implements Subsystem<Turret.State> {
                 break;
             case LEFT:
                 pos += 10;
+                turretMotor.setMode(DcMotor.RunMode.RUN_TO_POSITION);
                 turretMotor.setTargetPosition(pos);
                 turretMotor.setPower(1);
-                turretMotor.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+
+                break;
             case RIGHT:
                 pos -= 10;
                 turretMotor.setTargetPosition(pos);
                 turretMotor.setPower(1);
                 turretMotor.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+                break;
             case SMALL:
                 pos = 94;
+                turretMotor.setMode(DcMotor.RunMode.RUN_TO_POSITION);
                 turretMotor.setTargetPosition(pos);
                 turretMotor.setPower(1);
-                turretMotor.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+
+                break;
             case LARGE1:
                 pos = 0;
+                turretMotor.setMode(DcMotor.RunMode.RUN_TO_POSITION);
                 turretMotor.setTargetPosition(pos);
                 turretMotor.setPower(1);
-                turretMotor.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+
+                break;
             case LARGE2:
                 pos = 0;
+                turretMotor.setMode(DcMotor.RunMode.RUN_TO_POSITION);
                 turretMotor.setTargetPosition(pos);
                 turretMotor.setPower(1);
-                turretMotor.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+
+                break;
         }
 
         currentState = state;

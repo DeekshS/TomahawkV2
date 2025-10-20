@@ -28,7 +28,7 @@ public class THESEUS_BLUE implements FieldConstants{
                 .setDimensions(16.53, 18)
                 .build();
 
-        myBot.runAction(myBot.getDrive().actionBuilder(new Pose2d(-47.5, 51.5,  Math.toRadians(323)))
+        myBot.runAction(myBot.getDrive().actionBuilder(BLUE_CLOSE_START)
                 //preload
                 .strafeToLinearHeading(BLUE_CLOSE_SHOOT, BLUE_ARTIFACT_ANGLE)
                 .waitSeconds(shoot)
@@ -38,7 +38,7 @@ public class THESEUS_BLUE implements FieldConstants{
                 .waitSeconds(intake)
                 //gate
                 .setTangent(0)
-                .splineToLinearHeading(new Pose2d(-54, 2, BLUE_ARTIFACT_ANGLE), Math.toRadians(180))
+                .splineToLinearHeading(new Pose2d(-54, -2, BLUE_ARTIFACT_ANGLE), Math.toRadians(180))
                 .waitSeconds(0.7)
                 //Score ARTIFACT_1
                 .strafeTo(BLUE_CLOSE_SHOOT)
