@@ -55,17 +55,17 @@ public class RED_AUTO implements FieldConstants{
                 .waitSeconds(shoot)
                 //ARTIFACT_1
                 .strafeToLinearHeading(ARTIFACT_1, RED_ARTIFACT_ANGLE)
-                .waitSeconds(intake_drop)
+                .waitSeconds(intake)
                 .lineToX(ARTIFACT_DIST)
-                .waitSeconds(intake_drop)
+                .waitSeconds(intake)
                 //Score ARTIFACT_1
                 .strafeToLinearHeading(SHOOTER_POS, SHOOTER_ANGLE)
                 .waitSeconds(shoot)
                 //ARTIFACT_2
                 .strafeToLinearHeading(ARTIFACT_2, RED_ARTIFACT_ANGLE)
-                .waitSeconds(intake_drop)
+                .waitSeconds(intake)
                 .strafeTo(ARTIFACT_LENGTH)
-                .waitSeconds(intake_drop)
+                .waitSeconds(intake)
                 //Score ARTIFACT_2
                 .strafeToLinearHeading(SHOOTER_POS, SHOOTER_ANGLE)
                 .waitSeconds(shoot)
