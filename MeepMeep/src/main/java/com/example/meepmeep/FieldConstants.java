@@ -17,7 +17,7 @@ public interface FieldConstants {
     double RED_ARTIFACT_ANGLE = Math.toRadians(0);
 
     //BLUE
-    double BLUE_CLOSE_ANGLE = Math.toRadians(45);
+    double BLUE_CLOSE_ANGLE = Math.toRadians(225);
     double BLUE_FAR_ANGLE = Math.toRadians(117);
     double BLUE_ARTIFACT_ANGLE = Math.toRadians(180);
 
