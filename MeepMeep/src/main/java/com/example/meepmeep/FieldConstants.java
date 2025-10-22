@@ -12,12 +12,12 @@ public interface FieldConstants {
     //-------------------------------Angles------------------------------------------
 
     //RED
-    double RED_CLOSE_ANGLE = Math.toRadians(45);
+    double RED_CLOSE_ANGLE = Math.toRadians(135);
     double RED_FAR_ANGLE = Math.toRadians(63);
     double RED_ARTIFACT_ANGLE = Math.toRadians(0);
 
     //BLUE
-    double BLUE_CLOSE_ANGLE = Math.toRadians(135);
+    double BLUE_CLOSE_ANGLE = Math.toRadians(45);
     double BLUE_FAR_ANGLE = Math.toRadians(117);
     double BLUE_ARTIFACT_ANGLE = Math.toRadians(180);
 
@@ -50,8 +50,8 @@ public interface FieldConstants {
 
 
     // ======Gates======
-    Vector2d BLUE_GATE = new Vector2d(-48, 0);
-    Vector2d RED_GATE = new Vector2d(48, 0);
+    Vector2d BLUE_GATE = new Vector2d(-54, 0);
+    Vector2d RED_GATE = new Vector2d(54, 0);
 
     // ======STARTING POSITIONS======
     Pose2d RED_FAR_START = new Pose2d(15.735, -63, Math.toRadians(90));

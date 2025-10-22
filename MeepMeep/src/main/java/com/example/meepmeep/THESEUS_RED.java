@@ -38,7 +38,7 @@ public class THESEUS_RED implements FieldConstants{
                 .waitSeconds(intake)
                 //gate
                 .setTangent(180)
-                .splineToLinearHeading(new Pose2d(54, -2, RED_ARTIFACT_ANGLE), Math.toRadians(0))
+                .splineToLinearHeading(new Pose2d(RED_GATE.x, RED_GATE.y, RED_ARTIFACT_ANGLE), Math.toRadians(0))
                 .waitSeconds(0.7)
                 //Score ARTIFACT_1
                 .strafeTo(RED_CLOSE_SHOOT)
@@ -59,7 +59,7 @@ public class THESEUS_RED implements FieldConstants{
                 .strafeTo(RED_CLOSE_SHOOT)
                 .waitSeconds(shoot)
                 //Out of launch line
-                .strafeTo(new Vector2d(RED_CLOSE_SHOOT.x+35, RED_CLOSE_SHOOT.y))
+                .strafeToLinearHeading(new Vector2d(RED_CLOSE_SHOOT.x+35, RED_CLOSE_SHOOT.y), RED_ARTIFACT_ANGLE)
                 .build());
 
 

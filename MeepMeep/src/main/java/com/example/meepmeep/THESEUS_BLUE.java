@@ -38,10 +38,10 @@ public class THESEUS_BLUE implements FieldConstants{
                 .waitSeconds(intake)
                 //gate
                 .setTangent(0)
-                .splineToLinearHeading(new Pose2d(-54, -2, BLUE_ARTIFACT_ANGLE), Math.toRadians(180))
+                .splineToLinearHeading(new Pose2d(BLUE_GATE.x, BLUE_GATE.y, BLUE_ARTIFACT_ANGLE), Math.toRadians(180))
                 .waitSeconds(0.7)
                 //Score ARTIFACT_1
-                .strafeTo(BLUE_CLOSE_SHOOT)
+                .strafeToLinearHeading(BLUE_CLOSE_SHOOT, BLUE_CLOSE_ANGLE)
                 .waitSeconds(shoot)
                 //ARTIFACT_2
                 .strafeToLinearHeading(PGP_BLUE_ARTIFACT, BLUE_ARTIFACT_ANGLE)
@@ -49,17 +49,17 @@ public class THESEUS_BLUE implements FieldConstants{
                 .waitSeconds(intake)
                 //Score ARTIFACT_2
                 .setReversed(true)
-                .splineToLinearHeading(new Pose2d(BLUE_CLOSE_SHOOT.x, BLUE_CLOSE_SHOOT.y, BLUE_ARTIFACT_ANGLE), Math.toRadians(90))
+                .splineToLinearHeading(new Pose2d(BLUE_CLOSE_SHOOT.x, BLUE_CLOSE_SHOOT.y, BLUE_ARTIFACT_ANGLE), BLUE_CLOSE_ANGLE)
                 .waitSeconds(shoot)
                 //ARTIFACT_3
                 .strafeToLinearHeading(GPP_BLUE_ARTIFACT, BLUE_ARTIFACT_ANGLE)
                 .strafeTo(new Vector2d(-ARTIFACT_DIST - 8.7, GPP_BLUE_ARTIFACT.y))
                 .waitSeconds(intake)
                 //Score ARTIFACT_3
-                .strafeTo(BLUE_CLOSE_SHOOT)
+                .strafeToLinearHeading(BLUE_CLOSE_SHOOT, BLUE_CLOSE_ANGLE)
                 .waitSeconds(shoot)
                 //Out of launch line
-                .strafeTo(new Vector2d(BLUE_CLOSE_SHOOT.x-35, BLUE_CLOSE_SHOOT.y))
+                .strafeToLinearHeading(new Vector2d(BLUE_CLOSE_SHOOT.x-35, BLUE_CLOSE_SHOOT.y), BLUE_ARTIFACT_ANGLE)
                 .build());
 
 
