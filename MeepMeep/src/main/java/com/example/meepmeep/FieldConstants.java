@@ -1,10 +1,9 @@
 package com.example.meepmeep;
+
 import com.acmerobotics.roadrunner.Pose2d;
 import com.acmerobotics.roadrunner.Vector2d;
 
 public interface FieldConstants {
-
-    //-------------------------------Timings------------------------------------------
 
     double intake = 0.2;
     double shoot = 2;
@@ -17,9 +16,9 @@ public interface FieldConstants {
     double RED_ARTIFACT_ANGLE = Math.toRadians(0);
 
     //BLUE
-    double BLUE_CLOSE_ANGLE = Math.toRadians(135);
+    double BLUE_CLOSE_ANGLE = Math.toRadians(45);
     double BLUE_FAR_ANGLE = Math.toRadians(117);
-    double BLUE_ARTIFACT_ANGLE = Math.toRadians(180);
+    double BLUE_ARTIFACT_ANGLE = Math.toRadians(90);
 
     //-------------------------------Coordinates------------------------------------------
 
@@ -38,14 +37,14 @@ public interface FieldConstants {
     Vector2d RED_FAR_SHOOT = new Vector2d(15, -58);
 
     // ======BLUE ARTIFACTS======
-    Vector2d GPP_BLUE_ARTIFACT = new Vector2d(-30.5, -36);
-    Vector2d PGP_BLUE_ARTIFACT = new Vector2d(-30.5, -12);
-    Vector2d PPG_BLUE_ARTIFACT = new Vector2d(-30.5, 12);
+    Vector2d GPP_BLUE_ARTIFACT = new Vector2d(30.5, 12);
+    Vector2d PGP_BLUE_ARTIFACT = new Vector2d(30.5, 12);
+    Vector2d PPG_BLUE_ARTIFACT = new Vector2d(-30.5+24, 12);
     Vector2d HP_BLUE_ARTIFACT = new Vector2d(-46.5,-52);
 
 
     // ======Blue Shooting Locations======
-    Vector2d BLUE_CLOSE_SHOOT = new Vector2d(-10,12);
+    Vector2d BLUE_CLOSE_SHOOT = new Vector2d(12,10);
     Vector2d BLUE_FAR_SHOOT = new Vector2d(-15, -58);
 
 
@@ -60,7 +59,7 @@ public interface FieldConstants {
 
     Pose2d BLUE_FAR_START = new Pose2d(-15.735, -63, Math.toRadians(90));
 
-    Pose2d BLUE_CLOSE_START = new Pose2d(-32, 63, Math.toRadians(-90));
+    Pose2d BLUE_CLOSE_START = new Pose2d(63, 32, Math.toRadians(-180));
 
     Pose2d BLUE_GOAL_START = new Pose2d(-47.5, 51.5,  Math.toRadians(323));
 

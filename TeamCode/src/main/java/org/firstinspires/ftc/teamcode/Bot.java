@@ -1,7 +1,5 @@
 package org.firstinspires.ftc.teamcode;
 
-import static org.firstinspires.ftc.teamcode.Bot.State.INTAKE;
-import static org.firstinspires.ftc.teamcode.Bot.State.TRANSFER;
 
 import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
@@ -14,19 +12,15 @@ import org.firstinspires.ftc.teamcode.subsystems.Outtake;
 import org.firstinspires.ftc.teamcode.subsystems.Subsystems;
 import org.firstinspires.ftc.teamcode.subsystems.Turret;
 
-import java.util.ArrayList;
-import java.util.List;
 
 public class Bot {
 
     public Subsystems subsystems;
     LinearOpMode mode;
 
-    private List<State> states = List.of(State.INTAKE, State.TRANSFER, State.SHOOT);
-
-    Turret turret = new Turret(mode);
-
     Toggle outtakeToggle = new Toggle();
+    Boolean outtakeUpdateLoop = false;
+
     Toggle resetIMUToggle = new Toggle();
     Toggle velocityToggle = new Toggle();
 
@@ -43,30 +37,25 @@ public class Bot {
         subsystems.driveTrain.update();
 
         if (mode.gamepad2.triangle) {
-            turret.setState(Turret.State.SMALL);
-            subsystems.outtake.setVelocity(subsystems.outtake.CLOSE_VELOCITY);
+            subsystems.turret.setState(Turret.State.LARGE_BLUE);
+//          // change velocity
         }
-        if (mode.gamepad2.square) {
-            turret.setState(Turret.State.LARGE1);
-            subsystems.outtake.setVelocity(subsystems.outtake.FAR_VELOCITY);
-        }
+
         if (mode.gamepad2.circle) {
-            turret.setState(Turret.State.LARGE2);
-            subsystems.outtake.setVelocity(subsystems.outtake.FAR_VELOCITY);
+            subsystems.turret.setState(Turret.State.SMALL_BLUE);
+
         }
+
+
         if (outtakeToggle.get(mode.gamepad2.left_stick_button)) {
-            if (subsystems.outtake.getState() == Outtake.State.MOVING) {
-                subsystems.outtake.setState(Outtake.State.NONE);
-            } else {
-                subsystems.outtake.setState(Outtake.State.MOVING);
-            }
+            outtakeUpdateLoop = !outtakeUpdateLoop;
         }
 
         if (mode.gamepad1.left_trigger > 0) {
             subsystems.intake.setState(Intake.State.REVERSE);
         }
 
-        if (mode.gamepad1.right_trigger > 0) {
+        else if (mode.gamepad1.right_trigger > 0) {
             subsystems.intake.setState(Intake.State.INTAKE);
         }
 
@@ -75,36 +64,19 @@ public class Bot {
         }
 
 
-        if (mode.gamepad1.left_stick_button) {
-            subsystems.driveTrain.resetIMU();
-            mode.gamepad1.rumble(100);
-        }
-
-
-        if (mode.gamepad1.right_stick_button) {
-            subsystems.driveTrain.s = DriveTrain.State.ROBOTCENTRIC;
-        }
-
         if (velocityToggle.get(mode.gamepad2.a)) {
-            subsystems.outtake.isFar = !subsystems.outtake.isFar;
+            subsystems.outtake.toggleIsFar();
         }
 
-
-
-
+        subsystems.outtake.setState(outtakeUpdateLoop ? Outtake.State.MOVING : Outtake.State.NONE);
 
 
         subsystems.outtake.addTelemetry();
+        mode.telemetry.addLine("\n");
+        subsystems.turret.addTelemetry();
         mode.telemetry.update();
 
 
-    }
-
-
-    public enum State {
-        INTAKE,
-        TRANSFER,
-        SHOOT
     }
 
 }

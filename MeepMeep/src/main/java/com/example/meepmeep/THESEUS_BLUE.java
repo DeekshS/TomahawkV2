@@ -21,7 +21,7 @@ public class THESEUS_BLUE implements FieldConstants{
     }
 
     public static void main(String[] args) {
-        MeepMeep meepMeep = new MeepMeep(800);
+        MeepMeep meepMeep = new MeepMeep(700);
 
         RoadRunnerBotEntity myBot = new DefaultBotBuilder(meepMeep)
                 .setConstraints(60, 60, 2.5, 3, 18)
@@ -73,6 +73,7 @@ public class THESEUS_BLUE implements FieldConstants{
         meepMeep.setBackground(bg)
                 .setDarkMode(true)
                 .setBackgroundAlpha(0.95f)
+
                 .addEntity(myBot)
                 .start();
 

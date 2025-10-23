@@ -6,6 +6,5 @@ public interface Subsystem<State> {
 
     State getState();
 
-    void test();
 
 }

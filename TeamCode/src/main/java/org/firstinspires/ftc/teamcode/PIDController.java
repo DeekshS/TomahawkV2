@@ -31,19 +31,15 @@ public class PIDController {
 
     public double update(double error) {
 
-        if (Math.abs(error) <= tolerance) {
-            return 0;
-        }
+//        double deltaTime = pidTimer.seconds();
+//        pidTimer.reset();
 
-        double deltaTime = pidTimer.seconds();
-        pidTimer.reset();
+//        double derivative = (error - lastError) / deltaTime;
 
-        double derivative = (error - lastError) / deltaTime;
-
-        double output = (Kp * error) + (Kv * setPoint) + (Kd * derivative);
+        double output = (Kp * error) + (Kv * setPoint);
 
 //        integralSum += error * deltaTime;
-        lastError = error;
+//        lastError = error;
 
         return output;
 

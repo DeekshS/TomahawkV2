@@ -21,13 +21,12 @@ public class Outtake implements Subsystem<Outtake.State> {
 
     public State currentState = Outtake.State.NONE;
 
-    //public static int FAR_VELOCITY = 2380;
-    public static int FAR_VELOCITY = 2180;
-    public static int CLOSE_VELOCITY = 2000;
+    public static int FAR_VELOCITY = 2350;
+    public static int CLOSE_VELOCITY = 1850;
 
     public boolean isFar = true;
 
-    public double SETPOINT;
+    public double SETPOINT = FAR_VELOCITY;
     public double pidOutput;
     double error;
 
@@ -48,9 +47,10 @@ public class Outtake implements Subsystem<Outtake.State> {
         motor1.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         motor2.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
 
+        velocityController = new PIDController(P, I, D, V, SETPOINT, 1);
+
         setState(currentState);
 
-        velocityController = new PIDController(P, I, D, V, SETPOINT, 1);
     }
 
     public void setState(State state) {
@@ -61,19 +61,7 @@ public class Outtake implements Subsystem<Outtake.State> {
                 break;
 
             case MOVING:
-                SETPOINT = isFar ? FAR_VELOCITY : CLOSE_VELOCITY;
-                velocityController.setPoint = SETPOINT;
-                error = SETPOINT - Math.abs(getVelocity());
-
-                pidOutput = velocityController.update(error);
-
-                setVelocity(pidOutput);
-
-                velocityController.Kp = P;
-                velocityController.Ki = I;
-                velocityController.Kd = D;
-                velocityController.Kv = V;
-
+                updateLoop();
                 break;
         }
 
@@ -92,58 +80,68 @@ public class Outtake implements Subsystem<Outtake.State> {
         mode.telemetry.addData("Velocity", Math.abs(getVelocity()));
         mode.telemetry.addData("Set point", SETPOINT);
         mode.telemetry.addData("PID Output", pidOutput);
+        mode.telemetry.addData("Is Far", isFar);
+
 
     }
-
-    public void test() { setState(State.MOVING); }
 
     public double getVelocity() {
         return motor1.getVelocity();
     }
 
     public void setVelocity(double velocity) {
-        motor1.setVelocity(-velocity);
-        motor2.setVelocity(velocity);
+        motor1.setVelocity(velocity);
+        motor2.setVelocity(-velocity);
+    }
+
+    public void updateLoop() {
+
+        SETPOINT = isFar ? FAR_VELOCITY : CLOSE_VELOCITY;
+        velocityController.setPoint = SETPOINT;
+        error = SETPOINT - Math.abs(getVelocity());
+
+        pidOutput = velocityController.update(error);
+
+        setVelocity(pidOutput);
+
+        velocityController.Kp = P;
+        velocityController.Ki = I;
+        velocityController.Kd = D;
+        velocityController.Kv = V;
+
+    }
+
+    public void toggleIsFar() {
+        isFar = !isFar;
     }
 
 
-//    public class Auto {
-//
-//        public Action outtake() {
-//            return new Action() {
-//
-//                private boolean init = false;
-//
-//                @Override
-//                public boolean run(@NonNull TelemetryPacket telemetryPacket) {
-//
-//                    if (!init) {
-//                        setState(State.MOVING);
-//                        init = true;
-//                    }
-//
-//                    return motor1.getVelocity() <= 2000;
-//                }
-//
-//            };
-//        }
-//
-//        public Action stopOuttake()  {
-//            return new Action() {
-//
-//                private boolean init = false;
-//
-//                @Override
-//                public boolean run(@NonNull TelemetryPacket telemetryPacket) {
-//
-//                    setState(State.NONE);
-//                    return false;
-//                }
-//
-//            };
-//        }
-//
-//    }
+
+
+
+    public Action shoot_close() {
+
+        return new Action() {
+
+            private boolean init = false;
+
+
+            @Override
+            public boolean run(@NonNull TelemetryPacket telemetryPacket) {
+
+                if (!init) {
+                    toggleIsFar();
+                    init = true;
+                }
+
+                setState(State.MOVING);
+
+                return Math.abs(getVelocity()) <= CLOSE_VELOCITY;
+            }
+
+        };
+    }
+
 
     public enum State {
         MOVING, NONE

@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.subsystems;
 
 import androidx.annotation.NonNull;
 
+import com.acmerobotics.dashboard.config.Config;
 import com.acmerobotics.dashboard.telemetry.TelemetryPacket;
 import com.acmerobotics.roadrunner.Action;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
@@ -9,18 +10,32 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 
+@Config
 public class Turret implements Subsystem<Turret.State> {
 
     public DcMotorEx turretMotor;
 
     private State currentState = State.STOP;
-    private int pos;
+    public static int pos = 0;
+
+    public static int SMALL_RED = 0;
+    public static int SMALL_BLUE = 90;
+
+    public static int LARGE_RED = 0;
+    public static int LARGE_BLUE = 100;
+
+
+
+    LinearOpMode mode;
+
     public Turret(LinearOpMode mode) {
+        this.mode = mode;
+
         turretMotor = mode.hardwareMap.get(DcMotorEx.class, "turret");
 
         turretMotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         turretMotor.setPower(0);
-        turretMotor.setTargetPosition(pos);
+        turretMotor.setTargetPosition(0);
         turretMotor.setMode(DcMotor.RunMode.RUN_TO_POSITION);
 
 
@@ -31,41 +46,51 @@ public class Turret implements Subsystem<Turret.State> {
 
         switch (state) {
             case STOP:
-                turretMotor.setPower(0);
+                turretMotor.setTargetPosition(0);
+                turretMotor.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+                turretMotor.setPower(1);
                 break;
+
             case LEFT:
                 pos += 10;
-                turretMotor.setMode(DcMotor.RunMode.RUN_TO_POSITION);
                 turretMotor.setTargetPosition(pos);
+                turretMotor.setMode(DcMotor.RunMode.RUN_TO_POSITION);
                 turretMotor.setPower(1);
-
                 break;
+
             case RIGHT:
                 pos -= 10;
                 turretMotor.setTargetPosition(pos);
-                turretMotor.setPower(1);
                 turretMotor.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+                turretMotor.setPower(1);
                 break;
-            case SMALL:
-                pos = 94;
-                turretMotor.setMode(DcMotor.RunMode.RUN_TO_POSITION);
-                turretMotor.setTargetPosition(pos);
-                turretMotor.setPower(1);
 
+            case SMALL_RED:
+                pos = SMALL_RED;
+                turretMotor.setTargetPosition(pos);
+                turretMotor.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+                turretMotor.setPower(1);
                 break;
-            case LARGE1:
-                pos = 0;
-                turretMotor.setMode(DcMotor.RunMode.RUN_TO_POSITION);
-                turretMotor.setTargetPosition(pos);
-                turretMotor.setPower(1);
 
+            case SMALL_BLUE:
+                pos = SMALL_BLUE;
+                turretMotor.setTargetPosition(pos);
+                turretMotor.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+                turretMotor.setPower(1);
                 break;
-            case LARGE2:
-                pos = 0;
-                turretMotor.setMode(DcMotor.RunMode.RUN_TO_POSITION);
-                turretMotor.setTargetPosition(pos);
-                turretMotor.setPower(1);
 
+            case LARGE_RED:
+                pos = LARGE_RED;
+                turretMotor.setTargetPosition(pos);
+                turretMotor.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+                turretMotor.setPower(1);
+                break;
+
+            case LARGE_BLUE:
+                pos = LARGE_BLUE;
+                turretMotor.setTargetPosition(pos);
+                turretMotor.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+                turretMotor.setPower(1);
                 break;
         }
 
@@ -77,11 +102,17 @@ public class Turret implements Subsystem<Turret.State> {
         return currentState;
     }
 
-    public void test() {}
+    public void addTelemetry() {
+
+        mode.telemetry.addData("Turret State", currentState);
+        mode.telemetry.addData("Current Position", turretMotor.getCurrentPosition());
+        mode.telemetry.addData("Target Position", turretMotor.getTargetPosition());
+
+    }
 
 
     public enum State {
-       STOP, LEFT, RIGHT, LARGE1, LARGE2, SMALL
+       STOP, LEFT, RIGHT, LARGE_RED, LARGE_BLUE, SMALL_BLUE, SMALL_RED
     }
 
 }
