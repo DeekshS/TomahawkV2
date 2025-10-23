@@ -25,8 +25,8 @@ public class TestAuto extends LinearOpMode implements FIELD {
 
         MecanumDrive drive = new MecanumDrive(hardwareMap, BLUE_CLOSE_START);
 
-        TrajectoryActionBuilder path1 = drive.actionBuilder(BLUE_CLOSE_START)
-                .strafeToLinearHeading(BLUE_CLOSE_SHOOT, BLUE_CLOSE_ANGLE);
+//        TrajectoryActionBuilder path1 = drive.actionBuilder(BLUE_CLOSE_START)
+//                .strafeToLinearHeading(BLUE_CLOSE_SHOOT, BLUE_CLOSE_ANGLE);
 
 //                .strafeToLinearHeading(PPG_BLUE_ARTIFACT, BLUE_ARTIFACT_ANGLE)
 //                .strafeToLinearHeading(new Vector2d(-30.5+24, 48), Math.PI/2)
@@ -57,12 +57,47 @@ public class TestAuto extends LinearOpMode implements FIELD {
         Actions.runBlocking(
                 drive.actionBuilder(BLUE_CLOSE_START)
                         .strafeToLinearHeading(BLUE_CLOSE_SHOOT, BLUE_CLOSE_ANGLE)
-                        .stopAndAdd(subsystems.outtake.shoot_close())
-                        .stopAndAdd(subsystems.intake.intake(2))
 
+//                        YOU CAN UNCOMMENT THIS AND TEST IT IF IT DOESNT WORK DW ABOU IT
+
+//                        .stopAndAdd(subsystems.outtake.shoot_close())
+//                        .stopAndAdd(subsystems.intake.intake(2))
 
                         .strafeToLinearHeading(PPG_BLUE_ARTIFACT, BLUE_ARTIFACT_ANGLE)
-                        .strafeToLinearHeading(new Vector2d(-30.5+24, 48), Math.PI/2)
+                        .lineToY(PPG_BLUE_ARTIFACT.y+24)
+                        .waitSeconds(intake)
+//                //gate
+                        .setTangent(-Math.PI/2)
+                        .splineToLinearHeading(new Pose2d(BLUE_GATE.x, BLUE_GATE.y, BLUE_ARTIFACT_ANGLE), Math.toRadians(90))
+                        .waitSeconds(0.7)
+                //Score ARTIFACT_1
+                        .strafeToLinearHeading(BLUE_CLOSE_SHOOT, BLUE_CLOSE_ANGLE)
+                        .waitSeconds(shoot)
+//                //ARTIFACT_2
+                        .strafeToLinearHeading(PGP_BLUE_ARTIFACT, BLUE_ARTIFACT_ANGLE)
+//                .strafeTo(new Vector2d(-ARTIFACT_DIST-8.7, PGP_BLUE_ARTIFACT.y))
+                        .setTangent(Math.PI/2)
+                        .lineToY(PGP_BLUE_ARTIFACT.y+24)
+
+                        .waitSeconds(intake)
+//                //Score ARTIFACT_2
+                        .setReversed(true)
+                        .splineToLinearHeading(new Pose2d(BLUE_CLOSE_SHOOT.x, BLUE_CLOSE_SHOOT.y, BLUE_CLOSE_ANGLE), Math.toRadians(-45))
+                        .waitSeconds(shoot)
+//                //ARTIFACT_3
+                        .strafeToLinearHeading(GPP_BLUE_ARTIFACT, BLUE_ARTIFACT_ANGLE)
+//                .strafeTo(new Vector2d(-ARTIFACT_DIST - 8.7, GPP_RED_ARTIFACT.y))
+                        .setTangent(Math.PI/2)
+                        .lineToY(GPP_BLUE_ARTIFACT.y+24)
+
+                        .waitSeconds(intake)
+//                //Score ARTIFACT_3
+                        .strafeToLinearHeading(BLUE_CLOSE_SHOOT, BLUE_CLOSE_ANGLE)
+                        .waitSeconds(shoot)
+//                //Out of launch line
+                        .strafeToLinearHeading(new Vector2d(BLUE_CLOSE_SHOOT.x-35, BLUE_CLOSE_SHOOT.y), BLUE_CLOSE_ANGLE)
+
+
                         .build()
         );
 
