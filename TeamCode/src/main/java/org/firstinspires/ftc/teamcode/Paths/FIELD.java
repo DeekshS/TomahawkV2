@@ -5,7 +5,7 @@ import com.acmerobotics.roadrunner.Vector2d;
 
 public interface FIELD {
 
-    double intake = 0.2;
+    double intake = 0;
     double shoot = 2;
 
     //-------------------------------Angles------------------------------------------
@@ -37,9 +37,9 @@ public interface FIELD {
     Vector2d RED_FAR_SHOOT = new Vector2d(15, -58);
 
     // ======BLUE ARTIFACTS======
-    Vector2d GPP_BLUE_ARTIFACT = new Vector2d(30.5, 12);
-    Vector2d PGP_BLUE_ARTIFACT = new Vector2d(30.5, 12);
-    Vector2d PPG_BLUE_ARTIFACT = new Vector2d(-30.5+24, 12);
+    Vector2d GPP_BLUE_ARTIFACT = new Vector2d(-35, 30);
+    Vector2d PGP_BLUE_ARTIFACT = new Vector2d(-12, 30);
+    Vector2d PPG_BLUE_ARTIFACT = new Vector2d(12, 30);
     Vector2d HP_BLUE_ARTIFACT = new Vector2d(-46.5,-52);
 
 
@@ -49,7 +49,7 @@ public interface FIELD {
 
 
     // ======Gates======
-    Vector2d BLUE_GATE = new Vector2d(-48, 0);
+    Vector2d BLUE_GATE = new Vector2d(-5, 58);
     Vector2d RED_GATE = new Vector2d(48, 0);
 
     // ======STARTING POSITIONS======
@@ -59,7 +59,7 @@ public interface FIELD {
 
     Pose2d BLUE_FAR_START = new Pose2d(-15.735, -63, Math.toRadians(90));
 
-    Pose2d BLUE_CLOSE_START = new Pose2d(63, 32, Math.toRadians(-180));
+    Pose2d BLUE_CLOSE_START = new Pose2d(63, 32, Math.toRadians(90));
 
     Pose2d BLUE_GOAL_START = new Pose2d(-47.5, 51.5,  Math.toRadians(323));
 
