@@ -30,11 +30,11 @@ public class THESEUS_BLUE implements FieldConstants{
 
         myBot.runAction(myBot.getDrive().actionBuilder(BLUE_CLOSE_START)
                 //preload
-                .strafeToLinearHeading(BLUE_CLOSE_SHOOT, BLUE_CLOSE_ANGLE)
+                .strafeToLinearHeading(BLUE_CLOSE_SHOOT, BLUE_ARTIFACT_ANGLE)
                 .waitSeconds(shoot)
                 //ARTIFACT_1
                 .strafeToLinearHeading(PPG_BLUE_ARTIFACT, BLUE_ARTIFACT_ANGLE)
-                .lineToY(PPG_BLUE_ARTIFACT.y+24)
+                .lineToY(PPG_BLUE_ARTIFACT.y+ARTIFACT_DIST)
                 .waitSeconds(intake)
 //                //gate
                 .setTangent(-Math.PI/2)
@@ -47,8 +47,7 @@ public class THESEUS_BLUE implements FieldConstants{
                 .strafeToLinearHeading(PGP_BLUE_ARTIFACT, BLUE_ARTIFACT_ANGLE)
 //                .strafeTo(new Vector2d(-ARTIFACT_DIST-8.7, PGP_BLUE_ARTIFACT.y))
                 .setTangent(Math.PI/2)
-                .lineToY(PGP_BLUE_ARTIFACT.y+24)
-
+                .lineToY(PGP_BLUE_ARTIFACT.y+ARTIFACT_DIST)
                 .waitSeconds(intake)
 //                //Score ARTIFACT_2
                 .setReversed(true)
@@ -58,8 +57,7 @@ public class THESEUS_BLUE implements FieldConstants{
                 .strafeToLinearHeading(GPP_BLUE_ARTIFACT, BLUE_ARTIFACT_ANGLE)
 //                .strafeTo(new Vector2d(-ARTIFACT_DIST - 8.7, GPP_RED_ARTIFACT.y))
                 .setTangent(Math.PI/2)
-                .lineToY(GPP_BLUE_ARTIFACT.y+24)
-
+                .lineToY(GPP_BLUE_ARTIFACT.y+ARTIFACT_DIST)
                 .waitSeconds(intake)
 //                //Score ARTIFACT_3
                 .strafeToLinearHeading(BLUE_CLOSE_SHOOT, BLUE_CLOSE_ANGLE)

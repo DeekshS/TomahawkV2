@@ -71,13 +71,13 @@ public final class MecanumDrive {
         public double kA = 0.000019;
 
         // path profile parameters (in inches)
-        public double maxWheelVel = 50;
+        public double maxWheelVel = 75;
         public double minProfileAccel = -30;
-        public double maxProfileAccel = 50;
+        public double maxProfileAccel = 70;
 
         // turn profile parameters (in radians)
-        public double maxAngVel = Math.PI; // shared with path
-        public double maxAngAccel = Math.PI;
+        public double maxAngVel = 1.7*Math.PI; // shared with path
+        public double maxAngAccel = 1.7*Math.PI;
 
         // path controller gains
         public double axialGain = 10.0;
