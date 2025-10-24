@@ -39,7 +39,7 @@ public interface FieldConstants {
     // ======BLUE ARTIFACTS======
     Vector2d GPP_BLUE_ARTIFACT = new Vector2d(-35, 30);
     Vector2d PGP_BLUE_ARTIFACT = new Vector2d(-12, 30);
-    Vector2d PPG_BLUE_ARTIFACT = new Vector2d(12, 30);
+    Vector2d PPG_BLUE_ARTIFACT = new Vector2d(12, 30+35);
     Vector2d HP_BLUE_ARTIFACT = new Vector2d(-46.5,-52);
 
 

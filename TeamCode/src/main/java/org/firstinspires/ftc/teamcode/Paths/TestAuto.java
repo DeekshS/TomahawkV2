@@ -45,7 +45,6 @@ public class TestAuto extends LinearOpMode implements FIELD {
 //        Actions.runBlocking(
 //                new SequentialAction(
 //                        new ParallelAction(
-//                                path1.build(),
 //                                subsystems.outtake.shoot_close()
 //                        ),
 //                        subsystems.intake.intake(2.5)
@@ -53,21 +52,27 @@ public class TestAuto extends LinearOpMode implements FIELD {
 //        );
 
 
-
         Actions.runBlocking(
                 drive.actionBuilder(BLUE_CLOSE_START)
                         .strafeToLinearHeading(BLUE_CLOSE_SHOOT, BLUE_CLOSE_ANGLE)
 
-//                        YOU CAN UNCOMMENT THIS AND TEST IT IF IT DOESNT WORK DW ABOUT IT
-
-//                        .stopAndAdd(subsystems.outtake.shoot_close())
-//                        .stopAndAdd(subsystems.intake.intake(2))
+                        .afterTime(.25, subsystems.outtake.shoot_close())
+                        .stopAndAdd(subsystems.intake.intake(2))
+                        .waitSeconds(5)
+                        .stopAndAdd(subsystems.intake.stop())
+//
+//
+//                        .afterTime(0, subsystems.intake.intake(1))
 
 
                         .strafeToLinearHeading(PPG_BLUE_ARTIFACT, BLUE_ARTIFACT_ANGLE)
 //                        .stopAndAdd(subsystems.intake.intake(5))
-                        .lineToY(PPG_BLUE_ARTIFACT.y+ARTIFACT_DIST)
+//                        .lineToY(PPG_BLUE_ARTIFACT.y+ARTIFACT_DIST)
                         .waitSeconds(intake)
+
+                        .stopAndAdd(subsystems.intake.stop())
+
+
 //                //gate
 //                        .setTangent(Math.PI/2)
                         .strafeTo(new Vector2d(PPG_BLUE_ARTIFACT.x, PPG_BLUE_ARTIFACT.y))
