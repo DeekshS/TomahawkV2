@@ -58,7 +58,7 @@ public class TestAuto extends LinearOpMode implements FIELD {
                 drive.actionBuilder(BLUE_CLOSE_START)
                         .strafeToLinearHeading(BLUE_CLOSE_SHOOT, BLUE_CLOSE_ANGLE)
 
-//                        YOU CAN UNCOMMENT THIS AND TEST IT IF IT DOESNT WORK DW ABOU IT
+//                        YOU CAN UNCOMMENT THIS AND TEST IT IF IT DOESNT WORK DW ABOUT IT
 
 //                        .stopAndAdd(subsystems.outtake.shoot_close())
 //                        .stopAndAdd(subsystems.intake.intake(2))

@@ -1,4 +1,4 @@
 package org.firstinspires.ftc.teamcode.Paths;
 
-public class Red10 {
+public class Red12 {
 }
