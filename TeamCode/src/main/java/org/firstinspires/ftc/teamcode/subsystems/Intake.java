@@ -53,26 +53,52 @@ public class Intake implements Subsystem<Intake.State> {
 
         return new Action() {
 
-            ElapsedTime timer = null;
+            ElapsedTime timer = new ElapsedTime();
+
+            boolean init = false;
 
             @Override
             public boolean run(@NonNull TelemetryPacket telemetryPacket) {
 
-                if (timer == null) {
-                    timer = new ElapsedTime();
+                if (!init) {
+                    setState(State.INTAKE);
+                    init = true;
                 }
 
                 if (timer.seconds() < time) {
-                    setState(State.INTAKE);
                     return true;
                 }
-
-                if (timer.seconds() >= time) {
+//
+                else if (timer.seconds() >= time) {
                     setState(State.REST);
+                    telemetryPacket.put("Status", "stop");
                     return false;
                 }
 
+                telemetryPacket.put("Intake Status", "running");
+                telemetryPacket.put("Timer Status", timer.seconds());
+
                 return true;
+
+            }
+
+        };
+    }
+
+
+    public Action stop() {
+
+        return new Action() {
+
+            ElapsedTime timer = null;
+
+            boolean init = false;
+
+            @Override
+            public boolean run(@NonNull TelemetryPacket telemetryPacket) {
+
+               setState(State.REST);
+                return false;
 
             }
 
