@@ -11,6 +11,7 @@ import org.firstinspires.ftc.teamcode.PIDController;
 import org.firstinspires.ftc.teamcode.subsystems.Outtake;
 
 @TeleOp
+@Config
 public class VelocityTest extends LinearOpMode {
 
     public static double FAR_VELOCITY = 2380;

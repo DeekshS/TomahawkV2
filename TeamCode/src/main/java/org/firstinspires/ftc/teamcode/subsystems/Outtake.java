@@ -22,9 +22,10 @@ public class Outtake implements Subsystem<Outtake.State> {
     public State currentState = Outtake.State.NONE;
 
     public static int FAR_VELOCITY = 2350;
+//    public static int CLOSE_VELOCITY = 1850;
     public static int CLOSE_VELOCITY = 1850;
 
-    public boolean isFar = true;
+    public boolean isFar = false;
 
     public double SETPOINT = FAR_VELOCITY;
     public double pidOutput;
@@ -62,6 +63,10 @@ public class Outtake implements Subsystem<Outtake.State> {
 
             case MOVING:
                 updateLoop();
+                break;
+
+            case REVERSE:
+                setVelocity(-1000);
                 break;
         }
 
@@ -117,8 +122,6 @@ public class Outtake implements Subsystem<Outtake.State> {
 
 
 
-
-
     public Action shoot_close() {
 
         return new Action() {
@@ -130,11 +133,12 @@ public class Outtake implements Subsystem<Outtake.State> {
             public boolean run(@NonNull TelemetryPacket telemetryPacket) {
 
                 if (!init) {
-                    toggleIsFar();
                     init = true;
                 }
 
                 setState(State.MOVING);
+
+                telemetryPacket.put("VELOCITY", Math.abs(getVelocity()));
 
                 return Math.abs(getVelocity()) <= CLOSE_VELOCITY;
             }
@@ -142,9 +146,49 @@ public class Outtake implements Subsystem<Outtake.State> {
         };
     }
 
+    public Action shoot_stop() {
+
+        return new Action() {
+
+            @Override
+            public boolean run(@NonNull TelemetryPacket telemetryPacket) {
+
+                setState(State.NONE);
+
+                return false;
+            }
+
+        };
+    }
+
+
+    public Action shoot_reverse() {
+
+        return new Action() {
+
+            private boolean init = false;
+
+            @Override
+            public boolean run(@NonNull TelemetryPacket telemetryPacket) {
+
+                if (!init) {
+                    init = true;
+                }
+
+                setState(State.REVERSE);
+
+                telemetryPacket.put("VELOCITY", Math.abs(getVelocity()));
+
+                return Math.abs(getVelocity()) <= 1000-25;
+            }
+
+        };
+    }
+
+
 
     public enum State {
-        MOVING, NONE
+        MOVING, NONE, REVERSE
     }
 }
 
