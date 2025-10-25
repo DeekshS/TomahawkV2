@@ -32,6 +32,8 @@ public class Outtake implements Subsystem<Outtake.State> {
 
     public static double P = 8.25, I = 0, D = 0, V = 0.47;
 
+    public static double velocity_tolerance = 50;
+
     PIDController velocityController;
 
     LinearOpMode mode;
@@ -130,13 +132,69 @@ public class Outtake implements Subsystem<Outtake.State> {
             public boolean run(@NonNull TelemetryPacket telemetryPacket) {
 
                 if (!init) {
-                    toggleIsFar();
+                    isFar = false;
                     init = true;
                 }
 
-                setState(State.MOVING);
+                SETPOINT = CLOSE_VELOCITY - 50;
+                velocityController.setPoint = SETPOINT;
+                error = SETPOINT - Math.abs(getVelocity());
 
-                return Math.abs(getVelocity()) <= CLOSE_VELOCITY;
+                pidOutput = velocityController.update(error);
+
+                setVelocity(pidOutput);
+
+//                setState(State.MOVING);
+
+                return Math.abs(getVelocity() - velocity_tolerance) <= CLOSE_VELOCITY;
+            }
+
+        };
+    }
+
+    public Action shoot_stop() {
+
+        return new Action() {
+
+            @Override
+            public boolean run(@NonNull TelemetryPacket telemetryPacket) {
+
+
+                setVelocity(0);
+
+                return false;
+            }
+
+        };
+    }
+
+
+    public Action shoot_reverse() {
+
+        return new Action() {
+
+            private boolean init = false;
+
+
+            @Override
+            public boolean run(@NonNull TelemetryPacket telemetryPacket) {
+
+                if (!init) {
+                    isFar = false;
+                    init = true;
+                }
+
+                SETPOINT = -500;
+                velocityController.setPoint = SETPOINT;
+                error = SETPOINT - Math.abs(getVelocity());
+
+                pidOutput = velocityController.update(error);
+
+                setVelocity(pidOutput);
+
+//                setState(State.MOVING);
+
+                return Math.abs(getVelocity() - velocity_tolerance) >= -500;
             }
 
         };
