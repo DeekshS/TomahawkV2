@@ -41,6 +41,7 @@ public class BlueAuto extends LinearOpMode implements FIELD {
 
         Action artifact2 = drive.actionBuilder(new Pose2d(BLUE_CLOSE_SHOOT.x, BLUE_CLOSE_SHOOT.y, BLUE_CLOSE_ANGLE))
             .strafeToLinearHeading(PGP_BLUE_ARTIFACT, BLUE_ARTIFACT_ANGLE)
+                .setTangent(Math.PI/2)
             .lineToY(PGP_BLUE_ARTIFACT.y+ARTIFACT_DIST)
 
             .build();
@@ -89,7 +90,7 @@ public class BlueAuto extends LinearOpMode implements FIELD {
 
 
                    new ParallelAction(
-//                           preload,
+                           preload,
                            subsystems.outtake.shoot_close()
                    ),
 
@@ -97,20 +98,32 @@ public class BlueAuto extends LinearOpMode implements FIELD {
 
                     subsystems.outtake.shoot_stop(),
 
-                    new SleepAction(5),
+                    new SleepAction(1),
 
 
-
-                    //action test
                     new ParallelAction(
+                            artifact1,
 
                             subsystems.intake.intake(4),
                             subsystems.outtake.shoot_reverse(4)
                     ),
-                    new SleepAction(2),
 
-                    subsystems.outtake.shoot_close(),
-                    subsystems.intake.intake(5)
+                    subsystems.intake.stop(),
+
+
+
+                    new ParallelAction(
+                        artifact1_return,
+                        subsystems.intake.intakeReverse(0.5),
+                        subsystems.outtake.shoot_reverse(1)
+                 ),
+                    new SequentialAction(
+                        subsystems.outtake.shoot_close(),
+                        subsystems.intake.intake(5)
+                    ),
+
+                    new SleepAction(5),
+                    subsystems.outtake.shoot_stop()
 
 
 

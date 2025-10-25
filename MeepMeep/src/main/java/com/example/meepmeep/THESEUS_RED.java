@@ -21,7 +21,7 @@ public class THESEUS_RED implements FieldConstants{
     }
 
     public static void main(String[] args) {
-        MeepMeep meepMeep = new MeepMeep(800);
+        MeepMeep meepMeep = new MeepMeep(700);
 
         RoadRunnerBotEntity myBot = new DefaultBotBuilder(meepMeep)
                 .setConstraints(60, 60, 2.5, 3, 18)
@@ -29,43 +29,18 @@ public class THESEUS_RED implements FieldConstants{
                 .build();
 
         myBot.runAction(myBot.getDrive().actionBuilder(RED_CLOSE_START)
-                //preload
-                .strafeToLinearHeading(RED_CLOSE_SHOOT, RED_ARTIFACT_ANGLE)
-                .waitSeconds(shoot)
-                //ARTIFACT_1
+                .strafeToLinearHeading(RED_CLOSE_SHOOT, RED_CLOSE_ANGLE)
+
                 .strafeToLinearHeading(PPG_RED_ARTIFACT, RED_ARTIFACT_ANGLE)
-                .lineToY(PPG_RED_ARTIFACT.x+24)
-                .waitSeconds(intake)
-//                //gate
-                .setTangent(-Math.PI/2)
-                .splineToLinearHeading(new Pose2d(RED_GATE.x, RED_GATE.y, RED_ARTIFACT_ANGLE), Math.toRadians(90))
-                .waitSeconds(0.7)
-                //Score ARTIFACT_1
+                        .setTangent(Math.PI/2)
+                .lineToY(PPG_RED_ARTIFACT.y-ARTIFACT_DIST)
+
                 .strafeToLinearHeading(RED_CLOSE_SHOOT, RED_CLOSE_ANGLE)
-                .waitSeconds(shoot)
-//                //ARTIFACT_2
+                .waitSeconds(0.85)
+
                 .strafeToLinearHeading(PGP_RED_ARTIFACT, RED_ARTIFACT_ANGLE)
-//                .strafeTo(new Vector2d(-ARTIFACT_DIST-8.7, PGP_RED_ARTIFACT.y))
                 .setTangent(Math.PI/2)
-                .lineToY(PGP_RED_ARTIFACT.y+24)
-
-                .waitSeconds(intake)
-//                //Score ARTIFACT_2
-                .setReversed(true)
-                .splineToLinearHeading(new Pose2d(RED_CLOSE_SHOOT.x, RED_CLOSE_SHOOT.y, RED_CLOSE_ANGLE), Math.toRadians(-45))
-                .waitSeconds(shoot)
-//                //ARTIFACT_3
-                .strafeToLinearHeading(GPP_RED_ARTIFACT, RED_ARTIFACT_ANGLE)
-//                .strafeTo(new Vector2d(-ARTIFACT_DIST - 8.7, GPP_RED_ARTIFACT.y))
-                .setTangent(Math.PI/2)
-                .lineToY(GPP_RED_ARTIFACT.y+24)
-
-                .waitSeconds(intake)
-//                //Score ARTIFACT_3
-                .strafeToLinearHeading(RED_CLOSE_SHOOT, RED_CLOSE_ANGLE)
-                .waitSeconds(shoot)
-//                //Out of launch line
-                .strafeToLinearHeading(new Vector2d(RED_CLOSE_SHOOT.x-35, RED_CLOSE_SHOOT.y), RED_CLOSE_ANGLE)
+                .lineToY(PGP_RED_ARTIFACT.y-ARTIFACT_DIST)
                 .build());
 
 

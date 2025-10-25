@@ -148,7 +148,7 @@ public class Outtake implements Subsystem<Outtake.State> {
 //
 //                pidOutput = velocityController.update(error);
 
-                setVelocity(1850);
+                setVelocity(1650);
 
 
                 telemetryPacket.put("VELOCITY", Math.abs(getVelocity()+75));

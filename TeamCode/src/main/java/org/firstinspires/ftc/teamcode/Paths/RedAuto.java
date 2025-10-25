@@ -27,7 +27,8 @@ public class RedAuto extends LinearOpMode implements FIELD {
 
         Action artifact1 = drive.actionBuilder(new Pose2d(RED_CLOSE_SHOOT.x, RED_CLOSE_SHOOT.y, RED_CLOSE_ANGLE))
                 .strafeToLinearHeading(PPG_RED_ARTIFACT, RED_ARTIFACT_ANGLE)
-                .lineToY(PPG_RED_ARTIFACT.y+ARTIFACT_DIST)
+                .setTangent(Math.PI/2)
+                .lineToY(PPG_RED_ARTIFACT.y-ARTIFACT_DIST)
 
                 .build();
 
@@ -41,6 +42,7 @@ public class RedAuto extends LinearOpMode implements FIELD {
 
         Action artifact2 = drive.actionBuilder(new Pose2d(RED_CLOSE_SHOOT.x, RED_CLOSE_SHOOT.y, RED_CLOSE_ANGLE))
                 .strafeToLinearHeading(PGP_RED_ARTIFACT, RED_ARTIFACT_ANGLE)
+                .setTangent(Math.PI/2)
                 .lineToY(PGP_RED_ARTIFACT.y+ARTIFACT_DIST)
 
                 .build();
@@ -89,28 +91,28 @@ public class RedAuto extends LinearOpMode implements FIELD {
 
 
                         new ParallelAction(
-//                           preload,
-                                subsystems.outtake.shoot_close()
+                           preload,
+                            subsystems.outtake.shoot_close()
                         ),
 
                         subsystems.intake.intake(5),
 
                         subsystems.outtake.shoot_stop(),
 
-                        new SleepAction(5),
+                        new SleepAction(5)
 
 
 
-                        //action test
-                        new ParallelAction(
-
-                                subsystems.intake.intake(4),
-                                subsystems.outtake.shoot_reverse(4)
-                        ),
-                        new SleepAction(2),
-
-                        subsystems.outtake.shoot_close(),
-                        subsystems.intake.intake(5)
+//                        //action test
+//                        new ParallelAction(
+//
+//                                subsystems.intake.intake(4),
+//                                subsystems.outtake.shoot_reverse(4)
+//                        ),
+//                        new SleepAction(2),
+//
+//                        subsystems.outtake.shoot_close(),
+//                        subsystems.intake.intake(5)
 
 
 
