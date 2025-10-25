@@ -144,6 +144,8 @@ public class Outtake implements Subsystem<Outtake.State> {
 
                 setVelocity(pidOutput);
 
+                telemetryPacket.put("Velocity", pidOutput);
+
 //                setState(State.MOVING);
 
                 return Math.abs(getVelocity() - velocity_tolerance) <= CLOSE_VELOCITY;
@@ -194,7 +196,7 @@ public class Outtake implements Subsystem<Outtake.State> {
 
 //                setState(State.MOVING);
 
-                return Math.abs(getVelocity() - velocity_tolerance) >= -500;
+                return Math.abs(getVelocity() - velocity_tolerance) <= 500;
             }
 
         };

@@ -62,13 +62,14 @@ public class Intake implements Subsystem<Intake.State> {
 
                 if (!init) {
                     setState(State.INTAKE);
+                    timer.reset();
                     init = true;
                 }
 
                 if (timer.seconds() < time) {
                     return true;
                 }
-//
+//e
                 else if (timer.seconds() >= time) {
                     setState(State.REST);
                     telemetryPacket.put("Status", "stop");
