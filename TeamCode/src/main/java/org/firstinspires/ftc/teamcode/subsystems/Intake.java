@@ -73,11 +73,73 @@ public class Intake implements Subsystem<Intake.State> {
                 else if (timer.seconds() >= time) {
                     setState(State.REST);
                     telemetryPacket.put("Status", "stop");
+                    timer.reset();
                     return false;
                 }
 
                 telemetryPacket.put("Intake Status", "running");
                 telemetryPacket.put("Timer Status", timer.seconds());
+
+                return true;
+
+            }
+
+        };
+    }
+
+    public Action intakeReverse(double time) {
+
+        return new Action() {
+
+            ElapsedTime timer = new ElapsedTime();
+
+            boolean init = false;
+
+            @Override
+            public boolean run(@NonNull TelemetryPacket telemetryPacket) {
+
+                if (!init) {
+                    intakeMotor.setPower(-0.5);
+                    timer.reset();
+                    init = true;
+                }
+
+                if (timer.seconds() < time) {
+                    return true;
+                }
+//
+                else if (timer.seconds() >= time) {
+                    setState(State.REST);
+                    telemetryPacket.put("Status", "stop");
+                    timer.reset();
+                    return false;
+                }
+
+                telemetryPacket.put("Intake Status", "running");
+                telemetryPacket.put("Timer Status", timer.seconds());
+
+                return true;
+
+            }
+
+        };
+    }
+
+    public Action intakeWithout() {
+
+        return new Action() {
+
+            ElapsedTime timer = new ElapsedTime();
+
+            boolean init = false;
+
+            @Override
+            public boolean run(@NonNull TelemetryPacket telemetryPacket) {
+
+                if (!init) {
+                    setState(State.INTAKE);
+                    init = true;
+                }
 
                 return true;
 
@@ -105,6 +167,47 @@ public class Intake implements Subsystem<Intake.State> {
 
         };
     }
+
+    public static class intake_start implements Action {
+
+        private ElapsedTime timer = new ElapsedTime();
+        private boolean init = false;
+
+        private double time;
+
+        private Intake intake;
+
+        public intake_start(double time, Intake intake) {
+            this.time = time;
+            this.intake = intake;
+        }
+
+        @Override
+        public boolean run(@NonNull TelemetryPacket telemetryPacket) {
+
+            if (!init) {
+                intake.setState(State.INTAKE);
+                init = true;
+            }
+
+            if (timer.seconds() - 3 < time) {
+                return true;
+            }
+//
+            else if (timer.seconds() - 3 >= time) {
+                intake.setState(State.REST);
+                telemetryPacket.put("Status", "stop");
+                return false;
+            }
+
+            telemetryPacket.put("Intake Status", "running");
+            telemetryPacket.put("Timer Status", timer.seconds());
+
+            return true;
+        }
+    }
+
+
 
 
     public enum State {

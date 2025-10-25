@@ -36,14 +36,22 @@ public class Bot {
 
         subsystems.driveTrain.update();
 
-        if (mode.gamepad2.triangle) {
-            subsystems.turret.setState(Turret.State.LARGE_BLUE);
-//          // change velocity
+//        if (mode.gamepad2.triangle) {
+//            subsystems.turret.setState(Turret.State.LARGE_BLUE);
+////          // change velocity
+//        }
+//
+//        if (mode.gamepad2.circle) {
+//            subsystems.turret.setState(Turret.State.SMALL_BLUE);
+//
+//        }
+
+        if (mode.gamepad2.dpad_left) {
+            subsystems.turret.setState(Turret.State.LEFT);
         }
 
-        if (mode.gamepad2.circle) {
-            subsystems.turret.setState(Turret.State.SMALL_BLUE);
-
+        if (mode.gamepad2.dpad_right) {
+            subsystems.turret.setState(Turret.State.RIGHT);
         }
 
 

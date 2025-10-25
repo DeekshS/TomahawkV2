@@ -9,6 +9,7 @@ import com.acmerobotics.roadrunner.Pose2d;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.PIDController;
 
@@ -22,17 +23,16 @@ public class Outtake implements Subsystem<Outtake.State> {
     public State currentState = Outtake.State.NONE;
 
     public static int FAR_VELOCITY = 2350;
+//    public static int CLOSE_VELOCITY = 1850;
     public static int CLOSE_VELOCITY = 1850;
 
-    public boolean isFar = true;
+    public boolean isFar = false;
 
     public double SETPOINT = FAR_VELOCITY;
     public double pidOutput;
     double error;
 
     public static double P = 8.25, I = 0, D = 0, V = 0.47;
-
-    public static double velocity_tolerance = 50;
 
     PIDController velocityController;
 
@@ -65,6 +65,13 @@ public class Outtake implements Subsystem<Outtake.State> {
             case MOVING:
                 updateLoop();
                 break;
+
+            case REVERSE:
+//                setVelocity(-1000);
+                motor1.setPower(-.5);
+                motor2.setPower(.5);
+
+                break;
         }
 
         this.currentState = state;
@@ -80,8 +87,7 @@ public class Outtake implements Subsystem<Outtake.State> {
 
         mode.telemetry.addData("Error", error);
         mode.telemetry.addData("Velocity", Math.abs(getVelocity()));
-        mode.telemetry.addData("Set point", SETPOINT);
-        mode.telemetry.addData("PID Output", pidOutput);
+        mode.telemetry.addData("Set point", SETPOINT);        mode.telemetry.addData("PID Output", pidOutput);
         mode.telemetry.addData("Is Far", isFar);
 
 
@@ -119,8 +125,6 @@ public class Outtake implements Subsystem<Outtake.State> {
 
 
 
-
-
     public Action shoot_close() {
 
         return new Action() {
@@ -132,23 +136,24 @@ public class Outtake implements Subsystem<Outtake.State> {
             public boolean run(@NonNull TelemetryPacket telemetryPacket) {
 
                 if (!init) {
-                    isFar = false;
                     init = true;
                 }
 
-                SETPOINT = CLOSE_VELOCITY - 50;
-                velocityController.setPoint = SETPOINT;
-                error = SETPOINT - Math.abs(getVelocity());
-
-                pidOutput = velocityController.update(error);
-
-                setVelocity(pidOutput);
-
-                telemetryPacket.put("Velocity", pidOutput);
-
 //                setState(State.MOVING);
 
-                return Math.abs(getVelocity() - velocity_tolerance) <= CLOSE_VELOCITY;
+
+//                SETPOINT = CLOSE_VELOCITY;
+//                velocityController.setPoint = SETPOINT;
+//                error = SETPOINT - Math.abs(getVelocity());
+//
+//                pidOutput = velocityController.update(error);
+
+                setVelocity(1850);
+
+
+                telemetryPacket.put("VELOCITY", Math.abs(getVelocity()+75));
+
+                return Math.abs(getVelocity()+75) <= CLOSE_VELOCITY;
             }
 
         };
@@ -161,8 +166,7 @@ public class Outtake implements Subsystem<Outtake.State> {
             @Override
             public boolean run(@NonNull TelemetryPacket telemetryPacket) {
 
-
-                setVelocity(0);
+                setState(State.NONE);
 
                 return false;
             }
@@ -171,40 +175,45 @@ public class Outtake implements Subsystem<Outtake.State> {
     }
 
 
-    public Action shoot_reverse() {
+    public Action shoot_reverse(double time) {
 
         return new Action() {
 
             private boolean init = false;
-
+            private ElapsedTime timer = new ElapsedTime();
 
             @Override
             public boolean run(@NonNull TelemetryPacket telemetryPacket) {
 
                 if (!init) {
-                    isFar = false;
                     init = true;
+                    timer.reset();
+                    setState(State.REVERSE);
                 }
 
-                SETPOINT = -500;
-                velocityController.setPoint = SETPOINT;
-                error = SETPOINT - Math.abs(getVelocity());
+                if (timer.seconds() < time) {
+                    return true;
+                }
+//e
+                else if (timer.seconds() >= time) {
+                    setState(State.NONE);
+                    telemetryPacket.put("Status", "stop");
+                    timer.reset();
+                    return false;
+                }
 
-                pidOutput = velocityController.update(error);
+                telemetryPacket.put("VELOCITY", Math.abs(getVelocity()));
 
-                setVelocity(pidOutput);
-
-//                setState(State.MOVING);
-
-                return Math.abs(getVelocity() - velocity_tolerance) <= 500;
+                return true;
             }
 
         };
     }
 
 
+
     public enum State {
-        MOVING, NONE
+        MOVING, NONE, REVERSE
     }
 }
 
