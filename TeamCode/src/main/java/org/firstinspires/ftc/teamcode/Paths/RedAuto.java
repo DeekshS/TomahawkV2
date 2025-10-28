@@ -22,20 +22,20 @@ public class RedAuto extends LinearOpMode implements FIELD {
         MecanumDrive drive = new MecanumDrive(hardwareMap, RED_CLOSE_START);
 
         Action preload = drive.actionBuilder(RED_CLOSE_START)
-                    .strafeToLinearHeading(RED_CLOSE_SHOOT, RED_CLOSE_ANGLE)
+                .strafeToLinearHeading(RED_CLOSE_SHOOT, RED_CLOSE_ANGLE)
                 .build();
 
         Action artifact1 = drive.actionBuilder(new Pose2d(RED_CLOSE_SHOOT.x, RED_CLOSE_SHOOT.y, RED_CLOSE_ANGLE))
                 .strafeToLinearHeading(PPG_RED_ARTIFACT, RED_ARTIFACT_ANGLE)
                 .setTangent(Math.PI/2)
-                .lineToY(PPG_RED_ARTIFACT.y-ARTIFACT_DIST)
+                .lineToY(PPG_RED_ARTIFACT.y-ARTIFACT_DIST-12)
 
                 .build();
 
-        Action artifact1_return = drive.actionBuilder(new Pose2d(PPG_RED_ARTIFACT.x, PPG_RED_ARTIFACT.y+ARTIFACT_DIST, RED_ARTIFACT_ANGLE))
+        Action artifact1_return = drive.actionBuilder(new Pose2d(PPG_RED_ARTIFACT.x, PPG_RED_ARTIFACT.y-ARTIFACT_DIST-12, RED_ARTIFACT_ANGLE))
 
-                .strafeToLinearHeading(RED_CLOSE_SHOOT, RED_CLOSE_ANGLE)
-                .waitSeconds(0.85)
+                .strafeToLinearHeading(RED_CLOSE_SHOOT, RED_CLOSE_ANGLE+Math.toRadians(10))
+//                .waitSeconds(0.85)
 
                 .build();
 
@@ -43,11 +43,11 @@ public class RedAuto extends LinearOpMode implements FIELD {
         Action artifact2 = drive.actionBuilder(new Pose2d(RED_CLOSE_SHOOT.x, RED_CLOSE_SHOOT.y, RED_CLOSE_ANGLE))
                 .strafeToLinearHeading(PGP_RED_ARTIFACT, RED_ARTIFACT_ANGLE)
                 .setTangent(Math.PI/2)
-                .lineToY(PGP_RED_ARTIFACT.y+ARTIFACT_DIST)
+                .lineToY(PGP_RED_ARTIFACT.y-ARTIFACT_DIST-20)
 
                 .build();
 
-        Action artifact2_return = drive.actionBuilder(new Pose2d(PGP_RED_ARTIFACT.x, PGP_RED_ARTIFACT.y+ARTIFACT_DIST, RED_ARTIFACT_ANGLE))
+        Action artifact2_return = drive.actionBuilder(new Pose2d(PGP_RED_ARTIFACT.x, PGP_RED_ARTIFACT.y-ARTIFACT_DIST-20, RED_ARTIFACT_ANGLE))
 
                 .strafeToLinearHeading(RED_CLOSE_SHOOT, RED_CLOSE_ANGLE)
 
@@ -60,36 +60,16 @@ public class RedAuto extends LinearOpMode implements FIELD {
                 .build();
 
         Action artifact3_return = drive.actionBuilder(new Pose2d(GPP_RED_ARTIFACT.x, GPP_RED_ARTIFACT.y+ARTIFACT_DIST, RED_ARTIFACT_ANGLE))
-
                 .strafeToLinearHeading(RED_CLOSE_SHOOT, RED_CLOSE_ANGLE)
-
                 .build();
-
-//        subsystems.outtake.toggleIsFar();
-
-
 
 
         waitForStart();
         if (isStopRequested()) return;
 
 
-
-
         Actions.runBlocking(
                 new SequentialAction(
-                        //action test
-//                    new ParallelAction(
-//
-//                            subsystems.intake.intake(4),
-//                            subsystems.outtake.shoot_reverse(4)
-//                    ),
-//                    new SleepAction(2),
-//
-//                    subsystems.outtake.shoot_close(),
-//                    subsystems.intake.intake(5)
-
-
 
                         new ParallelAction(
                                 preload,
@@ -97,11 +77,9 @@ public class RedAuto extends LinearOpMode implements FIELD {
                         ),
 
                         subsystems.intake.intake(5),
-
                         subsystems.outtake.shoot_stop(),
 
-                        new SleepAction(1),
-
+//                        new SleepAction(1),
 
                         new ParallelAction(
                                 artifact1,
@@ -113,35 +91,42 @@ public class RedAuto extends LinearOpMode implements FIELD {
                         subsystems.intake.stop(),
 
 
-
                         new ParallelAction(
                                 artifact1_return,
                                 subsystems.intake.intakeReverse(0.5),
                                 subsystems.outtake.shoot_reverse(1)
                         ),
+                        subsystems.outtake.shoot_stop(),
+
+//                        new SleepAction(2),
                         new SequentialAction(
                                 subsystems.outtake.shoot_close(),
                                 subsystems.intake.intake(5)
                         ),
 
-                        new SleepAction(5),
-                        subsystems.outtake.shoot_stop()
+//                        new SleepAction(1),
+                        subsystems.outtake.shoot_stop(),
 
+                        new ParallelAction(
+                                artifact2,
 
-//                        //action test
-//                        new ParallelAction(
-//
-//                                subsystems.intake.intake(4),
-//                                subsystems.outtake.shoot_reverse(4)
-//                        ),
-//                        new SleepAction(2),
-//
-//                        subsystems.outtake.shoot_close(),
-//                        subsystems.intake.intake(5)
+                                subsystems.intake.intake(4),
+                                subsystems.outtake.shoot_reverse(4)
+                        ),
 
+                        subsystems.intake.stop(),
 
+                        new ParallelAction(
+                                artifact2_return,
+                                subsystems.intake.intakeReverse(0.5),
+                                subsystems.outtake.shoot_reverse(1)
+                        ),
 
-
+                        new SleepAction(0),
+                        new SequentialAction(
+                                subsystems.outtake.shoot_close(),
+                                subsystems.intake.intake(5)
+                        )
 
 
                 )

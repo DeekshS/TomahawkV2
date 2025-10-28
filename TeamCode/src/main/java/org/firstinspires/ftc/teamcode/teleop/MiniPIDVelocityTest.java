@@ -12,10 +12,13 @@ import org.firstinspires.ftc.teamcode.PIDController;
 import org.firstinspires.ftc.teamcode.subsystems.Outtake;
 
 @TeleOp
+@Config
 public class MiniPIDVelocityTest extends LinearOpMode {
 
     public static double FAR_VELOCITY = 2380;
-    public static double P = 8.25, I = 0, D = 0, V = 0.47;
+    public static double CLOSE_VELOCITY = 1600;
+
+    public static double P = 0.0025, I = 0, D = 0, V = 0.00035;
 
     Outtake flywheel;
 
@@ -31,12 +34,14 @@ public class MiniPIDVelocityTest extends LinearOpMode {
 
         while (opModeIsActive()) {
             double currentVelocity = Math.abs(flywheel.getVelocity());
-            double error = FAR_VELOCITY - currentVelocity;
-            double pidOutput = controller.getOutput(currentVelocity, FAR_VELOCITY);
+            double error = CLOSE_VELOCITY - currentVelocity;
+            double pidOutput = controller.getOutput(currentVelocity, CLOSE_VELOCITY);
+
+//            pidOutput = Math.max(-1, Math.min(1, pidOutput));
 
             telemetry.addData("Error", error);
             telemetry.addData("Velocity", currentVelocity);
-            telemetry.addData("Set point", FAR_VELOCITY);
+            telemetry.addData("Set point", CLOSE_VELOCITY);
             telemetry.addData("PID Output", pidOutput);
 
             controller.setP(P);
@@ -44,7 +49,8 @@ public class MiniPIDVelocityTest extends LinearOpMode {
             controller.setD(D);
             controller.setF(V);
 
-            flywheel.setVelocity(pidOutput);
+            flywheel.setPower(pidOutput);
+
             telemetry.update();
         }
     }

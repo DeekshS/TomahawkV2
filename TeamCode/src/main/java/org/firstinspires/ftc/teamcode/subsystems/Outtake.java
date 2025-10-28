@@ -11,6 +11,7 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
+import org.firstinspires.ftc.teamcode.MiniPID;
 import org.firstinspires.ftc.teamcode.PIDController;
 
 
@@ -24,7 +25,7 @@ public class Outtake implements Subsystem<Outtake.State> {
 
     public static int FAR_VELOCITY = 2350;
 //    public static int CLOSE_VELOCITY = 1850;
-    public static int CLOSE_VELOCITY = 1850;
+    public static int CLOSE_VELOCITY = 1650;
 
     public boolean isFar = false;
 
@@ -34,7 +35,8 @@ public class Outtake implements Subsystem<Outtake.State> {
 
     public static double P = 8.25, I = 0, D = 0, V = 0.47;
 
-    PIDController velocityController;
+
+    MiniPID velocityController;
 
     LinearOpMode mode;
 
@@ -49,7 +51,7 @@ public class Outtake implements Subsystem<Outtake.State> {
         motor1.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         motor2.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
 
-        velocityController = new PIDController(P, I, D, V, SETPOINT, 1);
+        velocityController = new MiniPID(P, I, D, V);
 
         setState(currentState);
 
@@ -59,7 +61,8 @@ public class Outtake implements Subsystem<Outtake.State> {
 
         switch (state) {
             case NONE:
-                setVelocity(0);
+                motor1.setPower(0);
+                motor2.setPower(0);
                 break;
 
             case MOVING:
@@ -87,9 +90,9 @@ public class Outtake implements Subsystem<Outtake.State> {
 
         mode.telemetry.addData("Error", error);
         mode.telemetry.addData("Velocity", Math.abs(getVelocity()));
-        mode.telemetry.addData("Set point", SETPOINT);        mode.telemetry.addData("PID Output", pidOutput);
+        mode.telemetry.addData("Set point", SETPOINT);
+        mode.telemetry.addData("PID Output", pidOutput);
         mode.telemetry.addData("Is Far", isFar);
-
 
     }
 
@@ -102,22 +105,28 @@ public class Outtake implements Subsystem<Outtake.State> {
         motor2.setVelocity(-velocity);
     }
 
+    public void setPower(double power) {
+        motor1.setPower(power);
+        motor2.setPower(-power);
+    }
+
     public void updateLoop() {
 
         SETPOINT = isFar ? FAR_VELOCITY : CLOSE_VELOCITY;
-        velocityController.setPoint = SETPOINT;
+        velocityController.setSetpoint(SETPOINT);
         error = SETPOINT - Math.abs(getVelocity());
 
-        pidOutput = velocityController.update(error);
+        pidOutput = velocityController.getOutput(Math.abs(getVelocity()));
 
         setVelocity(pidOutput);
 
-        velocityController.Kp = P;
-        velocityController.Ki = I;
-        velocityController.Kd = D;
-        velocityController.Kv = V;
+        velocityController.setP(P);
+        velocityController.setI(I);
+        velocityController.setD(D);
+        velocityController.setF(V);
 
     }
+
 
     public void toggleIsFar() {
         isFar = !isFar;
@@ -131,7 +140,6 @@ public class Outtake implements Subsystem<Outtake.State> {
 
             private boolean init = false;
 
-
             @Override
             public boolean run(@NonNull TelemetryPacket telemetryPacket) {
 
@@ -141,19 +149,30 @@ public class Outtake implements Subsystem<Outtake.State> {
 
 //                setState(State.MOVING);
 
-
-//                SETPOINT = CLOSE_VELOCITY;
+//
+//                SETPOINT = 1150;
 //                velocityController.setPoint = SETPOINT;
 //                error = SETPOINT - Math.abs(getVelocity());
 //
 //                pidOutput = velocityController.update(error);
+//
+//                setVelocity(pidOutput);
 
-                setVelocity(1650);
+
+                SETPOINT = 1550;
+                velocityController.setSetpoint(SETPOINT);
+                error = SETPOINT - Math.abs(getVelocity());
+
+                pidOutput = velocityController.getOutput(Math.abs(getVelocity()));
+
+                setPower(pidOutput);
+
+//                setVelocity(1650);
 
 
-                telemetryPacket.put("VELOCITY", Math.abs(getVelocity()+75));
+                telemetryPacket.put("VELOCITY", Math.abs(getVelocity()));
 
-                return Math.abs(getVelocity()+75) <= CLOSE_VELOCITY;
+                return Math.abs(getVelocity()+75) <= 1650;
             }
 
         };

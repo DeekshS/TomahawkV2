@@ -27,11 +27,11 @@ public class BlueAuto extends LinearOpMode implements FIELD {
 
         Action artifact1 = drive.actionBuilder(new Pose2d(BLUE_CLOSE_SHOOT.x, BLUE_CLOSE_SHOOT.y, BLUE_CLOSE_ANGLE))
             .strafeToLinearHeading(PPG_BLUE_ARTIFACT, BLUE_ARTIFACT_ANGLE)
-            .lineToY(PPG_BLUE_ARTIFACT.y+ARTIFACT_DIST)
+            .lineToY(PPG_BLUE_ARTIFACT.y+ARTIFACT_DIST+12)
 
             .build();
 
-        Action artifact1_return = drive.actionBuilder(new Pose2d(PPG_BLUE_ARTIFACT.x, PPG_BLUE_ARTIFACT.y+ARTIFACT_DIST, BLUE_ARTIFACT_ANGLE))
+        Action artifact1_return = drive.actionBuilder(new Pose2d(PPG_BLUE_ARTIFACT.x, PPG_BLUE_ARTIFACT.y+ARTIFACT_DIST+12, BLUE_ARTIFACT_ANGLE))
 
             .strafeToLinearHeading(BLUE_CLOSE_SHOOT, BLUE_CLOSE_ANGLE)
             .waitSeconds(0.85)
@@ -42,11 +42,11 @@ public class BlueAuto extends LinearOpMode implements FIELD {
         Action artifact2 = drive.actionBuilder(new Pose2d(BLUE_CLOSE_SHOOT.x, BLUE_CLOSE_SHOOT.y, BLUE_CLOSE_ANGLE))
             .strafeToLinearHeading(PGP_BLUE_ARTIFACT, BLUE_ARTIFACT_ANGLE)
                 .setTangent(Math.PI/2)
-            .lineToY(PGP_BLUE_ARTIFACT.y+ARTIFACT_DIST)
+            .lineToY(PGP_BLUE_ARTIFACT.y+ARTIFACT_DIST+20)
 
             .build();
 
-        Action artifact2_return = drive.actionBuilder(new Pose2d(PGP_BLUE_ARTIFACT.x, PGP_BLUE_ARTIFACT.y+ARTIFACT_DIST, BLUE_ARTIFACT_ANGLE))
+        Action artifact2_return = drive.actionBuilder(new Pose2d(PGP_BLUE_ARTIFACT.x, PGP_BLUE_ARTIFACT.y+ARTIFACT_DIST+20, BLUE_ARTIFACT_ANGLE))
 
             .strafeToLinearHeading(BLUE_CLOSE_SHOOT, BLUE_CLOSE_ANGLE)
 
@@ -76,61 +76,67 @@ public class BlueAuto extends LinearOpMode implements FIELD {
 
 
         Actions.runBlocking(
-            new SequentialAction(
-                //action test
-//                    new ParallelAction(
-//
-//                            subsystems.intake.intake(4),
-//                            subsystems.outtake.shoot_reverse(4)
-//                    ),
-//                    new SleepAction(2),
-//
-//                    subsystems.outtake.shoot_close(),
-//                    subsystems.intake.intake(5)
+                new SequentialAction(
+
+                        new ParallelAction(
+                                preload,
+                                subsystems.outtake.shoot_close()
+                        ),
+
+                        subsystems.intake.intake(5),
+                        subsystems.outtake.shoot_stop(),
+
+//                        new SleepAction(1),
+
+                        new ParallelAction(
+                                artifact1,
+
+                                subsystems.intake.intake(4),
+                                subsystems.outtake.shoot_reverse(4)
+                        ),
+
+                        subsystems.intake.stop(),
 
 
-                   new ParallelAction(
-                           preload,
-                           subsystems.outtake.shoot_close()
-                   ),
+                        new ParallelAction(
+                                artifact1_return,
+                                subsystems.intake.intakeReverse(0.5),
+                                subsystems.outtake.shoot_reverse(1)
+                        ),
+                        subsystems.outtake.shoot_stop(),
 
-                    subsystems.intake.intake(5),
+//                        new SleepAction(2),
+                        new SequentialAction(
+                                subsystems.outtake.shoot_close(),
+                                subsystems.intake.intake(5)
+                        ),
 
-                    subsystems.outtake.shoot_stop(),
+//                        new SleepAction(1),
+                        subsystems.outtake.shoot_stop(),
 
-                    new SleepAction(1),
+                        new ParallelAction(
+                                artifact2,
 
+                                subsystems.intake.intake(4),
+                                subsystems.outtake.shoot_reverse(4)
+                        ),
 
-                    new ParallelAction(
-                            artifact1,
+                        subsystems.intake.stop(),
 
-                            subsystems.intake.intake(4),
-                            subsystems.outtake.shoot_reverse(4)
-                    ),
+                        new ParallelAction(
+                                artifact2_return,
+                                subsystems.intake.intakeReverse(0.5),
+                                subsystems.outtake.shoot_reverse(1)
+                        ),
 
-                    subsystems.intake.stop(),
-
-
-
-                    new ParallelAction(
-                        artifact1_return,
-                        subsystems.intake.intakeReverse(0.5),
-                        subsystems.outtake.shoot_reverse(1)
-                 ),
-                    new SequentialAction(
-                        subsystems.outtake.shoot_close(),
-                        subsystems.intake.intake(5)
-                    ),
-
-                    new SleepAction(5),
-                    subsystems.outtake.shoot_stop()
-
-
-
+                        new SleepAction(0),
+                        new SequentialAction(
+                                subsystems.outtake.shoot_close(),
+                                subsystems.intake.intake(5)
+                        )
 
 
-
-            )
+                )
 
         );
 
