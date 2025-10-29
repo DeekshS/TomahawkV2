@@ -24,7 +24,7 @@ public interface FieldConstants {
     //-------------------------------Coordinates------------------------------------------
 
     // ======Artifact Length======
-    double ARTIFACT_DIST = 25;
+    double ARTIFACT_DIST = 31;
     double HP_ARTIFACT_DIST = 62;
     // ======RED ARTIFACTS======
     Vector2d GPP_RED_ARTIFACT = new Vector2d(62, -30);
@@ -45,7 +45,7 @@ public interface FieldConstants {
 
 
     // ======Blue Shooting Locations======
-    Vector2d BLUE_CLOSE_SHOOT = new Vector2d(2,10);
+    Vector2d BLUE_CLOSE_SHOOT = new Vector2d(1,11);
     Vector2d BLUE_FAR_SHOOT = new Vector2d(-15, -58);
 
 
