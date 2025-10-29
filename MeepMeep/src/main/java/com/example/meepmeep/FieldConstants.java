@@ -5,7 +5,6 @@ import com.acmerobotics.roadrunner.Vector2d;
 
 public interface FieldConstants {
 
-
     double intake = 0;
     double shoot = 2;
 
@@ -24,7 +23,7 @@ public interface FieldConstants {
     //-------------------------------Coordinates------------------------------------------
 
     // ======Artifact Length======
-    double ARTIFACT_DIST = 25;
+    double ARTIFACT_DIST = 31;
     double HP_ARTIFACT_DIST = 62;
     // ======RED ARTIFACTS======
     Vector2d GPP_RED_ARTIFACT = new Vector2d(62, -30);
@@ -45,7 +44,7 @@ public interface FieldConstants {
 
 
     // ======Blue Shooting Locations======
-    Vector2d BLUE_CLOSE_SHOOT = new Vector2d(2,10);
+    Vector2d BLUE_CLOSE_SHOOT = new Vector2d(1,11);
     Vector2d BLUE_FAR_SHOOT = new Vector2d(-15, -58);
 
 
@@ -60,7 +59,7 @@ public interface FieldConstants {
 
     Pose2d BLUE_FAR_START = new Pose2d(-15.735, -63, Math.toRadians(90));
 
-    Pose2d BLUE_CLOSE_START = new Pose2d(59, 44, Math.toRadians(143));
+    Pose2d BLUE_CLOSE_START = new Pose2d(57, 45, Math.toRadians(323));
 
     Pose2d BLUE_GOAL_START = new Pose2d(-47.5, 51.5,  Math.toRadians(323));
 

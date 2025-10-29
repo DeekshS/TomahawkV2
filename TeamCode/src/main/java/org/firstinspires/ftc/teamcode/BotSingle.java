@@ -46,6 +46,10 @@ public class BotSingle {
 
         }
 
+        if (mode.gamepad1.dpad_left) {
+            subsystems.turret.setState(Turret.State.HP);
+        }
+
         // have turret manual control
 
 

@@ -24,7 +24,7 @@ public class Outtake implements Subsystem<Outtake.State> {
     public State currentState = Outtake.State.NONE;
 
     public static int FAR_VELOCITY = 2350;
-//    public static int CLOSE_VELOCITY = 1850;
+    //    public static int CLOSE_VELOCITY = 1850;
     public static int CLOSE_VELOCITY = 1650;
 
     public boolean isFar = false;
@@ -159,7 +159,7 @@ public class Outtake implements Subsystem<Outtake.State> {
 //                setVelocity(pidOutput);
 
 
-                SETPOINT = 1550;
+                SETPOINT = 1200 ;
                 velocityController.setSetpoint(SETPOINT);
                 error = SETPOINT - Math.abs(getVelocity());
 
@@ -172,7 +172,7 @@ public class Outtake implements Subsystem<Outtake.State> {
 
                 telemetryPacket.put("VELOCITY", Math.abs(getVelocity()));
 
-                return Math.abs(getVelocity()+75) <= 1650;
+                return Math.abs(getVelocity()+75) <= 1650-1000;
             }
 
         };
@@ -235,8 +235,3 @@ public class Outtake implements Subsystem<Outtake.State> {
         MOVING, NONE, REVERSE
     }
 }
-
-
-
-
-

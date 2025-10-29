@@ -126,6 +126,22 @@ public class RedAuto extends LinearOpMode implements FIELD {
                         new SequentialAction(
                                 subsystems.outtake.shoot_close(),
                                 subsystems.intake.intake(5)
+                        ),
+
+                        new ParallelAction(
+                                artifact3,
+                                subsystems.intake.intake(4)
+                        ),
+
+                        subsystems.intake.stop(),
+                        new ParallelAction(
+                                artifact3_return,
+                                subsystems.intake.intakeReverse(0.5),
+                                subsystems.outtake.shoot_reverse(1)
+                        ),
+                        new SequentialAction(
+                                subsystems.outtake.shoot_close(),
+                                subsystems.intake.intake(5)
                         )
 
 
