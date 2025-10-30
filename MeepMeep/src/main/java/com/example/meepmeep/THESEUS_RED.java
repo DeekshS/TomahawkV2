@@ -31,16 +31,18 @@ public class THESEUS_RED implements FieldConstants{
         myBot.runAction(myBot.getDrive().actionBuilder(RED_CLOSE_START)
                 .strafeToLinearHeading(RED_CLOSE_SHOOT, RED_CLOSE_ANGLE)
 
-                .strafeToLinearHeading(PPG_RED_ARTIFACT, RED_ARTIFACT_ANGLE)
-                        .setTangent(Math.PI/2)
-                .lineToY(PPG_RED_ARTIFACT.y-ARTIFACT_DIST)
 
-                .strafeToLinearHeading(RED_CLOSE_SHOOT, RED_CLOSE_ANGLE)
-                .waitSeconds(0.85)
-
+//                        .setTangent(Math.PI/2)
                 .strafeToLinearHeading(PGP_RED_ARTIFACT, RED_ARTIFACT_ANGLE)
-                .setTangent(Math.PI/2)
                 .lineToY(PGP_RED_ARTIFACT.y-ARTIFACT_DIST)
+
+                .setReversed(true)
+                .splineToLinearHeading(new Pose2d(RED_CLOSE_SHOOT.x, RED_CLOSE_SHOOT.y, RED_CLOSE_ANGLE), Math.toRadians(45))
+
+
+//                .strafeToLinearHeading(PGP_RED_ARTIFACT, RED_ARTIFACT_ANGLE)
+//                .setTangent(Math.PI/2)
+//                .lineToY(PGP_RED_ARTIFACT.y-ARTIFACT_DIST)
                 .build());
 
 

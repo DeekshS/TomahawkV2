@@ -24,8 +24,8 @@ public class Outtake implements Subsystem<Outtake.State> {
     public State currentState = Outtake.State.NONE;
 
     public static int FAR_VELOCITY = 2350;
-//    public static int CLOSE_VELOCITY = 1850;
-    public static int CLOSE_VELOCITY = 1650;
+    //    public static int CLOSE_VELOCITY = 1850;
+    public static int CLOSE_VELOCITY = 1750;
 
     public boolean isFar = false;
 
@@ -33,7 +33,8 @@ public class Outtake implements Subsystem<Outtake.State> {
     public double pidOutput;
     double error;
 
-    public static double P = 8.25, I = 0, D = 0, V = 0.47;
+//    public static double P = 8.25, I = 0, D = 0, V = 0.47;
+    public static double P = 0.0025, I = 0, D = 0, V = 0.00035;
 
 
     MiniPID velocityController;
@@ -50,6 +51,11 @@ public class Outtake implements Subsystem<Outtake.State> {
 
         motor1.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         motor2.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+
+
+        motor1.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        motor2.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+
 
         velocityController = new MiniPID(P, I, D, V);
 
@@ -118,7 +124,7 @@ public class Outtake implements Subsystem<Outtake.State> {
 
         pidOutput = velocityController.getOutput(Math.abs(getVelocity()));
 
-        setVelocity(pidOutput);
+        setPower(pidOutput);
 
         velocityController.setP(P);
         velocityController.setI(I);
@@ -147,19 +153,8 @@ public class Outtake implements Subsystem<Outtake.State> {
                     init = true;
                 }
 
-//                setState(State.MOVING);
 
-//
-//                SETPOINT = 1150;
-//                velocityController.setPoint = SETPOINT;
-//                error = SETPOINT - Math.abs(getVelocity());
-//
-//                pidOutput = velocityController.update(error);
-//
-//                setVelocity(pidOutput);
-
-
-                SETPOINT = 1550;
+                SETPOINT = 1735;
                 velocityController.setSetpoint(SETPOINT);
                 error = SETPOINT - Math.abs(getVelocity());
 
@@ -171,8 +166,11 @@ public class Outtake implements Subsystem<Outtake.State> {
 
 
                 telemetryPacket.put("VELOCITY", Math.abs(getVelocity()));
+                telemetryPacket.put("ERROR", error);
+                telemetryPacket.put("SETPOINT", SETPOINT);
 
-                return Math.abs(getVelocity()+75) <= 1650;
+
+                return error >= 50;
             }
 
         };
@@ -235,8 +233,3 @@ public class Outtake implements Subsystem<Outtake.State> {
         MOVING, NONE, REVERSE
     }
 }
-
-
-
-
-

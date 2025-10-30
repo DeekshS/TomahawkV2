@@ -36,15 +36,6 @@ public class Bot {
 
         subsystems.driveTrain.update();
 
-//        if (mode.gamepad2.triangle) {
-//            subsystems.turret.setState(Turret.State.LARGE_BLUE);
-////          // change velocity
-//        }
-//
-//        if (mode.gamepad2.circle) {
-//            subsystems.turret.setState(Turret.State.SMALL_BLUE);
-//
-//        }
 
         if (mode.gamepad2.dpad_left) {
             subsystems.turret.setState(Turret.State.LEFT);
@@ -53,6 +44,20 @@ public class Bot {
         if (mode.gamepad2.dpad_right) {
             subsystems.turret.setState(Turret.State.RIGHT);
         }
+
+
+
+
+
+        if (mode.gamepad2.dpad_up) {
+            subsystems.turret.setState(Turret.State.RED_HP);
+        }
+
+        if (mode.gamepad2.dpad_down) {
+            subsystems.turret.setState(Turret.State.BLUE_HP);
+        }
+
+
 
 
         if (outtakeToggle.get(mode.gamepad2.left_stick_button)) {
@@ -65,6 +70,7 @@ public class Bot {
 
         else if (mode.gamepad1.right_trigger > 0) {
             subsystems.intake.setState(Intake.State.INTAKE);
+            subsystems.outtake.setState(Outtake.State.REVERSE);
         }
 
         else {

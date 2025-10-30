@@ -33,16 +33,18 @@ public class THESEUS_BLUE implements FieldConstants{
                 .strafeToLinearHeading(BLUE_CLOSE_SHOOT, BLUE_CLOSE_ANGLE)
 
                 .strafeToLinearHeading(PPG_BLUE_ARTIFACT, BLUE_ARTIFACT_ANGLE)
-//                        .setTangent(Math.PI/2)
-                .lineToY(PPG_BLUE_ARTIFACT.y+ARTIFACT_DIST)
+                .lineToY(PPG_BLUE_ARTIFACT.y+ARTIFACT_DIST+12)
 
                 .strafeToLinearHeading(BLUE_CLOSE_SHOOT, BLUE_CLOSE_ANGLE)
                 .waitSeconds(0.85)
 
                 .strafeToLinearHeading(PGP_BLUE_ARTIFACT, BLUE_ARTIFACT_ANGLE)
-                        .setTangent(Math.PI/2)
+                .setTangent(Math.PI/2)
+                .lineToY(PGP_BLUE_ARTIFACT.y+ARTIFACT_DIST+20)
+                .strafeToLinearHeading(BLUE_CLOSE_SHOOT, BLUE_CLOSE_ANGLE)
+                .strafeToLinearHeading(PGP_BLUE_ARTIFACT, BLUE_ARTIFACT_ANGLE)
                 .lineToY(PGP_BLUE_ARTIFACT.y+ARTIFACT_DIST)
-
+                .strafeToLinearHeading(BLUE_CLOSE_SHOOT, BLUE_CLOSE_ANGLE)
 //                        YOU CAN UNCOMMENT THIS AND TEST IT IF IT DOESNT WORK DW ABOU IT
 
 //                        .stopAndAdd(subsystems.outtake.shoot_close())
