@@ -33,7 +33,7 @@ public class Outtake implements Subsystem<Outtake.State> {
     public double pidOutput;
     double error;
 
-    public static double P = 8.25, I = 0, D = 0, V = 0.47;
+    public static double P = 0.0025, I = 0, D = 0, V = 0.00035;
 
 
     MiniPID velocityController;
@@ -50,6 +50,9 @@ public class Outtake implements Subsystem<Outtake.State> {
 
         motor1.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         motor2.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+
+        motor1.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        motor2.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
         velocityController = new MiniPID(P, I, D, V);
 
@@ -159,7 +162,7 @@ public class Outtake implements Subsystem<Outtake.State> {
 //                setVelocity(pidOutput);
 
 
-                SETPOINT = 1200 ;
+                SETPOINT = 1775;
                 velocityController.setSetpoint(SETPOINT);
                 error = SETPOINT - Math.abs(getVelocity());
 
@@ -167,7 +170,7 @@ public class Outtake implements Subsystem<Outtake.State> {
 
                 setPower(pidOutput);
 
-//                setVelocity(1650);
+//                setVelocity(1250);
 
 
                 telemetryPacket.put("VELOCITY", Math.abs(getVelocity()));

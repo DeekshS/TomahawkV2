@@ -12,7 +12,7 @@ import java.io.IOException;
 
 import javax.imageio.ImageIO;
 
-public class RED_AUTO implements FieldConstants{
+public class RED_AUTO implements FieldConstants {
 
     public enum pattern {
         PGP,
@@ -49,73 +49,39 @@ public class RED_AUTO implements FieldConstants{
                 .setDimensions(16.53, 18)
                 .build();
 
-//        myBot.runAction(myBot.getDrive().actionBuilder(START_POS)
-//                //preload
-//                .strafeToLinearHeading(SHOOTER_POS, SHOOTER_ANGLE)
-//                .waitSeconds(shoot)
-//                //ARTIFACT_1
-//                .strafeToLinearHeading(ARTIFACT_1, RED_ARTIFACT_ANGLE)
-//                .waitSeconds(intake)
-//                .lineToY(ARTIFACT_DIST)
-//                .waitSeconds(intake)
-//                //Score ARTIFACT_1
-//                .strafeToLinearHeading(SHOOTER_POS, SHOOTER_ANGLE)
-//                .waitSeconds(shoot)
-//                //ARTIFACT_2
-//                .strafeToLinearHeading(ARTIFACT_2, RED_ARTIFACT_ANGLE)
-//                .waitSeconds(intake)
-//                .strafeTo(ARTIFACT_LENGTH)
-//                .waitSeconds(intake)
-//                //Score ARTIFACT_2
-//                .strafeToLinearHeading(SHOOTER_POS, SHOOTER_ANGLE)
-//                .waitSeconds(shoot)
-//                .build());
-
-
-        myBot.runAction(myBot.getDrive().actionBuilder(RED_FAR_START)
-                .strafeToLinearHeading(BLUE_CLOSE_SHOOT, BLUE_CLOSE_ANGLE)
-
-//              YOU CAN UNCOMMENT THIS AND TEST IT IF IT DOESNT WORK DW ABOUT IT
-
-//              .stopAndAdd(subsystems.outtake.shoot_close())
-//              .stopAndAdd(subsystems.intake.intake(2))
-
-
-                .strafeToLinearHeading(BLUE_CLOSE_SHOOT, BLUE_CLOSE_ANGLE)
-//              .stopAndAdd(subsystems.intake.intake(5))
+        myBot.runAction(myBot.getDrive().actionBuilder(RED_CLOSE_START)
+                .strafeToLinearHeading(RED_CLOSE_SHOOT, RED_CLOSE_ANGLE)
                 .setTangent(Math.PI/2)
-                .lineToYLinearHeading(PPG_BLUE_ARTIFACT.y+ARTIFACT_DIST, BLUE_ARTIFACT_ANGLE)
-                .waitSeconds(intake)
-//                //gate
+                .lineToYLinearHeading(PPG_RED_ARTIFACT.y-ARTIFACT_DIST, RED_ARTIFACT_ANGLE)
+//                .waitSeconds(intake)
+//              //gate
                 .setTangent(Math.PI/2)
-                .strafeTo(new Vector2d(BLUE_GATE.x + 10, BLUE_GATE.y))
+                .strafeTo(new Vector2d(RED_GATE.x, RED_GATE.y))
 
                 //Score ARTIFACT_1
-                .strafeToLinearHeading(BLUE_CLOSE_SHOOT, BLUE_CLOSE_ANGLE)
-//                        .stopAndAdd(subsystems.outtake.shoot_close())
-//                        .stopAndAdd(subsystems.intake.intake(3))
+                .strafeToLinearHeading(RED_CLOSE_SHOOT, RED_CLOSE_ANGLE)
                 .waitSeconds(shoot)
 
-//                //ARTIFACT_2
+//              //ARTIFACT_2
                 .setTangent(Math.PI)
-                .splineToSplineHeading(new Pose2d(PGP_BLUE_ARTIFACT.x, PGP_BLUE_ARTIFACT.y+30, Math.toRadians(90)), BLUE_ARTIFACT_ANGLE)
+                .splineToSplineHeading(new Pose2d(PGP_RED_ARTIFACT.x, PGP_RED_ARTIFACT.y+30, Math.toRadians(90)), RED_ARTIFACT_ANGLE)
                 .waitSeconds(intake)
 
 //              //Score ARTIFACT_2
                 .setReversed(true)
-                .splineToLinearHeading(new Pose2d(BLUE_CLOSE_SHOOT.x, BLUE_CLOSE_SHOOT.y, BLUE_CLOSE_ANGLE), Math.toRadians(-45))
+                .splineToLinearHeading(new Pose2d(RED_CLOSE_SHOOT.x, RED_CLOSE_SHOOT.y, RED_CLOSE_ANGLE), Math.toRadians(-45))
                 .waitSeconds(shoot)
 
 //              //ARTIFACT_3
                 .setTangent(Math.PI)
-                .splineToSplineHeading(new Pose2d(GPP_BLUE_ARTIFACT.x, GPP_BLUE_ARTIFACT.y+30, Math.toRadians(90)), BLUE_ARTIFACT_ANGLE)
-//              .waitSeconds(intake)
+                .splineToSplineHeading(new Pose2d(GPP_RED_ARTIFACT.x, GPP_RED_ARTIFACT.y+30, Math.toRadians(90)), RED_ARTIFACT_ANGLE)
+              .waitSeconds(intake)
 
 //              //Score ARTIFACT_3
-                .strafeToLinearHeading(BLUE_CLOSE_SHOOT, BLUE_CLOSE_ANGLE)
+                .strafeToLinearHeading(RED_CLOSE_SHOOT, RED_CLOSE_ANGLE)
                 .waitSeconds(shoot)
-//                //Out of launch line
-                .strafeToLinearHeading(new Vector2d(BLUE_CLOSE_SHOOT.x-15, BLUE_CLOSE_SHOOT.y), BLUE_CLOSE_ANGLE)
+//              //Out of launch line
+                .strafeToLinearHeading(new Vector2d(RED_CLOSE_SHOOT.x-15, RED_CLOSE_SHOOT.y), RED_CLOSE_ANGLE)
                 .build()
         );
 

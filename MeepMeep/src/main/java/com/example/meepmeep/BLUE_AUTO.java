@@ -45,56 +45,46 @@ public class BLUE_AUTO implements FieldConstants{
         MeepMeep meepMeep = new MeepMeep(800);
 
         RoadRunnerBotEntity myBot = new DefaultBotBuilder(meepMeep)
-                .setConstraints(60, 60, 2.5, 3, 18)
+                .setConstraints(70, 70, 2.5, 3, 18)
                 .setDimensions(16.53, 18)
                 .build();
 
         myBot.runAction(myBot.getDrive().actionBuilder(START_POS)
-            .strafeToLinearHeading(BLUE_CLOSE_SHOOT, BLUE_CLOSE_ANGLE)
+                .strafeToLinearHeading(BLUE_CLOSE_SHOOT, BLUE_CLOSE_ANGLE)
+                .waitSeconds(shoot)
 
-//              YOU CAN UNCOMMENT THIS AND TEST IT IF IT DOESNT WORK DW ABOUT IT
+                .setTangent(Math.PI/1.95)
+                .lineToYSplineHeading(PPG_BLUE_ARTIFACT.y+ARTIFACT_DIST+20, BLUE_ARTIFACT_ANGLE)
+                .waitSeconds(intake)
 
-//              .stopAndAdd(subsystems.outtake.shoot_close())
-//              .stopAndAdd(subsystems.intake.intake(2))
-
-
-            .strafeToLinearHeading(BLUE_CLOSE_SHOOT, BLUE_CLOSE_ANGLE)
-//              .stopAndAdd(subsystems.intake.intake(5))
-            .setTangent(Math.PI/2)
-            .lineToYLinearHeading(PPG_BLUE_ARTIFACT.y+ARTIFACT_DIST, BLUE_ARTIFACT_ANGLE)
-//            .waitSeconds(intake)
-//                //gate
-            .setTangent(Math.PI/2)
-            .strafeTo(new Vector2d(BLUE_GATE.x + 10, BLUE_GATE.y))
-
-            //Score ARTIFACT_1
-            .strafeToLinearHeading(BLUE_CLOSE_SHOOT, BLUE_CLOSE_ANGLE)
-//                        .stopAndAdd(subsystems.outtake.shoot_close())
-//                        .stopAndAdd(subsystems.intake.intake(3))
-            .waitSeconds(shoot)
+                //Score ARTIFACT_1
+                .strafeToLinearHeading(BLUE_CLOSE_SHOOT, BLUE_CLOSE_ANGLE)
+                .waitSeconds(shoot)
 
 //                //ARTIFACT_2
-            .setTangent(Math.PI)
-            .splineToSplineHeading(new Pose2d(PGP_BLUE_ARTIFACT.x, PGP_BLUE_ARTIFACT.y+30, Math.toRadians(90)), BLUE_ARTIFACT_ANGLE)
-            .waitSeconds(intake)
+                .setTangent(Math.PI)
+                .splineToSplineHeading(new Pose2d(PGP_BLUE_ARTIFACT.x, PGP_BLUE_ARTIFACT.y+30, Math.toRadians(90)), BLUE_ARTIFACT_ANGLE)
+                .waitSeconds(intake)
 
 //              //Score ARTIFACT_2
-            .setReversed(true)
-            .splineToLinearHeading(new Pose2d(BLUE_CLOSE_SHOOT.x, BLUE_CLOSE_SHOOT.y, BLUE_CLOSE_ANGLE), Math.toRadians(-45))
-            .waitSeconds(shoot)
+                .setReversed(true)
+                .splineToLinearHeading(new Pose2d(BLUE_CLOSE_SHOOT.x, BLUE_CLOSE_SHOOT.y, BLUE_CLOSE_ANGLE), Math.toRadians(-45))
+                .waitSeconds(shoot)
 
 //              //ARTIFACT_3
-            .setTangent(Math.PI)
-            .splineToSplineHeading(new Pose2d(GPP_BLUE_ARTIFACT.x, GPP_BLUE_ARTIFACT.y+30, Math.toRadians(90)), BLUE_ARTIFACT_ANGLE)
+                .setTangent(Math.PI)
+                .splineToSplineHeading(new Pose2d(GPP_BLUE_ARTIFACT.x, GPP_BLUE_ARTIFACT.y+30, Math.toRadians(90)), BLUE_ARTIFACT_ANGLE)
 //              .waitSeconds(intake)
 
 //              //Score ARTIFACT_3
-            .strafeToLinearHeading(BLUE_CLOSE_SHOOT, BLUE_CLOSE_ANGLE)
-            .waitSeconds(shoot)
+                .strafeToLinearHeading(BLUE_CLOSE_SHOOT, BLUE_CLOSE_ANGLE)
+                .waitSeconds(shoot)
 //                //Out of launch line
-            .strafeToLinearHeading(new Vector2d(BLUE_CLOSE_SHOOT.x-15, BLUE_CLOSE_SHOOT.y), BLUE_CLOSE_ANGLE)
-                .build());
+                .strafeToLinearHeading(new Vector2d(BLUE_CLOSE_SHOOT.x-15, BLUE_CLOSE_SHOOT.y), BLUE_CLOSE_ANGLE)
 
+
+                .build()
+            );
 
 
         BufferedImage bg = null;

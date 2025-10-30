@@ -37,14 +37,14 @@ public interface FieldConstants {
     Vector2d RED_FAR_SHOOT = new Vector2d(15, -58);
 
     // ======BLUE ARTIFACTS======
-    Vector2d GPP_BLUE_ARTIFACT = new Vector2d(62, 30);
-    Vector2d PGP_BLUE_ARTIFACT = new Vector2d(-24, 4);
-    Vector2d PPG_BLUE_ARTIFACT = new Vector2d(2, 4);
+    Vector2d GPP_BLUE_ARTIFACT = new Vector2d(-36, 30);
+    Vector2d PGP_BLUE_ARTIFACT = new Vector2d(-12, 30);
+    Vector2d PPG_BLUE_ARTIFACT = new Vector2d(-32, 4);
     Vector2d HP_BLUE_ARTIFACT = new Vector2d(-46.5,-52);
 
 
     // ======Blue Shooting Locations======
-    Vector2d BLUE_CLOSE_SHOOT = new Vector2d(1,11);
+    Vector2d BLUE_CLOSE_SHOOT = new Vector2d(12,11);
     Vector2d BLUE_FAR_SHOOT = new Vector2d(-15, -58);
 
 
