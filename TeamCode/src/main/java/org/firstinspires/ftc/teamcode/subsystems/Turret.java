@@ -10,6 +10,8 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 
+import org.firstinspires.ftc.teamcode.Paths.Blue12;
+
 @Config
 public class Turret implements Subsystem<Turret.State> {
 
@@ -23,7 +25,10 @@ public class Turret implements Subsystem<Turret.State> {
 
     public static int LARGE_RED = 0;
     public static int LARGE_BLUE = 100;
-    public static int HP = -127;
+
+    public static int RED_HP = -122;
+    public static int BLUE_HP = 117;
+
 
 
 
@@ -39,6 +44,8 @@ public class Turret implements Subsystem<Turret.State> {
         turretMotor.setPower(0);
         turretMotor.setTargetPosition(0);
         turretMotor.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+
+        turretMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
 
         setState(currentState);
@@ -71,8 +78,15 @@ public class Turret implements Subsystem<Turret.State> {
                 turretMotor.setPower(1);
                 break;
 
-            case HP:
-                pos = (int) degToTicks(HP);
+            case RED_HP:
+                pos = (int) degToTicks(RED_HP);
+                turretMotor.setTargetPosition(pos);
+                turretMotor.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+                turretMotor.setPower(1);
+                break;
+
+            case BLUE_HP:
+                pos = (int) degToTicks(BLUE_HP);
                 turretMotor.setTargetPosition(pos);
                 turretMotor.setMode(DcMotor.RunMode.RUN_TO_POSITION);
                 turretMotor.setPower(1);
@@ -126,7 +140,7 @@ public class Turret implements Subsystem<Turret.State> {
 
 
     public enum State {
-       STOP, LEFT, RIGHT, LARGE_RED, LARGE_BLUE, SMALL_BLUE, SMALL_RED, HP
+       STOP, LEFT, RIGHT, LARGE_RED, LARGE_BLUE, SMALL_BLUE, SMALL_RED, RED_HP, BLUE_HP
     }
 
 }

@@ -36,21 +36,28 @@ public class BotSingle {
 
         subsystems.driveTrain.update();
 
-        if (mode.gamepad1.triangle) {
-            subsystems.turret.setState(Turret.State.LARGE_BLUE);
-//          // change velocity
-        }
-
-        if (mode.gamepad1.circle) {
-            subsystems.turret.setState(Turret.State.SMALL_BLUE);
-
-        }
 
         if (mode.gamepad1.dpad_left) {
-            subsystems.turret.setState(Turret.State.HP);
+            subsystems.turret.setState(Turret.State.LEFT);
         }
 
-        // have turret manual control
+        if (mode.gamepad1.dpad_right) {
+            subsystems.turret.setState(Turret.State.RIGHT);
+        }
+
+
+
+
+
+        if (mode.gamepad1.dpad_up) {
+            subsystems.turret.setState(Turret.State.RED_HP);
+        }
+
+        if (mode.gamepad1.dpad_down) {
+            subsystems.turret.setState(Turret.State.BLUE_HP);
+        }
+
+
 
 
         if (outtakeToggle.get(mode.gamepad1.left_stick_button)) {
@@ -63,6 +70,7 @@ public class BotSingle {
 
         else if (mode.gamepad1.right_trigger > 0) {
             subsystems.intake.setState(Intake.State.INTAKE);
+            subsystems.outtake.setState(Outtake.State.REVERSE);
         }
 
         else {
