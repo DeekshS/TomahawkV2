@@ -20,6 +20,7 @@ public class Intake implements Subsystem<Intake.State> {
     public Intake(LinearOpMode mode) {
 
         intakeMotor = mode.hardwareMap.get(DcMotorEx.class, "intake");
+        intakeMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
         setState(currentState);
     }

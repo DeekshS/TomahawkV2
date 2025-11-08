@@ -38,6 +38,7 @@ public class Turret implements Subsystem<Turret.State> {
         this.mode = mode;
 
         turretMotor = mode.hardwareMap.get(DcMotorEx.class, "turret");
+        turretMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
         turretMotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         turretMotor.setPower(0);
