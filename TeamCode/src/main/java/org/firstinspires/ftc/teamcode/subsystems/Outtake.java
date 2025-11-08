@@ -211,6 +211,42 @@ public class Outtake implements Subsystem<Outtake.State> {
         };
     }
 
+    public Action shoot_far() {
+
+        return new Action() {
+
+            private boolean init = false;
+
+            @Override
+            public boolean run(@NonNull TelemetryPacket telemetryPacket) {
+
+                if (!init) {
+                    init = true;
+                }
+
+
+                SETPOINT = 2500;
+                velocityController.setSetpoint(SETPOINT);
+                error = SETPOINT - Math.abs(getVelocity());
+
+                pidOutput = velocityController.getOutput(Math.abs(getVelocity()));
+
+                setPower(pidOutput);
+
+//                setVelocity(1650);
+
+
+                telemetryPacket.put("VELOCITY", Math.abs(getVelocity()));
+                telemetryPacket.put("ERROR", error);
+                telemetryPacket.put("SETPOINT", SETPOINT);
+
+
+                return error >= 50;
+            }
+
+        };
+    }
+
     public Action shoot_stop() {
 
         return new Action() {

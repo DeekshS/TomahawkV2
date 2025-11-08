@@ -7,13 +7,15 @@ import com.acmerobotics.roadrunner.SequentialAction;
 import com.acmerobotics.roadrunner.SleepAction;
 import com.acmerobotics.roadrunner.ftc.Actions;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.autonomous.MecanumDrive;
 import org.firstinspires.ftc.teamcode.subsystems.Subsystems;
 
 @Autonomous
-public class Red12 extends LinearOpMode implements FIELD {
+//@Disabled
+public class Red12 extends LinearOpMode implements FieldConstants {
 
     public void runOpMode() throws InterruptedException {
 

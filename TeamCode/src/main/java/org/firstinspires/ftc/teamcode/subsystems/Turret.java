@@ -30,9 +30,6 @@ public class Turret implements Subsystem<Turret.State> {
     public static int BLUE_HP = 117;
 
 
-    public static int BLUE_INIT_AUTO_POS = -40;
-
-
 
 
     LinearOpMode mode;
@@ -44,11 +41,13 @@ public class Turret implements Subsystem<Turret.State> {
         turretMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
         turretMotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+        turretMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+
         turretMotor.setPower(0);
         turretMotor.setTargetPosition(0);
         turretMotor.setMode(DcMotor.RunMode.RUN_TO_POSITION);
 
-        turretMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+
 
 
         setState(currentState);
@@ -95,50 +94,59 @@ public class Turret implements Subsystem<Turret.State> {
                 turretMotor.setPower(1);
                 break;
 
-            case BLUE_INIT_AUTO:
-                pos = (int) degToTicks(BLUE_INIT_AUTO_POS);
-                turretMotor.setTargetPosition(pos);
-                turretMotor.setMode(DcMotor.RunMode.RUN_TO_POSITION);
-                turretMotor.setPower(1);
-                break;
 
-
+//            case SMALL_RED:
+//                pos = SMALL_RED;
+//                turretMotor.setTargetPosition(pos);
+//                turretMotor.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+//                turretMotor.setPower(1);
+//                break;
 //
+//            case SMALL_BLUE:
+//                pos = SMALL_BLUE;
+//                turretMotor.setTargetPosition(pos);
+//                turretMotor.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+//                turretMotor.setPower(1);
+//                break;
+//
+//            case LARGE_RED:
+//                pos = LARGE_RED;
+//                turretMotor.setTargetPosition(pos);
+//                turretMotor.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+//                turretMotor.setPower(1);
+//                break;
+//
+//            case LARGE_BLUE:
+//                pos = LARGE_BLUE;
+//                turretMotor.setTargetPosition(pos);
+//                turretMotor.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+//                turretMotor.setPower(1);
+//                break;
         }
 
         currentState = state;
 
     }
 
-    public Action blue_init() {
+
+    public Action turretRed() {
 
         return new Action() {
 
             private boolean init = false;
-            private double error = -1000;
-
             @Override
             public boolean run(@NonNull TelemetryPacket telemetryPacket) {
 
                 if (!init) {
+                    setState(State.RED_HP);
                     init = true;
-                    setState(State.BLUE_INIT_AUTO);
                 }
 
-                error = turretMotor.getCurrentPosition() - BLUE_INIT_AUTO_POS;
-
-
-                telemetryPacket.put("TURRET POS", turretMotor.getCurrentPosition());
-                telemetryPacket.put("TURRET ERROR", error);
-                telemetryPacket.put("TURRET SETPOINT", BLUE_INIT_AUTO_POS);
-
-
-                return error >= 15;
+                return Math.abs(RED_HP - turretMotor.getCurrentPosition()) >= 50;
             }
 
         };
     }
-
 
     public State getState() {
         return currentState;
@@ -154,7 +162,7 @@ public class Turret implements Subsystem<Turret.State> {
 
 
     public enum State {
-       STOP, LEFT, RIGHT, LARGE_RED, LARGE_BLUE, SMALL_BLUE, SMALL_RED, RED_HP, BLUE_HP, BLUE_INIT_AUTO
+       STOP, LEFT, RIGHT, LARGE_RED, LARGE_BLUE, SMALL_BLUE, SMALL_RED, RED_HP, BLUE_HP
     }
 
 }

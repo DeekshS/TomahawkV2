@@ -68,6 +68,10 @@ public class RedAuto extends LinearOpMode implements FIELD {
 
                 .build();
 
+        Action park = drive.actionBuilder(new Pose2d(RED_CLOSE_SHOOT.x, RED_CLOSE_SHOOT.y, RED_CLOSE_ANGLE+Math.toRadians(15)))
+                .strafeTo(PGP_RED_ARTIFACT)
+                .build();
+
 
         waitForStart();
         if (isStopRequested()) return;
@@ -127,7 +131,9 @@ public class RedAuto extends LinearOpMode implements FIELD {
                         new SequentialAction(
                                 subsystems.outtake.shoot_velocity(ARTIFACT_SHOOT_VEL),
                                 subsystems.intake.intake(SHOOTER_TIME)
-                        )
+                        ),
+
+                        park
 
 //                        new ParallelAction(
 //                                artifact3,

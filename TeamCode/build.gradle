@@ -38,3 +38,15 @@ dependencies {
     implementation "com.acmerobotics.dashboard:dashboard:0.4.17"
     implementation project(":field")
 }
+
+//buildscript {
+//    repositories {
+//        mavenCentral()
+//        maven {
+//            url = 'https://www.matthewo.tech/maven/'
+//        }
+//    }
+//    dependencies {
+//        classpath 'org.team11260:fast-load-plugin:0.1.2'
+//    }
+//}
