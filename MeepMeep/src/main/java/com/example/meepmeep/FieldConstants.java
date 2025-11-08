@@ -12,9 +12,9 @@ public interface FieldConstants {
     //-------------------------------Angles------------------------------------------
 
     //RED
-    double RED_CLOSE_ANGLE = Math.toRadians(-50);
+    double RED_CLOSE_ANGLE = Math.toRadians(-90);
     double RED_FAR_ANGLE = Math.toRadians(297);
-    double RED_ARTIFACT_ANGLE = Math.toRadians(272);
+    double RED_ARTIFACT_ANGLE = Math.toRadians(270);
 
     //BLUE
     double BLUE_CLOSE_ANGLE = Math.toRadians(42);
@@ -27,14 +27,14 @@ public interface FieldConstants {
     double ARTIFACT_DIST = 31;
     double HP_ARTIFACT_DIST = 62;
     // ======RED ARTIFACTS======
-    Vector2d GPP_RED_ARTIFACT = new Vector2d(62, -30);
-    Vector2d PGP_RED_ARTIFACT = new Vector2d(-27, -6); //-4
-    Vector2d PPG_RED_ARTIFACT = new Vector2d(2, -4);
+    Vector2d GPP_RED_ARTIFACT = new Vector2d(-36, -54);
+    Vector2d PGP_RED_ARTIFACT = new Vector2d(-12, -54);
+    Vector2d PPG_RED_ARTIFACT = new Vector2d(12, -54);
     Vector2d HP_RED_ARTIFACT = new Vector2d(-46.5,52);
 
 
     // ======RED Shooting Locations======
-    Vector2d RED_CLOSE_SHOOT = new Vector2d(-2,2);
+    Vector2d RED_CLOSE_SHOOT = new Vector2d(12, -10);
     Vector2d RED_FAR_SHOOT = new Vector2d(15, -58);
 
     // ======BLUE ARTIFACTS======
@@ -56,7 +56,7 @@ public interface FieldConstants {
     // ======STARTING POSITIONS======
     Pose2d RED_FAR_START = new Pose2d(-15.735, 63, Math.toRadians(270));
 
-    Pose2d RED_CLOSE_START = new Pose2d(57, -45, Math.toRadians(-233-90));
+    Pose2d RED_CLOSE_START = new Pose2d(57, -45, Math.toRadians(-233-90-180));
 
     Pose2d BLUE_FAR_START = new Pose2d(-15.735, -63, Math.toRadians(90));
 

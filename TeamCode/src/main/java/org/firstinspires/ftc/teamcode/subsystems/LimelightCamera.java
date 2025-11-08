@@ -34,8 +34,6 @@ public class LimelightCamera {
             mode.telemetry.addData("tx", result.getTx());
             mode.telemetry.addData("ty", result.getTy());
             mode.telemetry.addData("Bot Pose", botpose.toString());
-
-
         }
 
     }
