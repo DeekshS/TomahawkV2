@@ -5,6 +5,7 @@ import com.acmerobotics.roadrunner.Vector2d;
 
 public interface FieldConstants {
 
+
     double intake = 0;
     double shoot = 2;
 
@@ -13,10 +14,10 @@ public interface FieldConstants {
     //RED
     double RED_CLOSE_ANGLE = Math.toRadians(-50);
     double RED_FAR_ANGLE = Math.toRadians(297);
-    double RED_ARTIFACT_ANGLE = Math.toRadians(270);
+    double RED_ARTIFACT_ANGLE = Math.toRadians(272);
 
     //BLUE
-    double BLUE_CLOSE_ANGLE = Math.toRadians(45);
+    double BLUE_CLOSE_ANGLE = Math.toRadians(42);
     double BLUE_FAR_ANGLE = Math.toRadians(117);
     double BLUE_ARTIFACT_ANGLE = Math.toRadians(90);
 
@@ -27,24 +28,24 @@ public interface FieldConstants {
     double HP_ARTIFACT_DIST = 62;
     // ======RED ARTIFACTS======
     Vector2d GPP_RED_ARTIFACT = new Vector2d(62, -30);
-    Vector2d PGP_RED_ARTIFACT = new Vector2d(-24, -4);
+    Vector2d PGP_RED_ARTIFACT = new Vector2d(-27, -6); //-4
     Vector2d PPG_RED_ARTIFACT = new Vector2d(2, -4);
     Vector2d HP_RED_ARTIFACT = new Vector2d(-46.5,52);
 
 
     // ======RED Shooting Locations======
-    Vector2d RED_CLOSE_SHOOT = new Vector2d(12,-10);
+    Vector2d RED_CLOSE_SHOOT = new Vector2d(-2,2);
     Vector2d RED_FAR_SHOOT = new Vector2d(15, -58);
 
     // ======BLUE ARTIFACTS======
-    Vector2d GPP_BLUE_ARTIFACT = new Vector2d(-36, 30);
-    Vector2d PGP_BLUE_ARTIFACT = new Vector2d(-12, 30);
-    Vector2d PPG_BLUE_ARTIFACT = new Vector2d(-32, 4);
+    Vector2d GPP_BLUE_ARTIFACT = new Vector2d(62, 30);
+    Vector2d PGP_BLUE_ARTIFACT = new Vector2d(-27, 4);
+    Vector2d PPG_BLUE_ARTIFACT = new Vector2d(5, 4);
     Vector2d HP_BLUE_ARTIFACT = new Vector2d(-46.5,-52);
 
 
     // ======Blue Shooting Locations======
-    Vector2d BLUE_CLOSE_SHOOT = new Vector2d(12,11);
+    Vector2d BLUE_CLOSE_SHOOT = new Vector2d(5,7);
     Vector2d BLUE_FAR_SHOOT = new Vector2d(-15, -58);
 
 

@@ -6,6 +6,7 @@ import com.acmerobotics.roadrunner.ParallelAction;
 import com.acmerobotics.roadrunner.Pose2d;
 import com.acmerobotics.roadrunner.SequentialAction;
 import com.acmerobotics.roadrunner.SleepAction;
+import com.acmerobotics.roadrunner.TranslationalVelConstraint;
 import com.acmerobotics.roadrunner.ftc.Actions;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
@@ -20,6 +21,8 @@ public class RedAuto extends LinearOpMode implements FIELD {
     public static double INTAKE_WAIT_TIME = 3;
     public static double SHOOTER_TIME = 2.5;
 
+    public static int ARTIFACT_SHOOT_VEL = 1765;
+
 
     public void runOpMode() throws InterruptedException {
 
@@ -32,31 +35,34 @@ public class RedAuto extends LinearOpMode implements FIELD {
                 .build();
 
         Action artifact1 = drive.actionBuilder(new Pose2d(RED_CLOSE_SHOOT.x, RED_CLOSE_SHOOT.y, RED_CLOSE_ANGLE+Math.toRadians(5)))
-                .strafeToLinearHeading(PPG_RED_ARTIFACT, RED_ARTIFACT_ANGLE+Math.toRadians(10))
+//                .strafeToLinearHeading(PPG_RED_ARTIFACT, RED_ARTIFACT_ANGLE+Math.toRadians(10))
+                .strafeToLinearHeading(PPG_RED_ARTIFACT, RED_ARTIFACT_ANGLE)
                 .setTangent(Math.PI/2)
-                .lineToY(PPG_RED_ARTIFACT.y-ARTIFACT_DIST-10)
+                .lineToY(PPG_RED_ARTIFACT.y-ARTIFACT_DIST-22, new TranslationalVelConstraint(90))
 
                 .build();
 
-        Action artifact1_return = drive.actionBuilder(new Pose2d(PPG_RED_ARTIFACT.x, PPG_RED_ARTIFACT.y-ARTIFACT_DIST-10, RED_ARTIFACT_ANGLE+Math.toRadians(10)))
+        Action artifact1_return = drive.actionBuilder(new Pose2d(PPG_RED_ARTIFACT.x, PPG_RED_ARTIFACT.y-ARTIFACT_DIST-12, RED_ARTIFACT_ANGLE+Math.toRadians(10)))
 
-                .strafeToLinearHeading(RED_CLOSE_SHOOT, RED_CLOSE_ANGLE+Math.toRadians(10))
+                .strafeToLinearHeading(RED_CLOSE_SHOOT, RED_CLOSE_ANGLE+Math.toRadians(11))
 //                .waitSeconds(0.85)
 
                 .build();
 
 
-        Action artifact2 = drive.actionBuilder(new Pose2d(RED_CLOSE_SHOOT.x, RED_CLOSE_SHOOT.y, RED_CLOSE_ANGLE+Math.toRadians(10)))
+        Action artifact2 = drive.actionBuilder(new Pose2d(RED_CLOSE_SHOOT.x, RED_CLOSE_SHOOT.y, RED_CLOSE_ANGLE+Math.toRadians(12)))
                 .strafeToLinearHeading(PGP_RED_ARTIFACT, RED_ARTIFACT_ANGLE)
                 .setTangent(Math.PI/2)
-                .lineToY(PGP_RED_ARTIFACT.y-ARTIFACT_DIST-17)
+                .lineToY(PGP_RED_ARTIFACT.y-ARTIFACT_DIST-25, new TranslationalVelConstraint(90))
 
                 .build();
 
-        Action artifact2_return = drive.actionBuilder(new Pose2d(PGP_RED_ARTIFACT.x, PGP_RED_ARTIFACT.y-ARTIFACT_DIST-17, RED_ARTIFACT_ANGLE))
+        Action artifact2_return = drive.actionBuilder(new Pose2d(PGP_RED_ARTIFACT.x, PGP_RED_ARTIFACT.y-ARTIFACT_DIST-21, RED_ARTIFACT_ANGLE))
 
                 .strafeTo(PGP_RED_ARTIFACT)
-                .strafeToLinearHeading(RED_CLOSE_SHOOT, RED_CLOSE_ANGLE+Math.toRadians(15))
+//                .strafeToLinearHeading(RED_CLOSE_SHOOT, RED_CLOSE_ANGLE+Math.toRadians(13))
+                .setTangent(180)
+                .splineTo(RED_CLOSE_SHOOT, RED_CLOSE_ANGLE+Math.toRadians(13))
 
                 .build();
 
@@ -94,7 +100,7 @@ public class RedAuto extends LinearOpMode implements FIELD {
                         subsystems.outtake.shoot_stop(),
 
                         new SequentialAction(
-                                subsystems.outtake.shoot_close(),
+                                subsystems.outtake.shoot_velocity(ARTIFACT_SHOOT_VEL),
                                 subsystems.intake.intake(SHOOTER_TIME)
                         ),
 
@@ -116,7 +122,7 @@ public class RedAuto extends LinearOpMode implements FIELD {
                         ),
 
                         new SequentialAction(
-                                subsystems.outtake.shoot_close(),
+                                subsystems.outtake.shoot_velocity(ARTIFACT_SHOOT_VEL),
                                 subsystems.intake.intake(SHOOTER_TIME)
                         )
 
