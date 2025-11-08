@@ -5,7 +5,6 @@ import com.acmerobotics.roadrunner.Vector2d;
 import com.noahbres.meepmeep.MeepMeep;
 import com.noahbres.meepmeep.roadrunner.DefaultBotBuilder;
 import com.noahbres.meepmeep.roadrunner.entity.RoadRunnerBotEntity;
-import com.sun.jdi.Field;
 
 import java.awt.image.BufferedImage;
 import java.io.File;
@@ -13,7 +12,7 @@ import java.io.IOException;
 
 import javax.imageio.ImageIO;
 
-public class THESEUS_RED implements FieldConstants {
+public class THESEUS_RED implements FieldConstants{
 
     public enum pattern {
         PGP,
@@ -29,17 +28,23 @@ public class THESEUS_RED implements FieldConstants {
                 .setDimensions(16.53, 18)
                 .build();
 
-        myBot.runAction(myBot.getDrive().actionBuilder(RED_CLOSE_START)
-                .strafeToLinearHeading(RED_CLOSE_SHOOT, RED_CLOSE_ANGLE)
+        myBot.runAction(myBot.getDrive().actionBuilder(new Pose2d(PGP_RED_ARTIFACT.x, PGP_RED_ARTIFACT.y, RED_ARTIFACT_ANGLE))
+//                .strafeToLinearHeading(RED_CLOSE_SHOOT, RED_CLOSE_ANGLE)
+//
+//
+////                        .setTangent(Math.PI/2)
+//                .strafeToLinearHeading(PGP_RED_ARTIFACT, RED_ARTIFACT_ANGLE)
+//                .lineToY(PGP_RED_ARTIFACT.y-ARTIFACT_DIST)
+
+//                .setReversed(true)
+//                .splineToLinearHeading(new Pose2d(RED_CLOSE_SHOOT.x, RED_CLOSE_SHOOT.y, RED_CLOSE_ANGLE), Math.toRadians(45))
+                .setTangent(180)
+                .splineTo(RED_CLOSE_SHOOT, RED_CLOSE_ANGLE+Math.toRadians(13))
 
 
-                .strafeToLinearHeading(GPP_RED_ARTIFACT, RED_ARTIFACT_ANGLE)
-                .setTangent(-Math.PI/2)
-                .lineToY(GPP_RED_ARTIFACT.y-ARTIFACT_DIST)
-
-                .setReversed(true)
-                .splineToLinearHeading(new Pose2d(RED_CLOSE_SHOOT.x, RED_CLOSE_SHOOT.y, RED_CLOSE_ANGLE), Math.toRadians(45))
-
+//                .strafeToLinearHeading(PGP_RED_ARTIFACT, RED_ARTIFACT_ANGLE)
+//                .setTangent(Math.PI/2)
+//                .lineToY(PGP_RED_ARTIFACT.y-ARTIFACT_DIST)
                 .build());
 
 

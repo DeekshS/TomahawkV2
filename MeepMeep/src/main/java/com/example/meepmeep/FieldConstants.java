@@ -27,7 +27,7 @@ public interface FieldConstants {
     double ARTIFACT_DIST = 31;
     double HP_ARTIFACT_DIST = 62;
     // ======RED ARTIFACTS======
-    Vector2d GPP_RED_ARTIFACT = new Vector2d(-52, -30);
+    Vector2d GPP_RED_ARTIFACT = new Vector2d(62, -30);
     Vector2d PGP_RED_ARTIFACT = new Vector2d(-27, -6); //-4
     Vector2d PPG_RED_ARTIFACT = new Vector2d(2, -4);
     Vector2d HP_RED_ARTIFACT = new Vector2d(-46.5,52);
@@ -38,7 +38,7 @@ public interface FieldConstants {
     Vector2d RED_FAR_SHOOT = new Vector2d(15, -58);
 
     // ======BLUE ARTIFACTS======
-    Vector2d GPP_BLUE_ARTIFACT = new Vector2d(-52, 30);
+    Vector2d GPP_BLUE_ARTIFACT = new Vector2d(62, 30);
     Vector2d PGP_BLUE_ARTIFACT = new Vector2d(-27, 4);
     Vector2d PPG_BLUE_ARTIFACT = new Vector2d(5, 4);
     Vector2d HP_BLUE_ARTIFACT = new Vector2d(-46.5,-52);

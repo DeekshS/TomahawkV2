@@ -25,7 +25,7 @@ public class Outtake implements Subsystem<Outtake.State> {
 
     public static int FAR_VELOCITY = 2350;
     //    public static int CLOSE_VELOCITY = 1850;
-    public static int CLOSE_VELOCITY = 1750;
+    public static int CLOSE_VELOCITY = 1760;
 
     public boolean isFar = false;
 
@@ -138,6 +138,41 @@ public class Outtake implements Subsystem<Outtake.State> {
         isFar = !isFar;
     }
 
+    public Action shoot_velocity(int vel) {
+
+        return new Action() {
+
+            private boolean init = false;
+
+            @Override
+            public boolean run(@NonNull TelemetryPacket telemetryPacket) {
+
+                if (!init) {
+                    init = true;
+                }
+
+
+                SETPOINT = vel;
+                velocityController.setSetpoint(SETPOINT);
+                error = SETPOINT - Math.abs(getVelocity());
+
+                pidOutput = velocityController.getOutput(Math.abs(getVelocity()));
+
+                setPower(pidOutput);
+
+//                setVelocity(1650);
+
+
+                telemetryPacket.put("VELOCITY", Math.abs(getVelocity()));
+                telemetryPacket.put("ERROR", error);
+                telemetryPacket.put("SETPOINT", SETPOINT);
+
+
+                return error >= 50;
+            }
+
+        };
+    }
 
 
     public Action shoot_close() {
@@ -154,7 +189,7 @@ public class Outtake implements Subsystem<Outtake.State> {
                 }
 
 
-                SETPOINT = 1735;
+                SETPOINT = 1770;
                 velocityController.setSetpoint(SETPOINT);
                 error = SETPOINT - Math.abs(getVelocity());
 
