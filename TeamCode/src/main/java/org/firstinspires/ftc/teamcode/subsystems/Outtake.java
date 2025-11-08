@@ -9,8 +9,11 @@ import com.acmerobotics.roadrunner.Pose2d;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.IMU;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
+import org.firstinspires.ftc.robotcore.external.Telemetry;
+import org.firstinspires.ftc.robotcore.external.navigation.Pose3D;
 import org.firstinspires.ftc.teamcode.MiniPID;
 import org.firstinspires.ftc.teamcode.PIDController;
 
@@ -40,6 +43,9 @@ public class Outtake implements Subsystem<Outtake.State> {
     MiniPID velocityController;
 
     LinearOpMode mode;
+    IMUGyro imu;
+
+    Telemetry telemetry;
 
 
     public Outtake(LinearOpMode mode) {
@@ -59,32 +65,48 @@ public class Outtake implements Subsystem<Outtake.State> {
 
         velocityController = new MiniPID(P, I, D, V);
 
+        telemetry = mode.telemetry;
+        imu = new IMUGyro(mode);
+
         setState(currentState);
 
     }
 
+//    public void autoAlign() {
+//        // First, tell Limelight which way your robot is facing
+//        double robotYaw = imu.getAngularOrientation().firstAngle;
+//        limelight.updateRobotOrientation(robotYaw);
+//        if (result != null && result.isValid()) {
+//            Pose3D botPose = result.getBotpose_MT2();
+//            if (botpose_mt2 != null) {
+//                double x = botpose_mt2.getPosition().x;
+//                double y = botpose_mt2.getPosition().y;
+//                telemetry.addData("MT2 Location:", "(" + x + ", " + y + ")");
+//            }
+//        }
+//    }
     public void setState(State state) {
-
-        switch (state) {
-            case NONE:
-                motor1.setPower(0);
-                motor2.setPower(0);
-                break;
-
-            case MOVING:
-                updateLoop();
-                break;
-
-            case REVERSE:
-//                setVelocity(-1000);
-                motor1.setPower(-.5);
-                motor2.setPower(.5);
-
-                break;
-        }
-
-        this.currentState = state;
     }
+//        switch (state) {
+//            case NONE:
+//                motor1.setPower(0);
+//                motor2.setPower(0);
+//                break;
+//
+//            case MOVING:
+//                updateLoop();
+//                break;
+//
+//            case REVERSE:
+////                setVelocity(-1000);
+//                motor1.setPower(-.5);
+//                motor2.setPower(.5);
+//
+//                break;
+//        }
+//
+//        this.currentState = state;
+//    }
 
     public State getState() {
         return currentState;
