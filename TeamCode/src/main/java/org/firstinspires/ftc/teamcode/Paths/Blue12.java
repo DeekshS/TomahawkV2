@@ -165,9 +165,9 @@ public class Blue12 extends LinearOpMode implements FIELD {
                 .afterTime(0, subsystems.outtake.shoot_stop())
 
 //              //ARTIFACT_3
-                .setTangent(Math.PI)
+                .turn(Math.toRadians(90))
                 .afterTime(0, subsystems.intake.intake(3.5))
-                .splineToSplineHeading(new Pose2d(GPP_BLUE_ARTIFACT.x, GPP_BLUE_ARTIFACT.y+20, Math.toRadians(90)), BLUE_ARTIFACT_ANGLE)
+                .splineToConstantHeading(new Vector2d(GPP_BLUE_ARTIFACT.x, GPP_BLUE_ARTIFACT.y+20), Math.PI)
                 .waitSeconds(intake)
 
 //              //Score ARTIFACT_3
