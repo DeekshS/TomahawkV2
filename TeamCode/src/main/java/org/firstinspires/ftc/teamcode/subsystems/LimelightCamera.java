@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode.subsystems;
 
+import com.acmerobotics.dashboard.FtcDashboard;
+import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
 import com.qualcomm.hardware.limelightvision.LLResult;
 import com.qualcomm.hardware.limelightvision.Limelight3A;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
@@ -12,14 +14,17 @@ public class LimelightCamera {
 
     Limelight3A limelight;
 
-    public LimelightCamera(LinearOpMode linearMode) {
+    public LimelightCamera(LinearOpMode linearMode, Limelight3A ll) {
         mode = linearMode;
 
-        limelight = mode.hardwareMap.get(Limelight3A.class, "limelight");
+        limelight = ll;
 
         mode.telemetry.setMsTransmissionInterval(11);
 
         limelight.pipelineSwitch(0);
+
+        linearMode.telemetry = new MultipleTelemetry(linearMode.telemetry, FtcDashboard.getInstance().getTelemetry());
+        FtcDashboard.getInstance().startCameraStream(limelight, 80);
 
         limelight.start();
 

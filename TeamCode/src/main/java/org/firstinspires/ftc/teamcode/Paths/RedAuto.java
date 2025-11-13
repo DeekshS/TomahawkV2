@@ -8,6 +8,7 @@ import com.acmerobotics.roadrunner.SequentialAction;
 import com.acmerobotics.roadrunner.SleepAction;
 import com.acmerobotics.roadrunner.TranslationalVelConstraint;
 import com.acmerobotics.roadrunner.ftc.Actions;
+import com.example.field.FIELD;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
@@ -27,6 +28,7 @@ public class RedAuto extends LinearOpMode implements FIELD {
     public void runOpMode() throws InterruptedException {
 
         Subsystems subsystems = new Subsystems(this);
+        BotActions botActions = new BotActions(subsystems);
 
         MecanumDrive drive = new MecanumDrive(hardwareMap, RED_CLOSE_START);
 
@@ -60,9 +62,9 @@ public class RedAuto extends LinearOpMode implements FIELD {
         Action artifact2_return = drive.actionBuilder(new Pose2d(PGP_RED_ARTIFACT.x, PGP_RED_ARTIFACT.y-ARTIFACT_DIST-21, RED_ARTIFACT_ANGLE))
 
                 .strafeTo(PGP_RED_ARTIFACT)
-//                .strafeToLinearHeading(RED_CLOSE_SHOOT, RED_CLOSE_ANGLE+Math.toRadians(13))
-                .setTangent(180)
-                .splineTo(RED_CLOSE_SHOOT, RED_CLOSE_ANGLE+Math.toRadians(13))
+                .strafeToLinearHeading(RED_CLOSE_SHOOT, RED_CLOSE_ANGLE+Math.toRadians(13))
+//                .setTangent(180)
+//                .splineTo(RED_CLOSE_SHOOT, RED_CLOSE_ANGLE+Math.toRadians(13))
 
                 .build();
 
@@ -74,12 +76,13 @@ public class RedAuto extends LinearOpMode implements FIELD {
         Actions.runBlocking(
                 new SequentialAction(
 
-                        new ParallelAction(
-                                preload,
-                                subsystems.outtake.shoot_close()
-                        ),
+                        botActions.preload_parallel(preload),
 
-                        subsystems.intake.intake(SHOOTER_TIME),
+                        new ParallelAction(
+//                                subsystems.outtake.shoot_close_time(SHOOTER_TIME),
+                                subsystems.intake.intake(SHOOTER_TIME)
+
+                        ),
                         subsystems.outtake.shoot_stop(),
 
                         new ParallelAction(

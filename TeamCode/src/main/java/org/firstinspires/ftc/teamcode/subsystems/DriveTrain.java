@@ -55,7 +55,7 @@ public class DriveTrain {
     public void update() {
 
         double y = -mode.gamepad1.left_stick_y;
-        double x = -mode.gamepad1.left_stick_x * 1.1;
+        double x = mode.gamepad1.left_stick_x * 1.1;
         double rx = mode.gamepad1.right_stick_x;
         double denominator;
         double flPower = 0.0;

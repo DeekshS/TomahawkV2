@@ -24,6 +24,7 @@ public class BetterRedAuto extends LinearOpMode implements FIELD {
     public void runOpMode() throws InterruptedException {
 
         Subsystems subsystems = new Subsystems(this);
+        BotActions botActions = new BotActions(subsystems);
 
         MecanumDrive drive = new MecanumDrive(hardwareMap, RED_CLOSE_START);
 
@@ -73,7 +74,7 @@ public class BetterRedAuto extends LinearOpMode implements FIELD {
         Actions.runBlocking(
                 new SequentialAction(
 
-                       preload_action,
+//                       botActions.preloadInit(preload),
 
                         subsystems.intake.intake(SHOOTER_TIME),
                         subsystems.outtake.shoot_stop(),

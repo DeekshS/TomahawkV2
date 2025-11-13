@@ -14,7 +14,7 @@ import org.firstinspires.ftc.teamcode.autonomous.MecanumDrive;
 import org.firstinspires.ftc.teamcode.subsystems.Subsystems;
 
 @Autonomous
-public class Blue12 extends LinearOpMode implements FieldConstants {
+public class Blue12 extends LinearOpMode implements FIELD {
 
     public void runOpMode() throws InterruptedException {
 

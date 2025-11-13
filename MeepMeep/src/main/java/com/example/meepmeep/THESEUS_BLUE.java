@@ -32,17 +32,17 @@ public class THESEUS_BLUE implements FieldConstants{
                 //preload
                 .strafeToLinearHeading(BLUE_CLOSE_SHOOT, BLUE_CLOSE_ANGLE)
 
-//                .strafeToLinearHeading(GPP_BLUE_ARTIFACT, BLUE_ARTIFACT_ANGLE)
-//                .setTangent(Math.PI/2)
-//                .lineToY(GPP_BLUE_ARTIFACT.y+ARTIFACT_DIST)
+                .strafeToLinearHeading(GPP_BLUE_ARTIFACT, BLUE_ARTIFACT_ANGLE)
+                .setTangent(Math.PI/2)
+                .lineToY(GPP_BLUE_ARTIFACT.y+ARTIFACT_DIST)
 
-                        .setTangent(Math.toRadians(135))
-
-                .splineToLinearHeading(new Pose2d(GPP_BLUE_ARTIFACT.x, GPP_BLUE_ARTIFACT.y+ARTIFACT_DIST, BLUE_ARTIFACT_ANGLE), Math.toRadians(90))
-//                        .splineToConstantHeading(GPP_BLUE_ARTIFACT, Math.toRadians(90))
-
-                .setReversed(true)
-                .splineToLinearHeading(new Pose2d(BLUE_CLOSE_SHOOT.x, BLUE_CLOSE_SHOOT.y, BLUE_CLOSE_ANGLE), Math.toRadians(-45))
+//                        .setTangent(Math.toRadians(135))
+//
+//                .splineToLinearHeading(new Pose2d(GPP_BLUE_ARTIFACT.x, GPP_BLUE_ARTIFACT.y+ARTIFACT_DIST, BLUE_ARTIFACT_ANGLE), Math.toRadians(90))
+////                        .splineToConstantHeading(GPP_BLUE_ARTIFACT, Math.toRadians(90))
+//
+//                .setReversed(true)
+//                .splineToLinearHeading(new Pose2d(BLUE_CLOSE_SHOOT.x, BLUE_CLOSE_SHOOT.y, BLUE_CLOSE_ANGLE), Math.toRadians(-45))
 
                 .build());
 

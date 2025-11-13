@@ -64,13 +64,12 @@ public class Bot {
             outtakeUpdateLoop = !outtakeUpdateLoop;
         }
 
-        if (mode.gamepad1.left_trigger > 0) {
+        if (mode.gamepad1.left_trigger > 0 || mode.gamepad2.left_trigger > 0) {
             subsystems.intake.setState(Intake.State.REVERSE);
         }
 
         else if (mode.gamepad1.right_trigger > 0) {
             subsystems.intake.setState(Intake.State.INTAKE);
-            subsystems.outtake.setState(Outtake.State.REVERSE);
         }
 
         else {

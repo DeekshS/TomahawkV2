@@ -70,7 +70,6 @@ public class BotSingle {
 
         else if (mode.gamepad1.right_trigger > 0) {
             subsystems.intake.setState(Intake.State.INTAKE);
-            subsystems.outtake.setState(Outtake.State.REVERSE);
         }
 
         else {

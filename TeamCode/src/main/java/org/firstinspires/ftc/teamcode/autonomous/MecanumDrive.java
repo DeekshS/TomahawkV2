@@ -62,8 +62,8 @@ public final class MecanumDrive {
 
         // drive model parameters
         public double inPerTick = 0.0025; // 120 / 48648
-        public double lateralInPerTick = -0.0019106286055340213; // inPerTick
-        public double trackWidthTicks = 6249.6456665729465;
+        public double lateralInPerTick = 0.0019106286055340213; // inPerTick
+        public double trackWidthTicks = 5991.239788253784;
 
         // feedforward parameters (in tick units)
         public double kS = 1.5052376937947605;
@@ -71,9 +71,9 @@ public final class MecanumDrive {
         public double kA = 0.0001;
 
         // path profile parameters (in inches)
-        public double maxWheelVel = 75;
+        public double maxWheelVel = 95; //85
         public double minProfileAccel = -30;
-        public double maxProfileAccel = 70;
+        public double maxProfileAccel = 95; // 85
 
         // turn profile parameters (in radians)
         public double maxAngVel = 1.7*Math.PI; // shared with path

@@ -25,7 +25,7 @@ public class Outtake implements Subsystem<Outtake.State> {
 
     public static int FAR_VELOCITY = 2350;
     //    public static int CLOSE_VELOCITY = 1850;
-    public static int CLOSE_VELOCITY = 1760;
+    public static int CLOSE_VELOCITY = 1750;
 
     public boolean isFar = false;
 
@@ -34,7 +34,7 @@ public class Outtake implements Subsystem<Outtake.State> {
     double error;
 
 //    public static double P = 8.25, I = 0, D = 0, V = 0.47;
-    public static double P = 0.0025, I = 0, D = 0, V = 0.00035;
+    public static double P = 0.0025, I = 0, D = 0, V = 0.00045;
 
 
     MiniPID velocityController;
@@ -189,7 +189,7 @@ public class Outtake implements Subsystem<Outtake.State> {
                 }
 
 
-                SETPOINT = 1770;
+                SETPOINT = 1650;
                 velocityController.setSetpoint(SETPOINT);
                 error = SETPOINT - Math.abs(getVelocity());
 
