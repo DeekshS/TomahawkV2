@@ -34,7 +34,7 @@ public class Outtake implements Subsystem<Outtake.State> {
     double error;
 
 //    public static double P = 8.25, I = 0, D = 0, V = 0.47;
-    public static double P = 0.0025, I = 0, D = 0, V = 0.00045;
+    public static double P = 0.0025, I = 0, D = 0, V = 0.00037;
 
 
     MiniPID velocityController;
@@ -175,6 +175,55 @@ public class Outtake implements Subsystem<Outtake.State> {
     }
 
 
+
+    public Action shoot_close_time(double time) {
+
+        return new Action() {
+
+            private boolean init = false;
+            ElapsedTime timer = new ElapsedTime();
+
+            @Override
+            public boolean run(@NonNull TelemetryPacket telemetryPacket) {
+
+                if (!init) {
+                    init = true;
+                    timer.reset();
+                }
+
+                if (timer.seconds() <= time) {
+
+                    SETPOINT = 1700;
+                    velocityController.setSetpoint(SETPOINT);
+                    error = SETPOINT - Math.abs(getVelocity());
+
+                    pidOutput = velocityController.getOutput(Math.abs(getVelocity()));
+
+                    setPower(pidOutput);
+
+//                    telemetryPacket.put("VELOCITY", Math.abs(getVelocity()));
+                    telemetryPacket.put("ERROR", error);
+//                    telemetryPacket.put("SETPOINT", SETPOINT);
+
+                    return true;
+                }
+
+                else {
+                    setState(State.NONE);
+                    return false;
+                }
+
+//                return false;
+
+
+
+
+            }
+
+        };
+    }
+
+
     public Action shoot_close() {
 
         return new Action() {
@@ -189,7 +238,7 @@ public class Outtake implements Subsystem<Outtake.State> {
                 }
 
 
-                SETPOINT = 1650;
+                SETPOINT = 1700;
                 velocityController.setSetpoint(SETPOINT);
                 error = SETPOINT - Math.abs(getVelocity());
 
