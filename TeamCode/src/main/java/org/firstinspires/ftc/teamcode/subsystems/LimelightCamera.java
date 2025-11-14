@@ -1,10 +1,12 @@
 package org.firstinspires.ftc.teamcode.subsystems;
 
 import com.acmerobotics.dashboard.FtcDashboard;
+import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
 import com.qualcomm.hardware.limelightvision.LLResult;
 import com.qualcomm.hardware.limelightvision.Limelight3A;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
+import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.robotcore.external.navigation.Pose3D;
 
 public class LimelightCamera {
@@ -13,14 +15,21 @@ public class LimelightCamera {
 
     Limelight3A limelight;
 
+    LLResult result;
+    double error;
+    double pidOutput;
+    Telemetry telemetry;
+
+    Turret turret;
 
     public LimelightCamera(LinearOpMode mode) {
-        mode = this.mode;
+        this.mode = mode;
+        turret = new Turret(mode);
+        telemetry = new MultipleTelemetry(mode.telemetry, FtcDashboard.getInstance().getTelemetry());
+        limelight = mode.hardwareMap.get(Limelight3A.class, "limelight");
+        telemetry.setMsTransmissionInterval(11);
 
-        limelight = mode.hardwareMap.get(Limelight3A.class, "ll");
-        mode.telemetry.setMsTransmissionInterval(11);
-
-        limelight.pipelineSwitch(0);
+        limelight.pipelineSwitch(1);
         limelight.start();
 
         FtcDashboard.getInstance().startCameraStream(limelight, 30);
@@ -37,5 +46,22 @@ public class LimelightCamera {
             mode.telemetry.addData("Bot Pose", botPose.toString());
         }
 
+    }
+
+    public void autoAlign() {
+        result = limelight.getLatestResult();
+
+        double tx = result.getTx();
+        if (tx > 2) turret.setState(Turret.State.RIGHT);
+        else if (tx < -2) turret.setState(Turret.State.LEFT);
+        else turret.setState(Turret.State.STOP);
+
+        assert result != null;
+        Pose3D botPose = result.getBotpose();
+        telemetry.addData("tx", result.getTx());
+        telemetry.addData("State the bot should be set to", result.getTx() > 2);
+        telemetry.addData("ty", result.getTy());
+        telemetry.addData("Bot Pose", botPose.toString());
+        telemetry.addData("Turret State", turret.getState());
     }
 }

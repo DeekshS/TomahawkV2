@@ -26,8 +26,7 @@ public class Outtake implements Subsystem<Outtake.State> {
 
     public State currentState = Outtake.State.NONE;
 
-    public static int FAR_VELOCITY = 2350;
-    //    public static int CLOSE_VELOCITY = 1850;
+    public static int FAR_VELOCITY = 2225;
     public static int CLOSE_VELOCITY = 1750;
 
     public boolean isFar = false;
@@ -37,7 +36,7 @@ public class Outtake implements Subsystem<Outtake.State> {
     double error;
 
 //    public static double P = 8.25, I = 0, D = 0, V = 0.47;
-    public static double P = 0.0025, I = 0, D = 0, V = 0.00045;
+    public static double P = 0.0025, I = 0, D = 0, V = 0.00035;
 
 
     MiniPID velocityController;
@@ -86,27 +85,26 @@ public class Outtake implements Subsystem<Outtake.State> {
 //        }
 //    }
     public void setState(State state) {
+        switch (state) {
+            case NONE:
+                motor1.setPower(0);
+                motor2.setPower(0);
+                break;
+
+            case MOVING:
+                updateLoop();
+                break;
+
+            case REVERSE:
+//                setVelocity(-1000);
+                motor1.setPower(0);
+                motor2.setPower(0);
+
+                break;
+        }
+
+        this.currentState = state;
     }
-//        switch (state) {
-//            case NONE:
-//                motor1.setPower(0);
-//                motor2.setPower(0);
-//                break;
-//
-//            case MOVING:
-//                updateLoop();
-//                break;
-//
-//            case REVERSE:
-////                setVelocity(-1000);
-//                motor1.setPower(-.5);
-//                motor2.setPower(.5);
-//
-//                break;
-//        }
-//
-//        this.currentState = state;
-//    }
 
     public State getState() {
         return currentState;
@@ -211,7 +209,7 @@ public class Outtake implements Subsystem<Outtake.State> {
                 }
 
 
-                SETPOINT = 1650;
+                SETPOINT = 1770;
                 velocityController.setSetpoint(SETPOINT);
                 error = SETPOINT - Math.abs(getVelocity());
 

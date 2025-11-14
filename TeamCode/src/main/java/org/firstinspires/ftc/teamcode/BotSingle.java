@@ -1,6 +1,5 @@
 package org.firstinspires.ftc.teamcode;
 
-
 import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
@@ -29,13 +28,13 @@ public class BotSingle {
         this.mode = mode;
         this.mode.telemetry = new MultipleTelemetry(this.mode.telemetry, FtcDashboard.getInstance().getTelemetry());
         this.subsystems = new Subsystems(mode);
-
     }
 
     public void update() {
 
         subsystems.driveTrain.update();
 
+        subsystems.ll.autoAlign();
 
         if (mode.gamepad1.dpad_left) {
             subsystems.turret.setState(Turret.State.LEFT);
@@ -86,7 +85,8 @@ public class BotSingle {
 
         subsystems.outtake.addTelemetry();
         mode.telemetry.addLine("\n");
-        subsystems.turret.addTelemetry();
+//        subsystems.turret.addTelemetry();
+        subsystems.ll.addTelemetry();
         mode.telemetry.update();
 
 

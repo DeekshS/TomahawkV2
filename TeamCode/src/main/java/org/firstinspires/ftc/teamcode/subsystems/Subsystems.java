@@ -12,10 +12,10 @@ public class Subsystems {
 
     public Subsystems(LinearOpMode mode) {
 
-//        driveTrain = new DriveTrain(mode);
-//        intake = new Intake(mode);
-//        outtake = new Outtake(mode);
-        turret = new Turret(mode);
+        driveTrain = new DriveTrain(mode);
+        intake = new Intake(mode);
+        outtake = new Outtake(mode);
+//        turret = new Turret(mode);
         ll = new LimelightCamera(mode);
 
 

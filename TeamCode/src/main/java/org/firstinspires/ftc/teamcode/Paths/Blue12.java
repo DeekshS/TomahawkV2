@@ -28,39 +28,39 @@ public class Blue12 extends LinearOpMode implements FIELD {
         waitForStart();
         if (isStopRequested()) return;
 
-//        Action preload = drive.actionBuilder(BLUE_CLOSE_START)
-//            .strafeToLinearHeading(BLUE_CLOSE_SHOOT, BLUE_CLOSE_ANGLE)
-//            .build();
-//
-//        Action artifact1 = drive.actionBuilder(new Pose2d(BLUE_CLOSE_SHOOT.x, BLUE_CLOSE_SHOOT.y, BLUE_CLOSE_ANGLE))
-//            .strafeToLinearHeading(BLUE_CLOSE_SHOOT, BLUE_CLOSE_ANGLE)
-//            .build();
-//
-//        Action artifact1_return = drive.actionBuilder(new Pose2d(BLUE_CLOSE_SHOOT.x, BLUE_CLOSE_SHOOT.y, BLUE_CLOSE_ANGLE))
-//            .setTangent(Math.PI/2)
-//            .lineToYLinearHeading(PPG_BLUE_ARTIFACT.y+ARTIFACT_DIST+20, BLUE_ARTIFACT_ANGLE)
-//            .build();
-//
-//        Action artifact2 = drive.actionBuilder(new Pose2d(BLUE_CLOSE_SHOOT.x, BLUE_CLOSE_SHOOT.y, BLUE_CLOSE_ANGLE))
-//            .setTangent(Math.PI)
-//            .splineToSplineHeading(new Pose2d(PGP_BLUE_ARTIFACT.x, PGP_BLUE_ARTIFACT.y+30, Math.toRadians(90)), BLUE_ARTIFACT_ANGLE)
-//            .build();
-//
-//        Action artifact2_return = drive.actionBuilder(new Pose2d(BLUE_CLOSE_SHOOT.x, BLUE_CLOSE_SHOOT.y, BLUE_CLOSE_ANGLE))
-//            .setTangent(Math.PI)
-//            .splineToSplineHeading(new Pose2d(PGP_BLUE_ARTIFACT.x, PGP_BLUE_ARTIFACT.y+30, Math.toRadians(90)), BLUE_ARTIFACT_ANGLE)
-//            .build();
-//
-//        Action artifact3 = drive.actionBuilder(new Pose2d(BLUE_CLOSE_SHOOT.x, BLUE_CLOSE_SHOOT.y, BLUE_CLOSE_ANGLE))
-//            .setTangent(Math.PI)
-//            .splineToSplineHeading(new Pose2d(GPP_BLUE_ARTIFACT.x, GPP_BLUE_ARTIFACT.y+10, Math.toRadians(90)), BLUE_ARTIFACT_ANGLE)
-//            .waitSeconds(intake)
-//            .build();
-//
-//        Action artifact3_return = drive.actionBuilder(new Pose2d(BLUE_CLOSE_SHOOT.x, BLUE_CLOSE_SHOOT.y, BLUE_CLOSE_ANGLE))
-//            .strafeToLinearHeading(new Vector2d(BLUE_CLOSE_SHOOT.x, BLUE_CLOSE_SHOOT.y-10), BLUE_CLOSE_ANGLE)
-//            .build();
-//
+        Action preload = drive.actionBuilder(BLUE_CLOSE_START)
+            .strafeToLinearHeading(BLUE_CLOSE_SHOOT, BLUE_CLOSE_ANGLE)
+            .build();
+
+        Action artifact1 = drive.actionBuilder(new Pose2d(BLUE_CLOSE_SHOOT.x, BLUE_CLOSE_SHOOT.y, BLUE_CLOSE_ANGLE))
+            .strafeToLinearHeading(BLUE_CLOSE_SHOOT, BLUE_CLOSE_ANGLE)
+            .build();
+
+        Action artifact1_return = drive.actionBuilder(new Pose2d(BLUE_CLOSE_SHOOT.x, BLUE_CLOSE_SHOOT.y, BLUE_CLOSE_ANGLE))
+            .setTangent(Math.PI/2)
+            .lineToYLinearHeading(PPG_BLUE_ARTIFACT.y+ARTIFACT_DIST+20, BLUE_ARTIFACT_ANGLE)
+            .build();
+
+        Action artifact2 = drive.actionBuilder(new Pose2d(BLUE_CLOSE_SHOOT.x, BLUE_CLOSE_SHOOT.y, BLUE_CLOSE_ANGLE))
+            .setTangent(Math.PI)
+            .splineToSplineHeading(new Pose2d(PGP_BLUE_ARTIFACT.x, PGP_BLUE_ARTIFACT.y+30, Math.toRadians(90)), BLUE_ARTIFACT_ANGLE)
+            .build();
+
+        Action artifact2_return = drive.actionBuilder(new Pose2d(BLUE_CLOSE_SHOOT.x, BLUE_CLOSE_SHOOT.y, BLUE_CLOSE_ANGLE))
+            .setTangent(Math.PI)
+            .splineToSplineHeading(new Pose2d(PGP_BLUE_ARTIFACT.x, PGP_BLUE_ARTIFACT.y+30, Math.toRadians(90)), BLUE_ARTIFACT_ANGLE)
+            .build();
+
+        Action artifact3 = drive.actionBuilder(new Pose2d(BLUE_CLOSE_SHOOT.x, BLUE_CLOSE_SHOOT.y, BLUE_CLOSE_ANGLE))
+            .setTangent(Math.PI)
+            .splineToSplineHeading(new Pose2d(GPP_BLUE_ARTIFACT.x, GPP_BLUE_ARTIFACT.y+10, Math.toRadians(90)), BLUE_ARTIFACT_ANGLE)
+            .waitSeconds(intake)
+            .build();
+
+        Action artifact3_return = drive.actionBuilder(new Pose2d(BLUE_CLOSE_SHOOT.x, BLUE_CLOSE_SHOOT.y, BLUE_CLOSE_ANGLE))
+            .strafeToLinearHeading(new Vector2d(BLUE_CLOSE_SHOOT.x, BLUE_CLOSE_SHOOT.y-10), BLUE_CLOSE_ANGLE)
+            .build();
+
 //        Actions.runBlocking(
 //            new SequentialAction(
 //
@@ -125,8 +125,8 @@ public class Blue12 extends LinearOpMode implements FIELD {
 //            )
 //
 //        );
-
-
+//
+//
         Actions.runBlocking(
             drive.actionBuilder(BLUE_CLOSE_START)
                 .afterTime(3, subsystems.intake.intake(2))
