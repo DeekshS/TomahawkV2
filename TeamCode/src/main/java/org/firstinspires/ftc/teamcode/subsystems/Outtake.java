@@ -46,10 +46,13 @@ public class Outtake implements Subsystem<Outtake.State> {
 
     Telemetry telemetry;
 
+    LimelightCamera camera;
 
-    public Outtake(LinearOpMode mode) {
+
+    public Outtake(LinearOpMode mode, LimelightCamera camera) {
 
         this.mode = mode;
+        this.camera = camera;
 
         motor1 = mode.hardwareMap.get(DcMotorEx.class, "outtake1");
         motor2 = mode.hardwareMap.get(DcMotorEx.class, "outtake2");
@@ -138,7 +141,8 @@ public class Outtake implements Subsystem<Outtake.State> {
 
     public void updateLoop() {
 
-        SETPOINT = isFar ? FAR_VELOCITY : CLOSE_VELOCITY;
+//        SETPOINT = isFar ? FAR_VELOCITY : CLOSE_VELOCITY;
+        SETPOINT = Math.pow(Math.pow(camera.limelight.getLatestResult().getBotpose().getPosition().x, 2) + Math.pow(camera.limelight.getLatestResult().getBotpose().getPosition().y, 2), 0.5);
         velocityController.setSetpoint(SETPOINT);
         error = SETPOINT - Math.abs(getVelocity());
 
