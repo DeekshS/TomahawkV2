@@ -19,12 +19,22 @@ public class BotActions {
         this.subsystems = subsystems;
     }
 
-    public Action preload_parallel(Action path) {
+    public Action preload_parallel_blue(Action path) {
 
         return new ParallelAction(
                 path,
                 subsystems.outtake.shoot_close()
 //                subsystems.turret.blue_init()
+        );
+    }
+
+
+    public Action preload_parallel_red(Action path) {
+
+        return new ParallelAction(
+                path,
+                subsystems.outtake.shoot_close()
+//                subsystems.turret.red_init()
         );
     }
 
