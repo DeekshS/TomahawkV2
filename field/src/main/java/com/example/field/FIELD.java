@@ -24,17 +24,17 @@ public interface FIELD {
     //-------------------------------Coordinates------------------------------------------
 
     // ======Artifact Length======
-    double ARTIFACT_DIST = 36+5;
+    double ARTIFACT_DIST = 36+5+2;
     double HP_ARTIFACT_DIST = 62;
     // ======RED ARTIFACTS======
     Vector2d GPP_RED_ARTIFACT = new Vector2d(-36, -54);
     Vector2d PGP_RED_ARTIFACT = new Vector2d(-12, -54);
-    Vector2d PPG_RED_ARTIFACT = new Vector2d(12, -54);
+    Vector2d PPG_RED_ARTIFACT = new Vector2d(4, -54);
     Vector2d HP_RED_ARTIFACT = new Vector2d(-46.5,52);
 
 
     // ======RED Shooting Locations======
-    Vector2d RED_CLOSE_SHOOT = new Vector2d(12, -10);
+    Vector2d RED_CLOSE_SHOOT = new Vector2d(8, -10);
     Vector2d RED_FAR_SHOOT = new Vector2d(15, -58);
 
     // ======BLUE ARTIFACTS======

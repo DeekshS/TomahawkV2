@@ -63,9 +63,11 @@ public class BLUE_AUTO implements FIELD {
                 .waitSeconds(shoot)
 
 //                //ARTIFACT_2
-//                .setTangent(Math.PI)
-//                .splineToSplineHeading(new Pose2d(PGP_BLUE_ARTIFACT.x, PGP_BLUE_ARTIFACT.y+30, Math.toRadians(90)), BLUE_ARTIFACT_ANGLE)
                 .strafeToLinearHeading(PGP_BLUE_ARTIFACT, BLUE_ARTIFACT_ANGLE)
+
+                .setTangent(BLUE_ARTIFACT_ANGLE)
+//
+                .lineToY(PGP_BLUE_ARTIFACT.y+ARTIFACT_DIST+6)
 
                 .waitSeconds(intake)
 
@@ -75,10 +77,10 @@ public class BLUE_AUTO implements FIELD {
                 .waitSeconds(shoot)
 
 //              //ARTIFACT_3
-                .setTangent(Math.PI)
-//                .splineToSplineHeading(new Pose2d(GPP_BLUE_ARTIFACT.x, GPP_BLUE_ARTIFACT.y, Math.toRadians(90)), BLUE_ARTIFACT_ANGLE)
-//              .waitSeconds(intake)
-                .splineToConstantHeading(GPP_BLUE_ARTIFACT, Math.PI/2)
+                        .setTangent(Math.PI)
+                        .splineToConstantHeading(GPP_BLUE_ARTIFACT, Math.PI/2)
+//                .waitSeconds(.2)
+                        .lineToY(GPP_BLUE_ARTIFACT.y+ARTIFACT_DIST+7)
 
 //              //Score ARTIFACT_3
                 .strafeToLinearHeading(BLUE_CLOSE_SHOOT, BLUE_CLOSE_ANGLE)
