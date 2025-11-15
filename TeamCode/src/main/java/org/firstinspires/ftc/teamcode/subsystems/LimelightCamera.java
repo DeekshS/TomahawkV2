@@ -53,7 +53,7 @@ public class LimelightCamera {
 
         double tx = result.getTx();
 //        if (tx == 0) turret.setState(Turret.State.ZERO);
-        turret.updatePID(tx); turret.setState(Turret.State.DETECTED);
+        turret.updatePID(tx);
 
         Pose3D botPose = result.getBotpose();
         telemetry.addData("tx", result.getTx());

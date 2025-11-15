@@ -75,6 +75,7 @@ public class Turret implements Subsystem<Turret.State> {
         // Get current position from encoder
         double currentPos = pos;
 
+
         // Calculate position error
         error = tx*TICKS_PER_DEGREE;
 
@@ -83,6 +84,7 @@ public class Turret implements Subsystem<Turret.State> {
         pidOutput = controller.getOutput(error);
 
         // Apply power to motor
+        pos = (int) pidOutput;
         turretMotor.setTargetPosition((int) pidOutput);
         turretMotor.setMode(DcMotor.RunMode.RUN_TO_POSITION);
         turretMotor.setPower(1);

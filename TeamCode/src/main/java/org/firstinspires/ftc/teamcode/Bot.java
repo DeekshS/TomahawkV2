@@ -37,6 +37,7 @@ public class Bot {
     public void update() {
 
         subsystems.driveTrain.update();
+        subsystems.ll.autoAlign();
 
 
         if (mode.gamepad2.dpad_left) {
