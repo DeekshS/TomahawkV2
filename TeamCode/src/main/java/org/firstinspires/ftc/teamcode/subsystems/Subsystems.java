@@ -16,7 +16,7 @@ public class Subsystems {
         intake = new Intake(mode);
 
         turret = new Turret(mode);
-        ll = new LimelightCamera(mode);
+//        ll = new LimelightCamera(mode);
         outtake = new Outtake(mode, ll);
 
     }

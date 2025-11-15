@@ -176,6 +176,26 @@ public class Turret implements Subsystem<Turret.State> {
             };
         }
 
+    public Action turretBlue() {
+
+        return new Action() {
+
+            private boolean init = false;
+
+            @Override
+            public boolean run(@NonNull TelemetryPacket telemetryPacket) {
+
+                if (!init) {
+                    setState(State.BLUE_HP);
+                    init = true;
+                }
+
+                return Math.abs(RED_HP - turretMotor.getCurrentPosition()) >= 50;
+            }
+
+        };
+    }
+
     public enum State {
         STOP, LEFT, RIGHT, LARGE_RED, LARGE_BLUE, SMALL_BLUE, SMALL_RED, RED_HP, BLUE_HP, ZERO, DETECTED
     }

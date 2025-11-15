@@ -3,6 +3,7 @@ package com.example.meepmeep;
 import com.acmerobotics.roadrunner.Action;
 import com.acmerobotics.roadrunner.ParallelAction;
 import com.acmerobotics.roadrunner.Pose2d;
+import com.acmerobotics.roadrunner.Rotation2d;
 import com.acmerobotics.roadrunner.SequentialAction;
 import com.acmerobotics.roadrunner.TranslationalVelConstraint;
 import com.acmerobotics.roadrunner.Vector2d;
@@ -53,43 +54,38 @@ public class RED_AUTO implements FIELD {
                 .setConstraints(70, 70, 2.5, 3, 18)
                 .setDimensions(16.53, 18)
                 .build();
-        Action human = myBot.getDrive().actionBuilder(new Pose2d(RED_FAR_START.position.x, RED_FAR_START.position.y, RED_FAR_ANGLE))
-            .strafeTo(HP_RED_ARTIFACT)
-            .build();
+//        Action human = myBot.getDrive().actionBuilder(new Pose2d(RED_FAR_START.position.x, RED_FAR_START.position.y, Math.toRadians(0)))
+//            .strafeTo(HP_RED_ARTIFACT)
+//            .build();
+//
+//        Action human_return = myBot.getDrive().actionBuilder(new Pose2d(HP_RED_ARTIFACT.x, HP_RED_ARTIFACT.y, Math.toRadians(0)))
+//            .strafeTo(new Vector2d(RED_FAR_SHOOT.position.x, RED_FAR_START.position.y))
+//            .build();
 
-        Action human_return = myBot.getDrive().actionBuilder(new Pose2d(HP_RED_ARTIFACT.x, HP_RED_ARTIFACT.y, RED_FAR_ANGLE))
-            .strafeTo(new Vector2d(RED_FAR_SHOOT.position.x, RED_FAR_START.position.y))
-            .build();
-
-        Action artifact1 = myBot.getDrive().actionBuilder(new Pose2d(RED_FAR_START.position.x, RED_FAR_START.position.y, RED_FAR_ANGLE))
+        Action artifact1 = myBot.getDrive().actionBuilder(new Pose2d(BLUE_FAR_START.position.x, BLUE_FAR_START.position.y, Math.toRadians(90)))
 //                .strafeToLinearHeading(PPG_RED_ARTIFACT, RED_ARTIFACT_ANGLE+Math.toRadians(10))
-            .strafeToLinearHeading(GPP_RED_ARTIFACT, RED_ARTIFACT_ANGLE)
+            .strafeToLinearHeading(GPP_BLUE_ARTIFACT, RED_ARTIFACT_ANGLE)
             .setTangent(Math.PI/2)
             .lineToY(GPP_RED_ARTIFACT.y-ARTIFACT_DIST+5, new TranslationalVelConstraint(90))
 
             .build();
 
-        Action artifact1_return = myBot.getDrive().actionBuilder(new Pose2d(GPP_RED_ARTIFACT.x, GPP_RED_ARTIFACT.y-ARTIFACT_DIST+5, RED_ARTIFACT_ANGLE))
+        Action artifact1_return = myBot.getDrive().actionBuilder(new Pose2d(GPP_BLUE_ARTIFACT.x, GPP_BLUE_ARTIFACT.y+ARTIFACT_DIST-5, Math.toRadians(90)))
 
-            .strafeToLinearHeading(new Vector2d(RED_FAR_SHOOT.position.x, RED_FAR_SHOOT.position.y), RED_FAR_ANGLE)
+            .strafeToLinearHeading(new Vector2d(BLUE_FAR_SHOOT.position.x, BLUE_FAR_SHOOT.position.y), Math.toRadians(90))
 //                .waitSeconds(0.85)
 
             .build();
 
 
-        Action artifact2 = myBot.getDrive().actionBuilder(new Pose2d(RED_FAR_SHOOT.position.x, RED_FAR_SHOOT.position.y, RED_FAR_ANGLE+Math.toRadians(12)))
-            .strafeToLinearHeading(PGP_RED_ARTIFACT, RED_ARTIFACT_ANGLE)
-            .setTangent(Math.PI/2)
-            .lineToY(PGP_RED_ARTIFACT.y-ARTIFACT_DIST+5, new TranslationalVelConstraint(90))
-
+        Action human = myBot.getDrive().actionBuilder(new Pose2d(BLUE_FAR_SHOOT.position.x, BLUE_FAR_SHOOT.position.y, Math.toRadians(90)))
+            .strafeToLinearHeading(new Vector2d(-24, HP_BLUE_ARTIFACT.y), Math.toRadians(180))
+            .strafeTo(HP_BLUE_ARTIFACT)
             .build();
 
-        Action artifact2_return = myBot.getDrive().actionBuilder(new Pose2d(PGP_RED_ARTIFACT.x, PGP_RED_ARTIFACT.y-ARTIFACT_DIST+8, RED_ARTIFACT_ANGLE))
-
-            .strafeTo(new Vector2d(PGP_RED_ARTIFACT.x, PGP_RED_ARTIFACT.y-5))
-            .setTangent(Math.toRadians(70))
-            .splineTo(new Vector2d(RED_FAR_SHOOT.position.x, RED_FAR_SHOOT.position.y), Math.toRadians(-110))
-
+        Action human_return = myBot.getDrive().actionBuilder(new Pose2d(HP_BLUE_ARTIFACT.x, HP_BLUE_ARTIFACT.y, Math.toRadians(180)))
+            .strafeToLinearHeading(new Vector2d(-48, HP_BLUE_ARTIFACT.y), Math.toRadians(180))
+            .strafeToLinearHeading(new Vector2d(BLUE_FAR_SHOOT.position.x, BLUE_FAR_SHOOT.position.y), Math.toRadians(90))
             .build();
 
         myBot.runAction(
@@ -99,9 +95,9 @@ public class RED_AUTO implements FIELD {
 //                  subsystems.outtake.shoot_far(),
 //                  subsystems.intake.intake(SHOOTER_TIME),
 //                  subsystems.outtake.shoot_stop(),
-                  human,
+//                  human,
 //                  subsystems.intake.intake(3),
-                  human_return,
+//                  human_return,
 //                  subsystems.outtake.shoot_far(),
 //                  subsystems.intake.intake(SHOOTER_TIME),
 //                  subsystems.outtake.shoot_stop(),
@@ -113,10 +109,10 @@ public class RED_AUTO implements FIELD {
 //                  subsystems.outtake.shoot_far(),
 //                  subsystems.intake.intake(SHOOTER_TIME)
                   new ParallelAction(
-                      artifact2
+                      human
 //                      subsystems.intake.intake(5)
                   ),
-                  artifact2_return
+                  human_return
               )
           )
         );

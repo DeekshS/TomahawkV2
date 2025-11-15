@@ -33,15 +33,8 @@ public class RedFarAuto extends LinearOpMode implements FIELD {
 
         MecanumDrive drive = new MecanumDrive(hardwareMap, RED_FAR_START);
 
-        Action human = drive.actionBuilder(new Pose2d(RED_FAR_START.position.x, RED_FAR_START.position.y, RED_FAR_ANGLE))
-            .strafeTo(HP_RED_ARTIFACT)
-            .build();
 
-        Action human_return = drive.actionBuilder(new Pose2d(HP_RED_ARTIFACT.x, HP_RED_ARTIFACT.y, RED_FAR_ANGLE))
-            .strafeTo(new Vector2d(RED_FAR_SHOOT.position.x, RED_FAR_START.position.y))
-            .build();
-
-        Action artifact1 = drive.actionBuilder(new Pose2d(RED_FAR_START.position.x, RED_FAR_START.position.y, RED_FAR_ANGLE))
+        Action artifact1 = drive.actionBuilder(new Pose2d(RED_FAR_START.position.x, RED_FAR_START.position.y, Math.toRadians(-90)))
 //                .strafeToLinearHeading(PPG_RED_ARTIFACT, RED_ARTIFACT_ANGLE+Math.toRadians(10))
             .strafeToLinearHeading(GPP_RED_ARTIFACT, RED_ARTIFACT_ANGLE)
             .setTangent(Math.PI/2)
@@ -49,26 +42,37 @@ public class RedFarAuto extends LinearOpMode implements FIELD {
 
             .build();
 
-        Action artifact1_return = drive.actionBuilder(new Pose2d(GPP_RED_ARTIFACT.x, GPP_RED_ARTIFACT.y-ARTIFACT_DIST+5, RED_ARTIFACT_ANGLE))
+        Action artifact1_return = drive.actionBuilder(new Pose2d(GPP_RED_ARTIFACT.x, GPP_RED_ARTIFACT.y-ARTIFACT_DIST+5, Math.toRadians(-90)))
 
-            .strafeToLinearHeading(new Vector2d(RED_FAR_SHOOT.position.x, RED_FAR_SHOOT.position.y), RED_FAR_ANGLE)
+            .strafeToLinearHeading(new Vector2d(RED_FAR_SHOOT.position.x, RED_FAR_SHOOT.position.y), Math.toRadians(-90))
 //                .waitSeconds(0.85)
 
             .build();
 
 
-        Action artifact2 = drive.actionBuilder(new Pose2d(RED_FAR_SHOOT.position.x, RED_FAR_SHOOT.position.y, RED_FAR_ANGLE+Math.toRadians(12)))
+        Action human = drive.actionBuilder(new Pose2d(RED_FAR_SHOOT.position.x, RED_FAR_SHOOT.position.y, Math.toRadians(-90)))
+            .strafeToLinearHeading(new Vector2d(-24, HP_RED_ARTIFACT.y), Math.toRadians(180))
+            .strafeTo(HP_RED_ARTIFACT)
+            .build();
+
+        Action human_return = drive.actionBuilder(new Pose2d(HP_RED_ARTIFACT.x, HP_RED_ARTIFACT.y, Math.toRadians(180)))
+            .strafeToLinearHeading(new Vector2d(-48, HP_RED_ARTIFACT.y), Math.toRadians(180))
+            .strafeToLinearHeading(new Vector2d(RED_FAR_SHOOT.position.x, RED_FAR_SHOOT.position.y), Math.toRadians(-90))
+            .build();
+
+
+        Action artifact2 = drive.actionBuilder(new Pose2d(RED_FAR_SHOOT.position.x, RED_FAR_SHOOT.position.y, Math.toRadians(-90)))
             .strafeToLinearHeading(PGP_RED_ARTIFACT, RED_ARTIFACT_ANGLE)
             .setTangent(Math.PI/2)
             .lineToY(PGP_RED_ARTIFACT.y-ARTIFACT_DIST+5, new TranslationalVelConstraint(90))
 
             .build();
 
-        Action artifact2_return = drive.actionBuilder(new Pose2d(PGP_RED_ARTIFACT.x, PGP_RED_ARTIFACT.y-ARTIFACT_DIST+8, RED_ARTIFACT_ANGLE))
+        Action artifact2_return = drive.actionBuilder(new Pose2d(PGP_RED_ARTIFACT.x, PGP_RED_ARTIFACT.y-ARTIFACT_DIST+5, RED_ARTIFACT_ANGLE))
 
-            .strafeTo(new Vector2d(PGP_RED_ARTIFACT.x, PGP_RED_ARTIFACT.y-5))
-            .setTangent(Math.toRadians(70))
-            .splineTo(new Vector2d(RED_FAR_SHOOT.position.x, RED_FAR_SHOOT.position.y), Math.toRadians(-110))
+//            .strafeTo(new Vector2d(PGP_RED_ARTIFACT.x, PGP_RED_ARTIFACT.y-5))
+            .setTangent(Math.toRadians(90))
+            .splineTo(new Vector2d(RED_FAR_SHOOT.position.x, RED_FAR_SHOOT.position.y), Math.toRadians(-90))
 
             .build();
 
@@ -86,24 +90,22 @@ public class RedFarAuto extends LinearOpMode implements FIELD {
                   subsystems.outtake.shoot_far(),
                   subsystems.intake.intake(SHOOTER_TIME),
                   subsystems.outtake.shoot_stop(),
-                  human,
-                  subsystems.intake.intake(3),
-                  human_return,
-                  subsystems.outtake.shoot_far(),
-                  subsystems.intake.intake(SHOOTER_TIME),
-                  subsystems.outtake.shoot_stop(),
                     new ParallelAction(
                       artifact1,
-                      subsystems.intake.intake(5)
+                      subsystems.intake.intake(3)
                     ),
                     artifact1_return,
                     subsystems.outtake.shoot_far(),
                     subsystems.intake.intake(SHOOTER_TIME),
+                    subsystems.outtake.shoot_stop(),
                     new ParallelAction(
-                      artifact2,
+                      human,
                       subsystems.intake.intake(5)
                     ),
-                    artifact2_return
+                    human_return,
+                    subsystems.outtake.shoot_far(),
+                    subsystems.intake.intake(SHOOTER_TIME),
+                    subsystems.outtake.shoot_stop()
                 )
             )
         );
