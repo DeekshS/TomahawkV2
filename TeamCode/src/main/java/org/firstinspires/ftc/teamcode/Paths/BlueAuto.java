@@ -5,6 +5,7 @@ import com.acmerobotics.roadrunner.ParallelAction;
 import com.acmerobotics.roadrunner.Pose2d;
 import com.acmerobotics.roadrunner.SequentialAction;
 import com.acmerobotics.roadrunner.SleepAction;
+import com.acmerobotics.roadrunner.TranslationalVelConstraint;
 import com.acmerobotics.roadrunner.ftc.Actions;
 import com.example.field.FIELD;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
@@ -16,7 +17,7 @@ import org.firstinspires.ftc.teamcode.subsystems.Subsystems;
 @Autonomous
 public class BlueAuto extends LinearOpMode implements FIELD {
 
-    public static double INTAKE_WAIT_TIME = 3;
+    public static double INTAKE_WAIT_TIME = 5;
     public static double SHOOTER_TIME = 2.5;
 
     public void runOpMode() throws InterruptedException {
@@ -27,12 +28,11 @@ public class BlueAuto extends LinearOpMode implements FIELD {
         MecanumDrive drive = new MecanumDrive(hardwareMap, BLUE_CLOSE_START);
 
         Action preload = drive.actionBuilder(BLUE_CLOSE_START)
-                .strafeToLinearHeading(BLUE_CLOSE_SHOOT, BLUE_CLOSE_ANGLE+Math.toRadians(2))
+                .strafeToLinearHeading(BLUE_CLOSE_SHOOT, BLUE_CLOSE_ANGLE)
                 .build();
 
-        Action artifact1 = drive.actionBuilder(new Pose2d(BLUE_CLOSE_SHOOT.x, BLUE_CLOSE_SHOOT.y, BLUE_CLOSE_ANGLE+Math.toRadians(2)))
-                .strafeToLinearHeading(PPG_BLUE_ARTIFACT, BLUE_ARTIFACT_ANGLE)
-//                .lineToY(PPG_BLUE_ARTIFACT.y+ARTIFACT_DIST+12)
+        Action artifact1 = drive.actionBuilder(new Pose2d(BLUE_CLOSE_SHOOT.x, BLUE_CLOSE_SHOOT.y, BLUE_CLOSE_ANGLE))
+                .strafeToLinearHeading(PPG_BLUE_ARTIFACT, BLUE_ARTIFACT_ANGLE, new TranslationalVelConstraint(65))
 
                 .build();
 
@@ -45,15 +45,15 @@ public class BlueAuto extends LinearOpMode implements FIELD {
 
 
         Action artifact2 = drive.actionBuilder(new Pose2d(BLUE_CLOSE_SHOOT.x, BLUE_CLOSE_SHOOT.y, BLUE_CLOSE_ANGLE))
-//                .strafeToLinearHeading(PGP_BLUE_ARTIFACT, BLUE_ARTIFACT_ANGLE)
-                .setTangent(Math.PI)
-                .splineToConstantHeading(PGP_BLUE_ARTIFACT, BLUE_ARTIFACT_ANGLE)
-//                .setTangent(Math.PI/2)
-                .lineToY(PGP_BLUE_ARTIFACT.y+24+12)
+                .strafeToLinearHeading(PGP_BLUE_ARTIFACT, BLUE_ARTIFACT_ANGLE)
+
+                .setTangent(BLUE_ARTIFACT_ANGLE)
+//
+                .lineToY(PGP_BLUE_ARTIFACT.y+ARTIFACT_DIST)
 
                 .build();
 
-        Action artifact2_return = drive.actionBuilder(new Pose2d(PGP_BLUE_ARTIFACT.x, PGP_BLUE_ARTIFACT.y+24+12, BLUE_ARTIFACT_ANGLE))
+        Action artifact2_return = drive.actionBuilder(new Pose2d(PGP_BLUE_ARTIFACT.x, PGP_BLUE_ARTIFACT.y+ARTIFACT_DIST, BLUE_ARTIFACT_ANGLE))
 
 //                .strafeTo(PGP_BLUE_ARTIFACT)
 //                .strafeToLinearHeading(BLUE_CLOSE_SHOOT, BLUE_CLOSE_ANGLE+Math.toRadians(5-2))
@@ -71,7 +71,8 @@ public class BlueAuto extends LinearOpMode implements FIELD {
 
                 .setTangent(Math.PI)
                 .splineToConstantHeading(GPP_BLUE_ARTIFACT, Math.PI/2)
-                .lineToY(GPP_BLUE_ARTIFACT.y+24+12)
+                .waitSeconds(.2)
+                .lineToY(GPP_BLUE_ARTIFACT.y+ARTIFACT_DIST, new TranslationalVelConstraint(25))
 
                 .build();
 
@@ -96,6 +97,12 @@ public class BlueAuto extends LinearOpMode implements FIELD {
 
                         subsystems.outtake.shoot_stop(),
 
+
+
+
+
+
+
                         botActions.intake_parallel(artifact1),
 
                         subsystems.intake.stop(),
@@ -107,9 +114,8 @@ public class BlueAuto extends LinearOpMode implements FIELD {
                         new SequentialAction(
                                 subsystems.outtake.shoot_close(),
                                 new ParallelAction(
-//                                        subsystems.outtake.shoot_close_time(SHOOTER_TIME),
+                                        subsystems.outtake.shoot_close_time(SHOOTER_TIME),
                                         subsystems.intake.intake(SHOOTER_TIME)
-
                                 )
 
                         ),
@@ -117,15 +123,16 @@ public class BlueAuto extends LinearOpMode implements FIELD {
                         subsystems.outtake.shoot_stop(),
 
 
+
+
+
                         // ARTIFACT 2
 
                         new ParallelAction(
                                 artifact2,
-
                                 subsystems.intake.intake(INTAKE_WAIT_TIME),
                                 subsystems.outtake.shoot_reverse(INTAKE_WAIT_TIME)
                         ),
-
                         subsystems.intake.stop(),
 
                         new ParallelAction(
@@ -136,21 +143,25 @@ public class BlueAuto extends LinearOpMode implements FIELD {
 
                         new SequentialAction(
                                 subsystems.outtake.shoot_close(),
-                                subsystems.intake.intake(SHOOTER_TIME)
-                        ),
+                                new ParallelAction(
+                                        subsystems.outtake.shoot_close_time(SHOOTER_TIME),
+                                        subsystems.intake.intake(SHOOTER_TIME)
+                                )
 
+                        ),
                         subsystems.outtake.shoot_stop(),
+
+
+
 
 
                         // ARTIFACT 3
 
                         new ParallelAction(
                                 artifact3,
-
                                 subsystems.intake.intake(INTAKE_WAIT_TIME),
                                 subsystems.outtake.shoot_reverse(INTAKE_WAIT_TIME)
                         ),
-
                         subsystems.intake.stop(),
 
                         new ParallelAction(
