@@ -1,6 +1,10 @@
 package com.example.meepmeep;
 
+import com.acmerobotics.roadrunner.Action;
+import com.acmerobotics.roadrunner.ParallelAction;
 import com.acmerobotics.roadrunner.Pose2d;
+import com.acmerobotics.roadrunner.SequentialAction;
+import com.acmerobotics.roadrunner.TranslationalVelConstraint;
 import com.acmerobotics.roadrunner.Vector2d;
 import com.example.field.FIELD;
 import com.noahbres.meepmeep.MeepMeep;
@@ -49,48 +53,75 @@ public class RED_AUTO implements FIELD {
                 .setConstraints(70, 70, 2.5, 3, 18)
                 .setDimensions(16.53, 18)
                 .build();
+        Action human = myBot.getDrive().actionBuilder(new Pose2d(RED_FAR_START.position.x, RED_FAR_START.position.y, RED_FAR_ANGLE))
+            .strafeTo(HP_RED_ARTIFACT)
+            .build();
 
-        myBot.runAction(myBot.getDrive().actionBuilder(RED_CLOSE_START)
-                .strafeToLinearHeading(RED_CLOSE_SHOOT, RED_CLOSE_ANGLE)
+        Action human_return = myBot.getDrive().actionBuilder(new Pose2d(HP_RED_ARTIFACT.x, HP_RED_ARTIFACT.y, RED_FAR_ANGLE))
+            .strafeTo(new Vector2d(RED_FAR_SHOOT.position.x, RED_FAR_START.position.y))
+            .build();
 
-                .strafeToConstantHeading(PPG_RED_ARTIFACT)
-////              //gate
-//                .setTangent(Math.PI/2)
-//                .strafeTo(new Vector2d(RED_GATE.x, RED_GATE.y))
-//
-//                //Score ARTIFACT_1
-                .strafeToConstantHeading(RED_CLOSE_SHOOT)
-//
-////              //ARTIFACT_2
-                .setTangent(Math.PI)
-//                .splineToConstantHeading(PGP_RED_ARTIFACT, Math.toRadians(-90))
-                .strafeToConstantHeading(new Vector2d(-12, -40+9))
-                .strafeToConstantHeading(PGP_RED_ARTIFACT)
+        Action artifact1 = myBot.getDrive().actionBuilder(new Pose2d(RED_FAR_START.position.x, RED_FAR_START.position.y, RED_FAR_ANGLE))
+//                .strafeToLinearHeading(PPG_RED_ARTIFACT, RED_ARTIFACT_ANGLE+Math.toRadians(10))
+            .strafeToLinearHeading(GPP_RED_ARTIFACT, RED_ARTIFACT_ANGLE)
+            .setTangent(Math.PI/2)
+            .lineToY(GPP_RED_ARTIFACT.y-ARTIFACT_DIST+5, new TranslationalVelConstraint(90))
+
+            .build();
+
+        Action artifact1_return = myBot.getDrive().actionBuilder(new Pose2d(GPP_RED_ARTIFACT.x, GPP_RED_ARTIFACT.y-ARTIFACT_DIST+5, RED_ARTIFACT_ANGLE))
+
+            .strafeToLinearHeading(new Vector2d(RED_FAR_SHOOT.position.x, RED_FAR_SHOOT.position.y), RED_FAR_ANGLE)
+//                .waitSeconds(0.85)
+
+            .build();
 
 
-                .waitSeconds(1)
+        Action artifact2 = myBot.getDrive().actionBuilder(new Pose2d(RED_FAR_SHOOT.position.x, RED_FAR_SHOOT.position.y, RED_FAR_ANGLE+Math.toRadians(12)))
+            .strafeToLinearHeading(PGP_RED_ARTIFACT, RED_ARTIFACT_ANGLE)
+            .setTangent(Math.PI/2)
+            .lineToY(PGP_RED_ARTIFACT.y-ARTIFACT_DIST+5, new TranslationalVelConstraint(90))
 
+            .build();
 
-//
-////              //Score ARTIFACT_2
-                .strafeToConstantHeading(RED_CLOSE_SHOOT)
-//
-////              //ARTIFACT_3
-//                .setTangent(Math.PI)
-//                .splineToConstantHeading(GPP_RED_ARTIFACT, Math.toRadians(-90))
+        Action artifact2_return = myBot.getDrive().actionBuilder(new Pose2d(PGP_RED_ARTIFACT.x, PGP_RED_ARTIFACT.y-ARTIFACT_DIST+8, RED_ARTIFACT_ANGLE))
 
-                .strafeToConstantHeading(new Vector2d(-36, -40+11))
-                .strafeToConstantHeading(GPP_RED_ARTIFACT)
-                .waitSeconds(1)
-//
-////              //Score ARTIFACT_3
-                .strafeToConstantHeading(RED_CLOSE_SHOOT)
-//
+            .strafeTo(new Vector2d(PGP_RED_ARTIFACT.x, PGP_RED_ARTIFACT.y-5))
+            .setTangent(Math.toRadians(70))
+            .splineTo(new Vector2d(RED_FAR_SHOOT.position.x, RED_FAR_SHOOT.position.y), Math.toRadians(-110))
 
-////              //Out of launch line
-//                .strafeToLinearHeading(new Vector2d(RED_CLOSE_SHOOT.x-15, RED_CLOSE_SHOOT.y), RED_CLOSE_ANGLE)
-                .build()
+            .build();
+
+        myBot.runAction(
+          new SequentialAction(
+              new SequentialAction(
+//                  subsystems.turret.turretRed(),
+//                  subsystems.outtake.shoot_far(),
+//                  subsystems.intake.intake(SHOOTER_TIME),
+//                  subsystems.outtake.shoot_stop(),
+                  human,
+//                  subsystems.intake.intake(3),
+                  human_return,
+//                  subsystems.outtake.shoot_far(),
+//                  subsystems.intake.intake(SHOOTER_TIME),
+//                  subsystems.outtake.shoot_stop(),
+                  new ParallelAction(
+                      artifact1
+//                      subsystems.intake.intake(5)
+                  ),
+                  artifact1_return,
+//                  subsystems.outtake.shoot_far(),
+//                  subsystems.intake.intake(SHOOTER_TIME)
+                  new ParallelAction(
+                      artifact2
+//                      subsystems.intake.intake(5)
+                  ),
+                  artifact2_return
+              )
+          )
         );
+
+
 
 
 

@@ -14,10 +14,10 @@ public class Subsystems {
 
         driveTrain = new DriveTrain(mode);
         intake = new Intake(mode);
-        outtake = new Outtake(mode);
-//        turret = new Turret(mode);
-        ll = new LimelightCamera(mode);
 
+        turret = new Turret(mode);
+        ll = new LimelightCamera(mode);
+        outtake = new Outtake(mode, ll);
 
     }
 

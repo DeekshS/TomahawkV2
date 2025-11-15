@@ -23,8 +23,8 @@ public class BotActions {
 
         return new ParallelAction(
                 path,
-                subsystems.outtake.shoot_close(),
-                subsystems.turret.blue_init()
+                subsystems.outtake.shoot_close()
+//                subsystems.turret.blue_init()
         );
     }
 

@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode;
 
 import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
+import com.qualcomm.hardware.lynx.LynxModule;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
@@ -14,6 +15,7 @@ import org.firstinspires.ftc.teamcode.subsystems.Turret;
 
 
 public class Bot {
+
 
     public Subsystems subsystems;
     LinearOpMode mode;
@@ -82,7 +84,6 @@ public class Bot {
         }
 
         subsystems.outtake.setState(outtakeUpdateLoop ? Outtake.State.MOVING : Outtake.State.NONE);
-
 
         subsystems.outtake.addTelemetry();
         mode.telemetry.addLine("\n");

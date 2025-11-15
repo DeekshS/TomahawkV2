@@ -33,31 +33,27 @@ public class BotSingle {
     public void update() {
 
         subsystems.driveTrain.update();
-
         subsystems.ll.autoAlign();
 
-        if (mode.gamepad1.dpad_left) {
-            subsystems.turret.setState(Turret.State.LEFT);
-        }
-
-        if (mode.gamepad1.dpad_right) {
-            subsystems.turret.setState(Turret.State.RIGHT);
-        }
-
-
-
-
-
-        if (mode.gamepad1.dpad_up) {
-            subsystems.turret.setState(Turret.State.RED_HP);
-        }
-
-        if (mode.gamepad1.dpad_down) {
-            subsystems.turret.setState(Turret.State.BLUE_HP);
-        }
-
-
-
+//        if (mode.gamepad1.dpad_left) {
+//            subsystems.turret.setState(Turret.State.LEFT);
+//        }
+//
+//        if (mode.gamepad1.dpad_right) {
+//            subsystems.turret.setState(Turret.State.RIGHT);
+//        }
+//
+//
+//
+//
+//
+//        if (mode.gamepad1.dpad_up) {
+//            subsystems.turret.setState(Turret.State.RED_HP);
+//        }
+//
+//        if (mode.gamepad1.dpad_down) {
+//            subsystems.turret.setState(Turret.State.BLUE_HP);
+//        }
 
         if (outtakeToggle.get(mode.gamepad1.left_stick_button)) {
             outtakeUpdateLoop = !outtakeUpdateLoop;
@@ -85,7 +81,6 @@ public class BotSingle {
 
         subsystems.outtake.addTelemetry();
         mode.telemetry.addLine("\n");
-//        subsystems.turret.addTelemetry();
         subsystems.ll.addTelemetry();
         mode.telemetry.update();
 

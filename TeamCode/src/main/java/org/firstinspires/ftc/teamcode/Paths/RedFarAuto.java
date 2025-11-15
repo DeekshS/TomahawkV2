@@ -11,6 +11,7 @@ import com.acmerobotics.roadrunner.TimeTrajectory;
 import com.acmerobotics.roadrunner.TranslationalVelConstraint;
 import com.acmerobotics.roadrunner.Vector2d;
 import com.acmerobotics.roadrunner.ftc.Actions;
+import com.example.field.FIELD;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
@@ -37,37 +38,37 @@ public class RedFarAuto extends LinearOpMode implements FIELD {
             .build();
 
         Action human_return = drive.actionBuilder(new Pose2d(HP_RED_ARTIFACT.x, HP_RED_ARTIFACT.y, RED_FAR_ANGLE))
-            .strafeTo(new Vector2d(RED_FAR_START.position.x, RED_FAR_START.position.y))
+            .strafeTo(new Vector2d(RED_FAR_SHOOT.position.x, RED_FAR_START.position.y))
             .build();
 
-        Action artifact1 = drive.actionBuilder(new Pose2d(RED_FAR_SHOOT.x, RED_FAR_SHOOT.y, RED_FAR_ANGLE))
+        Action artifact1 = drive.actionBuilder(new Pose2d(RED_FAR_START.position.x, RED_FAR_START.position.y, RED_FAR_ANGLE))
 //                .strafeToLinearHeading(PPG_RED_ARTIFACT, RED_ARTIFACT_ANGLE+Math.toRadians(10))
-            .strafeToLinearHeading(PPG_RED_ARTIFACT, RED_ARTIFACT_ANGLE)
+            .strafeToLinearHeading(GPP_RED_ARTIFACT, RED_ARTIFACT_ANGLE)
             .setTangent(Math.PI/2)
-            .lineToY(PPG_RED_ARTIFACT.y-ARTIFACT_DIST-22, new TranslationalVelConstraint(90))
+            .lineToY(GPP_RED_ARTIFACT.y-ARTIFACT_DIST+5, new TranslationalVelConstraint(90))
 
             .build();
 
-        Action artifact1_return = drive.actionBuilder(new Pose2d(PPG_RED_ARTIFACT.x, PPG_RED_ARTIFACT.y-ARTIFACT_DIST-12, RED_ARTIFACT_ANGLE+Math.toRadians(10)))
+        Action artifact1_return = drive.actionBuilder(new Pose2d(GPP_RED_ARTIFACT.x, GPP_RED_ARTIFACT.y-ARTIFACT_DIST+5, RED_ARTIFACT_ANGLE))
 
-            .strafeToLinearHeading(RED_FAR_SHOOT, RED_FAR_ANGLE)
+            .strafeToLinearHeading(new Vector2d(RED_FAR_SHOOT.position.x, RED_FAR_SHOOT.position.y), RED_FAR_ANGLE)
 //                .waitSeconds(0.85)
 
             .build();
 
 
-        Action artifact2 = drive.actionBuilder(new Pose2d(RED_FAR_SHOOT.x, RED_FAR_SHOOT.y, RED_FAR_ANGLE+Math.toRadians(12)))
+        Action artifact2 = drive.actionBuilder(new Pose2d(RED_FAR_SHOOT.position.x, RED_FAR_SHOOT.position.y, RED_FAR_ANGLE+Math.toRadians(12)))
             .strafeToLinearHeading(PGP_RED_ARTIFACT, RED_ARTIFACT_ANGLE)
             .setTangent(Math.PI/2)
-            .lineToY(PGP_RED_ARTIFACT.y-ARTIFACT_DIST-25, new TranslationalVelConstraint(90))
+            .lineToY(PGP_RED_ARTIFACT.y-ARTIFACT_DIST+5, new TranslationalVelConstraint(90))
 
             .build();
 
-        Action artifact2_return = drive.actionBuilder(new Pose2d(PGP_RED_ARTIFACT.x, PGP_RED_ARTIFACT.y-ARTIFACT_DIST-21, RED_ARTIFACT_ANGLE))
+        Action artifact2_return = drive.actionBuilder(new Pose2d(PGP_RED_ARTIFACT.x, PGP_RED_ARTIFACT.y-ARTIFACT_DIST+8, RED_ARTIFACT_ANGLE))
 
-            .strafeTo(PGP_RED_ARTIFACT)
-            .setTangent(180)
-            .splineTo(RED_FAR_SHOOT, RED_FAR_ANGLE+Math.toRadians(13))
+            .strafeTo(new Vector2d(PGP_RED_ARTIFACT.x, PGP_RED_ARTIFACT.y-5))
+            .setTangent(Math.toRadians(70))
+            .splineTo(new Vector2d(RED_FAR_SHOOT.position.x, RED_FAR_SHOOT.position.y), Math.toRadians(-110))
 
             .build();
 
@@ -80,23 +81,30 @@ public class RedFarAuto extends LinearOpMode implements FIELD {
 
         Actions.runBlocking(
             new SequentialAction(
-                subsystems.turret.turretRed(),
-                subsystems.outtake.shoot_far(),
-                subsystems.intake.intake(SHOOTER_TIME),
-                subsystems.outtake.shoot_stop(),
-                human,
-                subsystems.intake.intake(3),
-                human_return,
-                subsystems.outtake.shoot_far(),
-                subsystems.intake.intake(SHOOTER_TIME),
-                subsystems.outtake.shoot_stop(),
-                new ParallelAction(
-                    artifact1,
-                    subsystems.intake.intake(5)
-                ),
-                artifact1_return,
-                subsystems.outtake.shoot_far(),
-                subsystems.intake.intake(SHOOTER_TIME)
+                new SequentialAction(
+                  subsystems.turret.turretRed(),
+                  subsystems.outtake.shoot_far(),
+                  subsystems.intake.intake(SHOOTER_TIME),
+                  subsystems.outtake.shoot_stop(),
+                  human,
+                  subsystems.intake.intake(3),
+                  human_return,
+                  subsystems.outtake.shoot_far(),
+                  subsystems.intake.intake(SHOOTER_TIME),
+                  subsystems.outtake.shoot_stop(),
+                    new ParallelAction(
+                      artifact1,
+                      subsystems.intake.intake(5)
+                    ),
+                    artifact1_return,
+                    subsystems.outtake.shoot_far(),
+                    subsystems.intake.intake(SHOOTER_TIME),
+                    new ParallelAction(
+                      artifact2,
+                      subsystems.intake.intake(5)
+                    ),
+                    artifact2_return
+                )
             )
         );
 

@@ -27,7 +27,7 @@ public class LimelightCamera {
         turret = new Turret(mode);
         telemetry = new MultipleTelemetry(mode.telemetry, FtcDashboard.getInstance().getTelemetry());
         limelight = mode.hardwareMap.get(Limelight3A.class, "limelight");
-        telemetry.setMsTransmissionInterval(11);
+        telemetry.setMsTransmissionInterval(1);
 
         limelight.pipelineSwitch(1);
         limelight.start();
@@ -37,14 +37,14 @@ public class LimelightCamera {
 
     public void addTelemetry() {
 
-        LLResult result = limelight.getLatestResult();
-
-        if (result != null && result.isValid()) {
-            Pose3D botPose = result.getBotpose();
-            mode.telemetry.addData("tx", result.getTx());
-            mode.telemetry.addData("ty", result.getTy());
-            mode.telemetry.addData("Bot Pose", botPose.toString());
-        }
+//        LLResult result = limelight.getLatestResult();
+//
+//        if (result != null && result.isValid()) {
+//            Pose3D botPose = result.getBotpose();
+//            mode.telemetry.addData("tx", result.getTx());
+//            mode.telemetry.addData("ty", result.getTy());
+//            mode.telemetry.addData("Bot Pose", botPose.toString());
+//        }
 
     }
 
@@ -52,16 +52,14 @@ public class LimelightCamera {
         result = limelight.getLatestResult();
 
         double tx = result.getTx();
-        if (tx > 2) turret.setState(Turret.State.RIGHT);
-        else if (tx < -2) turret.setState(Turret.State.LEFT);
-        else turret.setState(Turret.State.STOP);
+//        if (tx == 0) turret.setState(Turret.State.ZERO);
+        turret.updatePID(tx); turret.setState(Turret.State.DETECTED);
 
-        assert result != null;
         Pose3D botPose = result.getBotpose();
         telemetry.addData("tx", result.getTx());
-        telemetry.addData("State the bot should be set to", result.getTx() > 2);
         telemetry.addData("ty", result.getTy());
         telemetry.addData("Bot Pose", botPose.toString());
         telemetry.addData("Turret State", turret.getState());
+        turret.addTelemetry();
     }
 }

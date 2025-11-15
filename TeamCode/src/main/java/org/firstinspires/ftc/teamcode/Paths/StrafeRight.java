@@ -7,6 +7,7 @@ import com.acmerobotics.roadrunner.SequentialAction;
 import com.acmerobotics.roadrunner.SleepAction;
 import com.acmerobotics.roadrunner.Vector2d;
 import com.acmerobotics.roadrunner.ftc.Actions;
+import com.example.field.FIELD;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
@@ -16,7 +17,7 @@ import org.firstinspires.ftc.teamcode.subsystems.Subsystems;
 
 @Autonomous
 //@Disabled
-public class StrafeRight extends LinearOpMode implements FieldConstants {
+public class StrafeRight extends LinearOpMode implements FIELD {
 
     public void runOpMode() throws InterruptedException {
 

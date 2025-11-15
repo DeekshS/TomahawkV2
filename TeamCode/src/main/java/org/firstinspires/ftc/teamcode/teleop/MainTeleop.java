@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.teleop;
 
+import com.qualcomm.hardware.lynx.LynxModule;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
@@ -7,6 +8,7 @@ import org.firstinspires.ftc.teamcode.Bot;
 import org.firstinspires.ftc.teamcode.subsystems.DriveTrain;
 
 import java.sql.Driver;
+import java.util.List;
 
 @TeleOp(name="MAIN TELEOP")
 public class MainTeleop extends LinearOpMode {
@@ -15,6 +17,11 @@ public class MainTeleop extends LinearOpMode {
 
         Bot bot = new Bot(this);
 
+        List<LynxModule> allHubs = hardwareMap.getAll(LynxModule.class);
+
+        for (LynxModule hub : allHubs) {
+            hub.setBulkCachingMode(LynxModule.BulkCachingMode.AUTO);
+        }
 
         waitForStart();
         if (isStopRequested()) return;

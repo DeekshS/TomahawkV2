@@ -23,7 +23,7 @@ public class Turret implements Subsystem<Turret.State> {
 
     private double SETPOINT = 0;
     public DcMotorEx turretMotor;
-    public double TICKS_PER_DEGREE = -4.57777;
+    public double TICKS_PER_DEGREE = 4.57777;
 
     private State currentState = State.STOP;
     public int pos = 0;
@@ -47,9 +47,10 @@ public class Turret implements Subsystem<Turret.State> {
 //    Limelight3A ll;
 //    LLResult result;
 
-    public static double P = 0.0025, I = 0, D = 0, V = 0.00035;
+    public static double P = 0.05, I = 0, D = 0.01, V = 0.04;
     public double error;
     public double pidOutput;
+    public double tx;
 
     public Turret(LinearOpMode mode) {
         this.mode = mode;
@@ -58,9 +59,6 @@ public class Turret implements Subsystem<Turret.State> {
         turretMotor = mode.hardwareMap.get(DcMotorEx.class, "turret");
         turretMotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         turretMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-
-        turretMotor.setTargetPosition(0);
-        turretMotor.setMode(DcMotor.RunMode.RUN_TO_POSITION);
 
 
     }
@@ -72,19 +70,22 @@ public class Turret implements Subsystem<Turret.State> {
     }
 
 
-    public void updatePositionPID(int targetPosition) {
+    public void updatePID(double tx) {
+        this.tx = tx;
         // Get current position from encoder
-        int currentPosition = turretMotor.getCurrentPosition();
+        double currentPos = pos;
 
         // Calculate position error
-        error = targetPosition - currentPosition;
+        error = tx*TICKS_PER_DEGREE;
 
         // Get PID output
-        controller.setSetpoint(targetPosition);
-        pidOutput = controller.getOutput(currentPosition);
+        controller.setSetpoint(currentPos - error);
+        pidOutput = controller.getOutput(error);
 
         // Apply power to motor
-        turretMotor.setTargetPosition((int)pidOutput);
+        turretMotor.setTargetPosition((int) pidOutput);
+        turretMotor.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+        turretMotor.setPower(1);
 
 
         // Update PID gains (if tuning)
@@ -103,24 +104,31 @@ public class Turret implements Subsystem<Turret.State> {
 
     public void setState(State state) {
         switch (state) {
+            case DETECTED:
+                break;
             case STOP:
 //                updatePositionPID(turretMotor.getCurrentPosition());
 //                turretMotor.setMode(DcMotor.RunMode.RUN_TO_POSITION);
-                turretMotor.setPower(0);
+//                turretMotor.setPower(0);
                 break;
 
+            case ZERO:
+                turretMotor.setTargetPosition(0);
+                turretMotor.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+                turretMotor.setPower(0.75);
+
             case LEFT:
-                pos += 400;
-                updatePositionPID(pos);
+//                speed = 1;
+//                updatePID(speed);
 //                turretMotor.setMode(DcMotor.RunMode.RUN_TO_POSITION);
-                turretMotor.setPower(1);
+//                turretMotor.setPower(1);
                 break;
 
             case RIGHT:
-                pos -= 400;
-                updatePositionPID(pos);
+//                speed = -1;
+//                updatePID(speed);
 //                turretMotor.setMode(DcMotor.RunMode.RUN_TO_POSITION);
-                turretMotor.setPower(1);
+//                turretMotor.setPower(1);
                 break;
 
             case RED_HP:
@@ -169,7 +177,7 @@ public class Turret implements Subsystem<Turret.State> {
         }
 
     public enum State {
-        STOP, LEFT, RIGHT, LARGE_RED, LARGE_BLUE, SMALL_BLUE, SMALL_RED, RED_HP, BLUE_HP
+        STOP, LEFT, RIGHT, LARGE_RED, LARGE_BLUE, SMALL_BLUE, SMALL_RED, RED_HP, BLUE_HP, ZERO, DETECTED
     }
 }
 
